@@ -504,6 +504,9 @@
   var nf = new Intl.NumberFormat("ko-KR");
   function num(v){ var n = Number(String(v).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; }
   function won(n){ return nf.format(Math.round(n)) + "원"; }
+  function neg(n){ return (n > 0 ? "−" : "") + won(n); }
+  function signed(n){ return (n < 0 ? "−" : "") + won(Math.abs(n)); }
+  function mrate(r){ return (r < 0 ? "−" : "") + Math.abs(r * 100).toFixed(1) + "%"; }
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 
   function formatInput(el){
@@ -641,8 +644,8 @@
         "<td><strong>" + esc(r.ch.name) + "</strong>" + (r.ch.id === best.ch.id ? " <span class=\"small\">최고</span>" : "") + "</td>" +
         "<td class=\"num\">" + won(r.c.fee) + "<br><span class=\"small\">" + r.eff.toFixed(2) + "%</span></td>" +
         "<td class=\"num\">" + won(r.c.payout) + "</td>" +
-        "<td class=\"num\"><strong>" + won(r.c.net) + "</strong></td>" +
-        "<td class=\"num\">" + (r.c.margin * 100).toFixed(1) + "%</td>" +
+        "<td class=\"num\"><strong>" + signed(r.c.net) + "</strong></td>" +
+        "<td class=\"num\">" + mrate(r.c.margin) + "</td>" +
         "<td class=\"num\">" + (r.be === null ? "—" : won(r.be)) + "</td>" +
         "<td class=\"num\">" + (r.tgt === null ? "—" : won(r.tgt)) + "</td>" +
         "</tr>"
@@ -656,8 +659,8 @@
       $("cmp-cards").innerHTML = sorted.map(function(r){
         return "<div class=\"card\">" +
           "<span class=\"tag\">" + esc(r.ch.name) + (r.ch.id === best.ch.id ? " · 최고" : "") + "</span>" +
-          "<div style=\"font-size:22px;font-weight:800;letter-spacing:-.02em\">" + won(r.c.net) + "</div>" +
-          "<div class=\"small\">순수익 · 마진율 " + (r.c.margin * 100).toFixed(1) + "%</div>" +
+          "<div style=\"font-size:22px;font-weight:800;letter-spacing:-.02em\">" + signed(r.c.net) + "</div>" +
+          "<div class=\"small\">순수익 · 마진율 " + mrate(r.c.margin) + "</div>" +
           "<ul class=\"rows\">" +
             "<li><span class=\"k\">수수료 (" + r.eff.toFixed(2) + "%)</span><span class=\"v\">" + won(r.c.fee) + "</span></li>" +
             "<li><span class=\"k\">정산금</span><span class=\"v\">" + won(r.c.payout) + "</span></li>" +
@@ -685,21 +688,21 @@
     var cls = b.net >= 0 ? "" : "minus";
     $("result").innerHTML =
       "<p class=\"label\">가장 유리한 채널 · " + esc(best.ch.name) + "</p>" +
-      "<p class=\"big\" style=\"color:" + (b.net >= 0 ? "inherit" : "var(--warn)") + "\">" + nf.format(Math.round(b.net)) + "<small>원</small></p>" +
-      "<p class=\"small\" style=\"margin:0\">이 채널의 1건당 순수익(마진)입니다 · 마진율 " + (b.margin * 100).toFixed(1) + "%</p>" +
+      "<p class=\"big\" style=\"color:" + (b.net >= 0 ? "inherit" : "var(--warn)") + "\">" + (b.net < 0 ? "−" : "") + nf.format(Math.abs(Math.round(b.net))) + "<small>원</small></p>" +
+      "<p class=\"small\" style=\"margin:0\">이 채널의 1건당 순수익(마진)입니다 · 마진율 " + mrate(b.margin) + "</p>" +
       "<ul class=\"rows\">" +
         "<li><span class=\"k\">판매가 (VAT 포함)</span><span class=\"v\">" + won(priceIncl) + "</span></li>" +
         "<li><span class=\"k\">공급가액 / 부가세</span><span class=\"v\">" + nf.format(Math.round(supply)) + " / " + nf.format(Math.round(priceIncl - supply)) + "</span></li>" +
         "<li><span class=\"k\">고객 배송비</span><span class=\"v\">" + won(best.ch.service ? 0 : d.shipIn) + "</span></li>" +
-        "<li><span class=\"k\">수수료 (" + best.eff.toFixed(2) + "%)</span><span class=\"v\">−" + won(b.fee) + "</span></li>" +
+        "<li><span class=\"k\">수수료 (" + best.eff.toFixed(2) + "%)</span><span class=\"v\">" + neg(b.fee) + "</span></li>" +
         "<li><span class=\"k\">정산금 (입금액)</span><span class=\"v\">" + won(b.payout) + "</span></li>" +
-        "<li><span class=\"k\">원가</span><span class=\"v\">−" + won(d.cost) + "</span></li>" +
-        "<li><span class=\"k\">택배비·포장비</span><span class=\"v\">−" + won(d.shipOut) + "</span></li>" +
-        "<li><span class=\"k\">광고비·기타</span><span class=\"v\">−" + won(d.ads) + "</span></li>" +
-        "<li><span class=\"k\">낼 부가세</span><span class=\"v\">" + (b.vat > 0 ? "−" : "") + won(b.vat) + "</span></li>" +
-        "<li class=\"sum\"><span class=\"k\">순수익(마진)</span><span class=\"v\">" + won(b.net) + "</span></li>" +
+        "<li><span class=\"k\">원가</span><span class=\"v\">" + neg(d.cost) + "</span></li>" +
+        "<li><span class=\"k\">택배비·포장비</span><span class=\"v\">" + neg(d.shipOut) + "</span></li>" +
+        "<li><span class=\"k\">광고비·기타</span><span class=\"v\">" + neg(d.ads) + "</span></li>" +
+        "<li><span class=\"k\">낼 부가세</span><span class=\"v\">" + neg(b.vat) + "</span></li>" +
+        "<li class=\"sum\"><span class=\"k\">순수익(마진)</span><span class=\"v\">" + signed(b.net) + "</span></li>" +
       "</ul>" +
-      (second ? "<p class=\"delta\">2위 " + esc(second.ch.name) + "(" + won(second.c.net) + ")보다 " + (b.net >= 0 ? "<strong>" + won(gap) + "</strong> 더 남습니다." : "손실이 <strong>" + won(gap) + "</strong> 적습니다.") + "</p>" : "") +
+      (second ? "<p class=\"delta\">2위 " + esc(second.ch.name) + "(" + signed(second.c.net) + ")보다 " + (b.net >= 0 ? "<strong>" + won(gap) + "</strong> 더 남습니다." : "손실이 <strong>" + won(gap) + "</strong> 적습니다.") + "</p>" : "") +
       "<p class=\"delta zero\">" + vatNote + "</p>";
 
     if (b.net < 0){

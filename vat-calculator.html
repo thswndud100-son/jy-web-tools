@@ -333,6 +333,7 @@
   var nf = new Intl.NumberFormat("ko-KR");
   function num(v){ var n = Number(String(v).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; }
   function won(n){ return nf.format(Math.round(n)) + "원"; }
+  function neg(n){ return (n > 0 ? "−" : "") + won(n); }
 
   function formatInput(el){
     var raw = el.value;
@@ -429,12 +430,12 @@
     rows += "<li><span class=\"k\">매출 (공급대가)</span><span class=\"v\">" + won(sales) + "</span></li>";
     rows += "<li><span class=\"k\">매입 (공급대가)</span><span class=\"v\">" + won(purchase) + "</span></li>";
     rows += "<li><span class=\"k\">일반과세 · 매출세액</span><span class=\"v\">" + won(outTax) + "</span></li>";
-    rows += "<li><span class=\"k\">일반과세 · 매입세액</span><span class=\"v\">−" + won(inTax) + "</span></li>";
-    rows += "<li><span class=\"k\">일반과세 · 카드 공제</span><span class=\"v\">−" + won(cardCreditG) + "</span></li>";
+    rows += "<li><span class=\"k\">일반과세 · 매입세액</span><span class=\"v\">" + neg(inTax) + "</span></li>";
+    rows += "<li><span class=\"k\">일반과세 · 카드 공제</span><span class=\"v\">" + neg(cardCreditG) + "</span></li>";
     rows += "<li class=\"sum\"><span class=\"k\">일반과세 납부세액</span><span class=\"v\">" + (generalRefund > 0 ? "환급 " + won(generalRefund) : won(generalPay)) + "</span></li>";
     rows += "<li><span class=\"k\">간이과세 · 산출세액 (" + Math.round(rate * 100) + "%)</span><span class=\"v\">" + won(simpleBase) + "</span></li>";
-    rows += "<li><span class=\"k\">간이과세 · 매입 공제 (0.5%)</span><span class=\"v\">−" + won(simpleInputCredit) + "</span></li>";
-    rows += "<li><span class=\"k\">간이과세 · 카드 공제</span><span class=\"v\">−" + won(cardCreditS) + "</span></li>";
+    rows += "<li><span class=\"k\">간이과세 · 매입 공제 (0.5%)</span><span class=\"v\">" + neg(simpleInputCredit) + "</span></li>";
+    rows += "<li><span class=\"k\">간이과세 · 카드 공제</span><span class=\"v\">" + neg(cardCreditS) + "</span></li>";
     rows += "<li class=\"sum\"><span class=\"k\">간이과세 납부세액</span><span class=\"v\">" + won(simplePay) + (simpleExempt ? " <span class=\"small\">(납부면제)</span>" : "") + "</span></li>";
 
     var notes = "";
