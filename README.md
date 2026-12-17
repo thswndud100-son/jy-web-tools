@@ -1,6 +1,9 @@
 # JY Web Tools
 
-무료 웹툴 · 계산기 모음 — **https://tools.jyplaygame.com**
+무료 웹툴 · 계산기 모음 — 운영 JYPLAYGAME
+
+- **현재 서비스 주소:** https://thswndud100-son.github.io/jy-web-tools/
+- **목표 도메인:** `tools.jyplaygame.com` (연결 전 — 아래 "커스텀 도메인 연결" 참고)
 
 회원가입 없이 브라우저에서 바로 쓰는 작은 웹툴들을 모아 두는 저장소입니다.
 모든 툴은 **정적 HTML/CSS/JS**로만 동작하며, 서버·데이터베이스·유료 API를 쓰지 않습니다. (비용 0원)
@@ -10,7 +13,7 @@
 | 항목 | 내용 |
 | --- | --- |
 | 호스팅 | GitHub Pages (무료) |
-| 도메인 | `tools.jyplaygame.com` — Cloudflare DNS의 CNAME으로 연결 (무료) |
+| 도메인 | 지금은 `thswndud100-son.github.io/jy-web-tools/` — 이후 `tools.jyplaygame.com` |
 | 백엔드 | 없음. 모든 계산·변환은 브라우저에서 실행 |
 | 수익 | Google AdSense (심사 승인 후 코드 삽입) |
 | 비용 | 0원 |
@@ -19,32 +22,56 @@
 
 ```
 /
-├─ index.html      # 툴 목록 허브 (한국어 + 영어 안내)
-├─ privacy.html    # 개인정보처리방침 (AdSense 심사용)
-├─ 404.html        # 없는 주소 안내
+├─ index.html          # 툴 목록 허브 (한국어 + 영어 안내)
+├─ freelancer-tax.html # 1호 툴: 프리랜서 원천징수 실수령액 계산기
+├─ about.html          # 사이트 소개 · 운영자
+├─ contact.html        # 문의 · 오류/요율 제보
+├─ terms.html          # 이용약관 · 계산 결과 면책
+├─ privacy.html        # 개인정보처리방침 (AdSense 심사용)
+├─ 404.html            # 없는 주소 안내
+├─ assets/style.css    # 공용 스타일 (모바일 우선 · 다크 모드)
 ├─ robots.txt
-├─ sitemap.xml
-└─ <tool-name>/    # 툴 하나당 폴더 하나 (index.html)
+└─ sitemap.xml
 ```
+
+## 링크 규칙 (중요)
+
+GitHub Pages 프로젝트 사이트는 `/jy-web-tools/` 하위 경로에서 열립니다.
+그래서 **모든 내부 링크는 상대경로**로 씁니다: `./freelancer-tax.html`, `./assets/style.css`처럼.
+`/privacy.html` 같은 루트 절대경로를 쓰면 `github.io/jy-web-tools/` 아래에서 404가 납니다.
 
 ## 툴 추가 규칙
 
-1. 툴마다 폴더를 하나 만들고 `index.html` 한 파일로 끝냅니다. (CSS·JS 인라인 또는 같은 폴더)
+1. 툴 하나당 HTML 파일 하나(`<tool-name>.html`)로 끝냅니다. 공용 스타일은 `assets/style.css`를 씁니다.
 2. 외부 라이브러리는 꼭 필요한 경우에만, 무료 CDN으로 불러옵니다.
 3. 사용자 입력값과 파일은 서버로 보내지 않습니다. 파일은 `FileReader` / `Canvas` / `Blob`으로 브라우저 안에서만 처리합니다.
 4. 모든 툴 페이지에 아래 4가지를 함께 넣습니다. (AdSense 심사 통과와 검색 노출에 필요)
    - 사용법
    - 계산·변환 기준과 근거(법령·요율의 기준일 포함)
    - 자주 묻는 질문(FAQ)
-   - `/privacy.html` 링크
-5. 툴을 추가하면 `index.html`의 카드와 `sitemap.xml`에 주소를 등록합니다.
+   - `./privacy.html` 링크
+5. 툴을 추가하면 `index.html`의 카드, `sitemap.xml`, 하단 내비게이션에 주소를 등록합니다.
+6. 숫자가 틀리면 손해가 나는 계산(세금·수수료)은 **법령 조문과 고시를 확인하고 기준일을 페이지에 적습니다.** 공포 전 개정안이나 시행령 미확정 사항은 그 상태를 명시합니다.
 
-## 사용자가 직접 하는 설정 (2단계)
+## 커스텀 도메인 연결 (`tools.jyplaygame.com`)
 
-1. **GitHub Pages 켜기** — 저장소 `Settings → Pages → Source: Deploy from a branch → Branch: `main` / `(root)` → Save`
-2. **Cloudflare DNS 연결** — `jyplaygame.com` DNS에 레코드 추가
-   - Type: `CNAME` · Name: `tools` · Target: `thswndud100-son.github.io` · Proxy: 켜기(주황 구름)
-   - 연결 후 `Settings → Pages → Custom domain`에 `tools.jyplaygame.com` 입력 → `Enforce HTTPS` 체크
+**중요:** 2026-12-17 기준 `tools.jyplaygame.com`은 DNS 레코드가 없어 접속되지 않습니다.
+그래서 `canonical`·`og:url`·`sitemap.xml`·`robots.txt`는 현재 실제 주소(`thswndud100-son.github.io/jy-web-tools/`)로 맞춰 두었습니다.
+도메인을 붙인 뒤 아래를 **함께** 바꿔야 검색엔진이 새 주소로 넘어갑니다.
+
+1. DNS: Type `CNAME` · Name `tools` · Target `thswndud100-son.github.io` (프록시는 끄고 먼저 확인)
+2. 저장소 `Settings → Pages → Custom domain`에 `tools.jyplaygame.com` 입력 → `Enforce HTTPS` 체크
+3. 저장소에 `CNAME` 파일 추가(값: `tools.jyplaygame.com`)
+4. 다음 문자열을 `thswndud100-son.github.io/jy-web-tools` → `tools.jyplaygame.com`으로 일괄 변경
+   - 각 페이지의 `<link rel="canonical">`, `og:url`
+   - `sitemap.xml`의 `<loc>` 6개
+   - `robots.txt`의 `Sitemap:` 줄
+   - JSON-LD의 `url`
+5. Google Search Console에 새 속성 등록 후 `sitemap.xml` 제출
+
+## 참고: 1호 툴의 법령 상태
+
+원천징수 3.3% → 2.2% 개정(소득세법 제129조 제1항 제3호, 의안번호 2223414)은 2026-12-02 국회 의결, 12-11 정부 이송, **2026-12-17 확인 기준 공포 전**입니다. 공포되면 2027-01-01 시행. 공포가 확인되면 `freelancer-tax.html`의 경고 박스와 "최종 확인일"을 갱신하세요.
 
 ## 문의
 
