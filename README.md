@@ -26,6 +26,10 @@
 ├─ freelancer-tax.html # 1호 툴: 프리랜서 원천징수 실수령액 계산기
 ├─ seller-margin.html  # 2호 툴: 셀러 채널별 정산금·마진 비교기
 ├─ vat-calculator.html # 3호 툴: 부가세 신고 도우미
+├─ youtube-revenue.html # 4호 툴: 유튜브·쇼츠 예상 수익 계산기 + YPP 진행률
+├─ id-photo.html       # 5호 툴: 증명사진·여권사진 규격/용량 맞추기 (Canvas, 서버 전송 없음)
+├─ severance-pay.html  # 6호 툴: 퇴직금·퇴직소득세 세후 실수령 계산기
+├─ annual-leave.html   # 7호 툴: 연차 발생일수·미사용 연차수당 계산기
 ├─ about.html          # 사이트 소개 · 운영자
 ├─ contact.html        # 문의 · 오류/요율 제보
 ├─ terms.html          # 이용약관 · 계산 결과 면책
@@ -66,10 +70,22 @@ GitHub Pages 프로젝트 사이트는 `/jy-web-tools/` 하위 경로에서 열�
 3. 저장소에 `CNAME` 파일 추가(값: `tools.jyplaygame.com`)
 4. 다음 문자열을 `thswndud100-son.github.io/jy-web-tools` → `tools.jyplaygame.com`으로 일괄 변경
    - 각 페이지의 `<link rel="canonical">`, `og:url`
-   - `sitemap.xml`의 `<loc>` 6개
+   - `sitemap.xml`의 `<loc>` 12개
    - `robots.txt`의 `Sitemap:` 줄
    - JSON-LD의 `url`
 5. Google Search Console에 새 속성 등록 후 `sitemap.xml` 제출
+
+## 툴 현황 (2026-12-17)
+
+| # | 파일 | 내용 | 기준 |
+| --- | --- | --- | --- |
+| 1 | freelancer-tax.html | 프리랜서 원천징수 실수령 | 2027년 2.2% 개정 반영 |
+| 2 | seller-margin.html | 셀러 채널별 정산·마진 | 2026년 12월 요율 |
+| 3 | vat-calculator.html | 부가세 신고 도우미 | 부가세법 §30·§63·§69 |
+| 4 | youtube-revenue.html | 유튜브·쇼츠 수익 + YPP | YPP 2026 현행 + 2027-02-01 개정 |
+| 5 | id-photo.html | 증명사진·여권사진 규격/용량 | 외교부 여권사진 규격(2022.10 개정) |
+| 6 | severance-pay.html | 퇴직금·퇴직소득세 | 근로자퇴직급여법 §8, 소득세법 §48·§55 |
+| 7 | annual-leave.html | 연차 발생일수·수당 | 근로기준법 §60 |
 
 ## 참고: 1호 툴의 법령 상태
 
