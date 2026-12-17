@@ -75,7 +75,10 @@ GitHub Pages 프로젝트 사이트는 `/jy-web-tools/` 하위 경로에서 열�
 4. (완료) 주소 일괄 변경 — `thswndud100-son.github.io/jy-web-tools` → `tools.jyplaygame.com`
    - 각 페이지의 `<link rel="canonical">`, `og:url`, JSON-LD의 `url`
    - `sitemap.xml`의 `<loc>`, `robots.txt`의 `Sitemap:` 줄
-5. Google Search Console에 새 속성 등록 후 `sitemap.xml` 제출
+5. (완료 2026-12-18) Google Search Console 속성 `https://tools.jyplaygame.com/` 등록 + `sitemap.xml` 제출
+   - 소유권 확인 방식: **HTML 파일** — 루트의 `googlea6a6edaa3f27a9f0.html`
+   - **이 파일은 지우면 안 됩니다.** 지우면 서치콘솔 소유권이 풀립니다(구글 안내: 확인된 상태를 유지하려면 파일 유지).
+   - 확인 방법을 바꾸려면 서치콘솔 `설정 → 소유권 인증`에서 다른 방법을 추가한 뒤에 지우세요.
 
 ## 툴 현황 (2026-12-17 · 10종 완료)
 
