@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thswndud100-son.github.io/jy-web-tools/sitemap.xml
+Sitemap: https://tools.jyplaygame.com/sitemap.xml

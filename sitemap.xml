@@ -1,91 +1,97 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://thswndud100-son.github.io/jy-web-tools/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://tools.jyplaygame.com/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://thswndud100-son.github.io/jy-web-tools/freelancer-tax.html</loc>
+    <loc>https://tools.jyplaygame.com/guide-freelancer-2027.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tools.jyplaygame.com/freelancer-tax.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tools.jyplaygame.com/seller-margin.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tools.jyplaygame.com/vat-calculator.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thswndud100-son.github.io/jy-web-tools/seller-margin.html</loc>
+    <loc>https://tools.jyplaygame.com/youtube-revenue.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thswndud100-son.github.io/jy-web-tools/vat-calculator.html</loc>
+    <loc>https://tools.jyplaygame.com/severance-pay.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thswndud100-son.github.io/jy-web-tools/youtube-revenue.html</loc>
+    <loc>https://tools.jyplaygame.com/annual-leave.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thswndud100-son.github.io/jy-web-tools/severance-pay.html</loc>
+    <loc>https://tools.jyplaygame.com/id-photo.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thswndud100-son.github.io/jy-web-tools/annual-leave.html</loc>
+    <loc>https://tools.jyplaygame.com/unemployment-benefit.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thswndud100-son.github.io/jy-web-tools/id-photo.html</loc>
+    <loc>https://tools.jyplaygame.com/loan-interest.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thswndud100-son.github.io/jy-web-tools/unemployment-benefit.html</loc>
+    <loc>https://tools.jyplaygame.com/image-compressor.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thswndud100-son.github.io/jy-web-tools/loan-interest.html</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://thswndud100-son.github.io/jy-web-tools/image-compressor.html</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://thswndud100-son.github.io/jy-web-tools/about.html</loc>
+    <loc>https://tools.jyplaygame.com/about.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://thswndud100-son.github.io/jy-web-tools/contact.html</loc>
+    <loc>https://tools.jyplaygame.com/contact.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://thswndud100-son.github.io/jy-web-tools/terms.html</loc>
+    <loc>https://tools.jyplaygame.com/terms.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://thswndud100-son.github.io/jy-web-tools/privacy.html</loc>
+    <loc>https://tools.jyplaygame.com/privacy.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

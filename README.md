@@ -2,8 +2,8 @@
 
 무료 웹툴 · 계산기 모음 — 운영 JYPLAYGAME
 
-- **현재 서비스 주소:** https://thswndud100-son.github.io/jy-web-tools/
-- **목표 도메인:** `tools.jyplaygame.com` (연결 전 — 아래 "커스텀 도메인 연결" 참고)
+- **서비스 주소(정본):** https://tools.jyplaygame.com/
+- `https://thswndud100-son.github.io/jy-web-tools/`는 커스텀 도메인으로 301 리다이렉트됩니다.
 
 회원가입 없이 브라우저에서 바로 쓰는 작은 웹툴들을 모아 두는 저장소입니다.
 모든 툴은 **정적 HTML/CSS/JS**로만 동작하며, 서버·데이터베이스·유료 API를 쓰지 않습니다. (비용 0원)
@@ -13,7 +13,7 @@
 | 항목 | 내용 |
 | --- | --- |
 | 호스팅 | GitHub Pages (무료) |
-| 도메인 | 지금은 `thswndud100-son.github.io/jy-web-tools/` — 이후 `tools.jyplaygame.com` |
+| 도메인 | `tools.jyplaygame.com` (2026-12-18 연결 완료, GitHub Pages CNAME) |
 | 백엔드 | 없음. 모든 계산·변환은 브라우저에서 실행 |
 | 수익 | Google AdSense (심사 승인 후 코드 삽입) |
 | 비용 | 0원 |
@@ -23,6 +23,7 @@
 ```
 /
 ├─ index.html          # 툴 목록 허브 (한국어 + 영어 안내)
+├─ guide-freelancer-2027.html # 실전 가이드 1호: 2027 프리랜서 원천징수 3.3%→2.2% (지급일·예외 직종·5월 환급 체크리스트)
 ├─ freelancer-tax.html # 1호 툴: 프리랜서 원천징수 실수령액 계산기
 ├─ seller-margin.html  # 2호 툴: 셀러 채널별 정산금·마진 비교기
 ├─ vat-calculator.html # 3호 툴: 부가세 신고 도우미
@@ -64,18 +65,16 @@ GitHub Pages 프로젝트 사이트는 `/jy-web-tools/` 하위 경로에서 열�
 
 ## 커스텀 도메인 연결 (`tools.jyplaygame.com`)
 
-**중요:** 2026-12-17 기준 `tools.jyplaygame.com`은 DNS 레코드가 없어 접속되지 않습니다.
-그래서 `canonical`·`og:url`·`sitemap.xml`·`robots.txt`는 현재 실제 주소(`thswndud100-son.github.io/jy-web-tools/`)로 맞춰 두었습니다.
-도메인을 붙인 뒤 아래를 **함께** 바꿔야 검색엔진이 새 주소로 넘어갑니다.
+**완료(2026-12-18):** DNS CNAME·Pages 커스텀 도메인·`CNAME` 파일·HTTPS가 연결되어
+`tools.jyplaygame.com`이 정본입니다. 아래 4번의 주소 일괄 변경(canonical·og:url·sitemap·robots·JSON-LD)도
+2026-12-18에 모두 반영했습니다. 새 페이지를 추가할 때도 `tools.jyplaygame.com` 기준으로 씁니다.
 
 1. DNS: Type `CNAME` · Name `tools` · Target `thswndud100-son.github.io` (프록시는 끄고 먼저 확인)
 2. 저장소 `Settings → Pages → Custom domain`에 `tools.jyplaygame.com` 입력 → `Enforce HTTPS` 체크
 3. 저장소에 `CNAME` 파일 추가(값: `tools.jyplaygame.com`)
-4. 다음 문자열을 `thswndud100-son.github.io/jy-web-tools` → `tools.jyplaygame.com`으로 일괄 변경
-   - 각 페이지의 `<link rel="canonical">`, `og:url`
-   - `sitemap.xml`의 `<loc>` 15개
-   - `robots.txt`의 `Sitemap:` 줄
-   - JSON-LD의 `url`
+4. (완료) 주소 일괄 변경 — `thswndud100-son.github.io/jy-web-tools` → `tools.jyplaygame.com`
+   - 각 페이지의 `<link rel="canonical">`, `og:url`, JSON-LD의 `url`
+   - `sitemap.xml`의 `<loc>`, `robots.txt`의 `Sitemap:` 줄
 5. Google Search Console에 새 속성 등록 후 `sitemap.xml` 제출
 
 ## 툴 현황 (2026-12-17 · 10종 완료)
@@ -92,10 +91,11 @@ GitHub Pages 프로젝트 사이트는 `/jy-web-tools/` 하위 경로에서 열�
 | 8 | unemployment-benefit.html | 실업급여 예상 수령액·수급기간 | 고용보험법 §45·§46·§50·별표1, 시행령 §68 (2026년 상한 68,100원·하한 66,048원) |
 | 9 | loan-interest.html | 대출 이자·상환방식·중도상환수수료 | 금소법 §20, 2026년 5대 은행 수수료율 공시 |
 | 10 | image-compressor.html | 이미지 압축·WebP 변환·EXIF 제거 | Canvas 재인코딩 (법령 기준 없음) |
+| G1 | guide-freelancer-2027.html | 실전 가이드: 2027 원천징수 지급일 판정·예외 직종·5월 환급 체크리스트 | 의안 2223414, 2026-12-18 확인(공포 전) |
 
 ## 참고: 1호 툴의 법령 상태
 
-원천징수 3.3% → 2.2% 개정(소득세법 제129조 제1항 제3호, 의안번호 2223414)은 2026-12-02 국회 의결, 12-11 정부 이송, **2026-12-17 확인 기준 공포 전**입니다. 공포되면 2027-01-01 시행. 공포가 확인되면 `freelancer-tax.html`의 경고 박스와 "최종 확인일"을 갱신하세요.
+원천징수 3.3% → 2.2% 개정(소득세법 제129조 제1항 제3호, 의안번호 2223414)은 2026-12-02 국회 의결, 12-11 정부 이송, 12-15 국무회의 공포안 의결(보도), **2026-12-18 확인 기준 관보 공포 전**입니다(국가법령정보센터 소득세법은 시행 2026-07-01 법률 제21221호). 공포되면 2027-01-01 시행. 공포가 확인되면 `freelancer-tax.html`·`guide-freelancer-2027.html`의 경고 박스와 "최종 확인일"을 갱신하세요.
 
 ## 문의
 

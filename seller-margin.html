@@ -7,12 +7,12 @@
 <meta name="description" content="같은 판매가·원가로 스마트스토어, 쿠팡, 크몽, 11번가, G마켓·옥션, 자사몰의 수수료를 반영한 실수령 정산금과 순수익(마진), 마진율, 손익분기 판매가, 목표 마진 판매가를 한 표에서 비교합니다. 2025년 10월 이후 공식 요율과 부가세 포함·별도 차이를 반영했습니다.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0f172a">
-<link rel="canonical" href="https://thswndud100-son.github.io/jy-web-tools/seller-margin.html">
+<link rel="canonical" href="https://tools.jyplaygame.com/seller-margin.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JY Web Tools">
 <meta property="og:title" content="셀러 채널별 정산금·마진 비교기">
 <meta property="og:description" content="스마트스토어·쿠팡·크몽·11번가·G마켓·자사몰의 수수료를 넣어 실수령 정산금과 마진, 손익분기 판매가를 한 번에 비교하세요.">
-<meta property="og:url" content="https://thswndud100-son.github.io/jy-web-tools/seller-margin.html">
+<meta property="og:url" content="https://tools.jyplaygame.com/seller-margin.html">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fff'%3EJY%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="./assets/style.css">
@@ -410,6 +410,29 @@
       <li>목표 마진이 아무리 높아도 <strong>1 − (수수료율 + 부가세 부담률)</strong>을 넘을 수는 없습니다. 그 값에 가까우면 “달성 불가(—)”로 표시됩니다.</li>
     </ul>
 
+    <h2>이것도 같이 확인하세요</h2>
+    <p class="sub">정산금에서 한 번 더 빠지는 돈이 있습니다. 아래 두 가지를 함께 보세요.</p>
+    <div class="grid">
+      <a class="card" href="./freelancer-tax.html">
+        <span class="tag">Calculator</span>
+        <h3>프리랜서 원천징수 실수령액 계산기</h3>
+        <p>플랫폼이 개인 판매자에게 대금을 줄 때 떼는 원천징수(2026년 3.3% · 2027년 1월 이후 2.2%)를 반영한 실제 입금액을 계산합니다.</p>
+        <div class="status live">바로 사용</div>
+      </a>
+      <a class="card" href="./guide-freelancer-2027.html">
+        <span class="tag">Guide</span>
+        <h3>2027 원천징수 3.3% → 2.2% 가이드</h3>
+        <p>언제부터 2.2%인지(지급일 기준), 3.3%가 유지되는 직종, 5월 종합소득세 환급이 줄어드는 이유와 체크리스트.</p>
+        <div class="status live">읽어 보기</div>
+      </a>
+      <a class="card" href="./vat-calculator.html">
+        <span class="tag">Calculator</span>
+        <h3>부가세 신고 도우미</h3>
+        <p>판매가에 포함된 부가세를 분리하고, 일반과세·간이과세의 예상 납부세액을 비교합니다.</p>
+        <div class="status live">바로 사용</div>
+      </a>
+    </div>
+
     <h2>자주 묻는 질문</h2>
     <div class="faq">
       <details>
@@ -426,11 +449,11 @@
       </details>
       <details>
         <summary>부가세를 마진에서 또 빼는 게 맞나요?</summary>
-        <div class="a"><p>판매가에 포함된 부가세는 내 매출이 아니라 <strong>고객에게 받아 나중에 내는 돈</strong>입니다. 일반과세자는 매출세액에서 매입세액(원가·수수료·택배비에 붙은 부가세)을 빼고 남은 금액을 내므로, 결과적으로 <strong>부가가치에 대한 10%</strong>가 비용이 됩니다. 간이과세자는 공급대가×업종별 부가가치율×10%를 내고 매입 공제는 0.5%뿐이라 계산이 다릅니다. 이 계산기는 그 차이를 사업자 유형 select로 반영합니다.</p></div>
+        <div class="a"><p>판매가에 포함된 부가세는 내 매출이 아니라 <strong>고객에게 받아 나중에 내는 돈</strong>입니다. 일반과세자는 매출세액에서 매입세액(원가·수수료·택배비에 붙은 부가세)을 빼고 남은 금액을 내므로, 결과적으로 <strong>부가가치에 대한 10%</strong>가 비용이 됩니다. 간이과세자는 공급대가×업종별 부가가치율×10%를 내고 매입 공제는 0.5%뿐이라 계산이 다릅니다. 이 계산기는 그 차이를 사업자 유형 select로 반영합니다. 부가세만 따로 보고 싶으면 <a href="./vat-calculator.html">부가세 신고 도우미</a>를 쓰세요.</p></div>
       </details>
       <details>
         <summary>정산금과 통장에 찍히는 금액이 다른 이유는요?</summary>
-        <div class="a"><p>채널이 정산금에서 <strong>원천징수(개인 사업소득 3.3%)</strong>나 보류금, 반품 충당금을 추가로 떼는 경우가 있습니다. 특히 크몽·숨고 같은 용역 플랫폼은 지급 시 3.3%를 원천징수합니다. 정산서의 ‘공제 후 지급액’을 기준으로 확인하고, 원천징수분은 5월 종합소득세에서 정산됩니다.</p></div>
+        <div class="a"><p>채널이 정산금에서 <strong>원천징수(개인 사업소득 3.3%)</strong>나 보류금, 반품 충당금을 추가로 떼는 경우가 있습니다. 특히 크몽·숨고 같은 용역 플랫폼은 지급 시 3.3%를 원천징수합니다. 이 원천징수율은 <strong>2027년 1월 1일 이후 지급분부터 2.2%</strong>로 내려갑니다(소득세법 개정안 제129조 제1항 제3호·부칙 제16조, 2026년 12월 18일 기준 공포 전). 정산서의 ‘공제 후 지급액’을 기준으로 확인하고, 원천징수분은 5월 종합소득세에서 정산됩니다. 자세한 내용은 <a href="./guide-freelancer-2027.html">2027 원천징수 가이드</a>에 있습니다.</p></div>
       </details>
       <details>
         <summary>배송비를 고객이 내면 수수료가 더 붙나요?</summary>
@@ -464,7 +487,7 @@
       <p>이 계산기는 공개된 요율표를 바탕으로 한 추정 도구이며 세무·회계 자문이 아닙니다. 실제 정산금은 카테고리, 판매자 등급, 계약 요율, 프로모션·쿠폰 부담, 반품·교환 처리, 보류금, 원천징수에 따라 달라집니다. 정산서의 실제 공제 내역과 대조하고, 세금 신고는 홈택스·세무 전문가와 확인하세요.</p>
     </div>
 
-    <p class="small">다른 툴: <a href="./freelancer-tax.html">프리랜서 원천징수 실수령액 계산기</a> · <a href="./vat-calculator.html">부가세 신고 도우미</a> · <a href="./youtube-revenue.html">유튜브 수익 계산기</a> · <a href="./severance-pay.html">퇴직금 계산기</a> · <a href="./annual-leave.html">연차수당 계산기</a> · <a href="./id-photo.html">증명사진 규격 맞추기</a> · <a href="./unemployment-benefit.html">실업급여 계산기</a> · <a href="./loan-interest.html">대출 이자 비교기</a> · <a href="./image-compressor.html">이미지 압축·WebP 변환</a> · <a href="./index.html">툴 목록</a> · <a href="./contact.html">문의·오류 제보</a></p>
+    <p class="small">같은 주제: <a href="./freelancer-tax.html">프리랜서 원천징수 실수령액 계산기</a> · <a href="./guide-freelancer-2027.html">2027 원천징수 가이드</a> · 다른 툴: <a href="./vat-calculator.html">부가세 신고 도우미</a> · <a href="./youtube-revenue.html">유튜브 수익 계산기</a> · <a href="./severance-pay.html">퇴직금 계산기</a> · <a href="./annual-leave.html">연차수당 계산기</a> · <a href="./id-photo.html">증명사진 규격 맞추기</a> · <a href="./unemployment-benefit.html">실업급여 계산기</a> · <a href="./loan-interest.html">대출 이자 비교기</a> · <a href="./image-compressor.html">이미지 압축·WebP 변환</a> · <a href="./index.html">툴 목록</a> · <a href="./contact.html">문의·오류 제보</a></p>
   </section>
 
 </main>
@@ -477,6 +500,7 @@
       <a href="./freelancer-tax.html">원천징수</a>
       <a href="./seller-margin.html">마진 비교</a>
       <a href="./vat-calculator.html">부가세</a>
+      <a href="./guide-freelancer-2027.html">2027 가이드</a>
       <a href="./youtube-revenue.html">유튜브 수익</a>
       <a href="./id-photo.html">증명사진</a>
       <a href="./severance-pay.html">퇴직금</a>
@@ -496,7 +520,7 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "셀러 채널별 정산금·마진 비교기",
-  "url": "https://thswndud100-son.github.io/jy-web-tools/seller-margin.html",
+  "url": "https://tools.jyplaygame.com/seller-margin.html",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "All",
   "inLanguage": "ko",
@@ -774,6 +798,40 @@
   syncSmart(); syncCoupang(); syncEleven(); syncGmarket();
   render();
 })();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "왜 네이버 수수료가 2.73%인데 3%로 빠지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2.73%는 부가세를 뺀 실제 요율 2.727%를 소수점 셋째 자리에서 올려 표기한 값이고 정산은 부가세를 포함한 3%로 계산됩니다. 여기에 Npay 주문관리 수수료(영세 1.947%~일반 3.630%)가 별도로 붙으며, Npay는 상품금액과 초기 배송비 모두에, 판매수수료는 상품금액에만 붙습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "쿠팡 10.5%면 실제로는 얼마가 빠지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "카테고리 요율표가 부가세 별도여서 11.55%가 빠집니다. 고객이 낸 배송비의 3%(부가세 포함 3.3%)가 따로 붙고, 판매자 서비스 이용료 월 55,000원은 건당 계산에 넣지 않았으므로 필요하면 광고비 항목에 나누어 더하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "크몽 수수료는 20%인가요, 21.67%인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "70만원 이하 판매는 21.67%입니다. 서비스 이용료 16.4%와 결제망 이용료 3.3%를 더한 19.7%에 그 합계의 부가세 10%(1.97%)가 붙기 때문입니다. 70만~200만원 구간은 13.97%, 200만원 초과분은 8.47%입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "정산금과 통장에 찍히는 금액이 다른 이유는요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "채널이 정산금에서 개인 사업소득 원천징수(2026년 지급분 3.3%, 2027년 1월 1일 이후 지급분부터 2.2%)나 보류금·반품 충당금을 추가로 떼기 때문입니다. 특히 크몽·숨고 같은 용역 플랫폼은 지급 시 원천징수합니다. 정산서의 공제 후 지급액을 기준으로 확인하고, 원천징수분은 5월 종합소득세에서 정산됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "배송비를 고객이 내면 수수료가 더 붙나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 스마트스토어는 Npay 수수료가 초기 배송비에도 붙고, 쿠팡·11번가·G마켓은 선결제 배송비에 3.3%가 붙습니다. 판매수수료는 배송비에 붙지 않으므로, 배송비를 3,000원 받고 실제 택배비가 3,000원이면 배송비만으로는 100원 안팎 손해가 날 수 있습니다." }
+    }
+  ]
+}
 </script>
 
 </body>
