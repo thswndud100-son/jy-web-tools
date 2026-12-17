@@ -408,6 +408,8 @@
   };
 
   function capsFor(year){
+    if (year > 2027) return YEARS[2027];   // 이후 연도는 아직 고시 전 → 2027년 값으로 참고 계산
+    if (year < 2025) return YEARS[2025];
     var y = YEARS[year] || YEARS[2026];
     return y;
   }
@@ -444,6 +446,7 @@
 
     var year = leave.getFullYear();
     var cfg = capsFor(year);
+    var capYear = year > 2027 ? 2027 : (year < 2025 ? 2025 : year);   // 실제 적용한 기준 연도
     var floor = Math.round(cfg.minwage * hours * 0.8);
     var cap = cfg.cap;
 
@@ -474,8 +477,8 @@
     var rows = "";
     rows += "<li><span class=\"k\">급여기초임금일액 (3개월 " + nf.format(totalDays) + "일)</span><span class=\"v\">" + won(base) + "</span></li>";
     rows += "<li><span class=\"k\">60% 계산값</span><span class=\"v\">" + won(raw60) + "</span></li>";
-    rows += "<li><span class=\"k\">" + year + "년 상한액" + (applied === "상한" ? " ← 적용" : "") + "</span><span class=\"v\">" + won(cap) + "</span></li>";
-    rows += "<li><span class=\"k\">" + year + "년 하한액 (" + hours + "시간)" + (applied.indexOf("하한") === 0 ? " ← 적용" : "") + "</span><span class=\"v\">" + won(floor) + "</span></li>";
+    rows += "<li><span class=\"k\">" + capYear + "년 상한액" + (applied === "상한" ? " ← 적용" : "") + "</span><span class=\"v\">" + won(cap) + "</span></li>";
+    rows += "<li><span class=\"k\">" + capYear + "년 하한액 (" + hours + "시간)" + (applied.indexOf("하한") === 0 ? " ← 적용" : "") + "</span><span class=\"v\">" + won(floor) + "</span></li>";
     rows += "<li class=\"sum\"><span class=\"k\">1일 구직급여</span><span class=\"v\">" + won(dayAmt) + "</span></li>";
     rows += "<li><span class=\"k\">소정급여일수</span><span class=\"v\">" + days + "일</span></li>";
     rows += "<li><span class=\"k\">수급기간 (대기 7일 제외)</span><span class=\"v\">약 " + spanMonths.toFixed(1) + "개월</span></li>";
@@ -494,7 +497,11 @@
       notes += "<p class=\"delta zero\">2027년 이직자는 하한액이 " + won(floor) + "으로 상한액(" + won(cap) + ")보다 높습니다. 법 제46조 제2항에 따라 낮은 상한이 아니라 하한액을 받습니다. 상한액을 하한의 103%로 올리는 시행령 개정안은 공포 전입니다.</p>";
     }
     if (year < 2026){
-      notes += "<p class=\"delta zero\">2025년까지 이직자는 기초일액 상한 110,000원·상한액 66,000원이 적용됩니다.</p>";
+      notes += "<p class=\"delta zero\">2025년까지 이직자는 기초일액 상한 110,000원·상한액 66,000원이 적용됩니다." +
+        (year < 2025 ? " 2025년 이전 이직자는 최저임금이 달라 2025년 값으로 계산했으니 참고만 하세요." : "") + "</p>";
+    }
+    if (year > 2027){
+      notes += "<p class=\"delta zero\">" + year + "년 이직자는 최저임금과 상한액이 아직 확정되지 않아 2027년 값(하한 68,480원)으로 계산했습니다. 고시가 나오면 금액이 달라집니다.</p>";
     }
     if (applied === "하한" || applied === "하한(역전)"){
       notes += "<p class=\"delta zero\">평균임금의 60%가 하한액보다 낮아 최저구직급여일액을 적용했습니다." +
