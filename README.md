@@ -24,6 +24,8 @@
 /
 ├─ index.html          # 툴 목록 허브 (한국어 + 영어 안내)
 ├─ freelancer-tax.html # 1호 툴: 프리랜서 원천징수 실수령액 계산기
+├─ seller-margin.html  # 2호 툴: 셀러 채널별 정산금·마진 비교기
+├─ vat-calculator.html # 3호 툴: 부가세 신고 도우미
 ├─ about.html          # 사이트 소개 · 운영자
 ├─ contact.html        # 문의 · 오류/요율 제보
 ├─ terms.html          # 이용약관 · 계산 결과 면책

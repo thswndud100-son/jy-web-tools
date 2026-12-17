@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>셀러 채널별 정산금·마진 비교기 (스마트스토어·쿠팡·크몽·11번가) | JY Web Tools</title>
+<meta name="description" content="같은 판매가·원가로 스마트스토어, 쿠팡, 크몽, 11번가, G마켓·옥션, 자사몰의 수수료를 반영한 실수령 정산금과 순수익(마진), 마진율, 손익분기 판매가, 목표 마진 판매가를 한 표에서 비교합니다. 2025년 10월 이후 공식 요율과 부가세 포함·별도 차이를 반영했습니다.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://thswndud100-son.github.io/jy-web-tools/seller-margin.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JY Web Tools">
+<meta property="og:title" content="셀러 채널별 정산금·마진 비교기">
+<meta property="og:description" content="스마트스토어·쿠팡·크몽·11번가·G마켓·자사몰의 수수료를 넣어 실수령 정산금과 마진, 손익분기 판매가를 한 번에 비교하세요.">
+<meta property="og:url" content="https://thswndud100-son.github.io/jy-web-tools/seller-margin.html">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fff'%3EJY%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/style.css">
+<style>
+  /* 모바일에서는 7열 표 대신 카드로 비교 결과를 보여 줍니다 */
+  #cmp-cards{display:none}
+  #cmp-cards .card{padding:15px 16px}
+  #cmp-cards .card .rows{margin-top:6px; width:100%}
+  @media (max-width:699px){
+    #cmp-table{display:none}
+    #cmp-cards{display:grid}
+    #cmp-hint{display:none}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#tool">계산기로 바로 가기</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="./index.html" aria-label="JY Web Tools 홈">
+      <span class="logo" aria-hidden="true">JY</span>
+      <span class="name">JY Web Tools</span>
+    </a>
+    <nav class="site" aria-label="주요 메뉴">
+      <a href="./index.html">툴 목록</a>
+      <a href="./about.html" class="hide-sm">소개</a>
+      <a href="./terms.html" class="hide-sm">이용약관</a>
+      <a href="./contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="pill new">NEW · 2026년 12월 요율 반영</span>
+    <h1>셀러 채널별<br>정산금 · 마진 비교기</h1>
+    <p class="lead">같은 상품, 같은 가격인데 채널을 바꾸면 <strong>남는 돈이 달라집니다</strong>. 스마트스토어·쿠팡·크몽·11번가·G마켓·자사몰의 수수료를 반영해 <strong>실수령 정산금, 순수익(마진), 마진율</strong>을 비교하고, <strong>손익분기 판매가</strong>와 <strong>목표 마진을 내는 판매가</strong>까지 계산합니다. 입력값은 서버로 전송되지 않습니다.</p>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <section id="tool" aria-labelledby="tool-h">
+    <h2 id="tool-h">계산하기</h2>
+    <p class="sub">판매가·원가·배송비를 넣으면 채널별 결과가 바로 갱신됩니다. 금액은 모두 부가세를 포함한 “고객이 결제한 금액” 기준입니다.</p>
+
+    <div class="panel">
+      <div class="tool">
+        <!-- ---------- inputs ---------- -->
+        <form id="calc" novalidate autocomplete="off">
+
+          <div class="field">
+            <label for="price">판매가 (고객 결제가)</label>
+            <input type="text" inputmode="numeric" id="price" value="29,900">
+            <div class="chips" role="group" aria-label="판매가 빠른 선택">
+              <button type="button" class="chip" data-price="19900">19,900</button>
+              <button type="button" class="chip" data-price="29900">29,900</button>
+              <button type="button" class="chip" data-price="39900">39,900</button>
+              <button type="button" class="chip" data-price="49900">49,900</button>
+            </div>
+            <div class="seg" style="margin-top:10px; margin-bottom:0" role="group" aria-label="판매가 부가세 표기">
+              <button type="button" id="mode-incl" aria-pressed="true">부가세 포함 금액</button>
+              <button type="button" id="mode-excl" aria-pressed="false">부가세 별도(공급가액)</button>
+            </div>
+            <p class="hint" id="price-hint">쿠폰·즉시할인을 적용한 뒤 고객이 실제로 결제한 금액을 넣으세요. 수수료는 이 금액을 기준으로 부과됩니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="cost">원가 · 매입가</label>
+            <input type="text" inputmode="numeric" id="cost" value="12,000">
+            <p class="hint">부가세를 포함해 실제로 지급한 금액(매입 공급대가)을 넣으세요. 일반과세자는 이 안의 부가세를 매입세액으로 돌려받는 것으로 계산합니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="shipIn">고객이 낸 배송비</label>
+            <input type="text" inputmode="numeric" id="shipIn" value="3,000">
+            <p class="hint">무료배송이면 0. 배송비에도 채널 수수료가 붙습니다(스마트스토어 Npay, 쿠팡·11번가·G마켓 3.3%).</p>
+          </div>
+
+          <div class="field">
+            <label for="shipOut">판매자 부담 택배비 · 포장비</label>
+            <input type="text" inputmode="numeric" id="shipOut" value="3,000">
+            <p class="hint">내가 택배사·3PL에 내는 돈입니다. 고객 배송비와 별개로 계산됩니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="ads">광고비 · 기타 비용 (건당)</label>
+            <input type="text" inputmode="numeric" id="ads" value="1,000">
+            <p class="hint">키워드 광고·판촉비·반품 손실 등을 1건당으로 나눠 넣으세요. 부가세 환급은 반영하지 않습니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="sellerType">내 사업자 유형</label>
+            <select id="sellerType">
+              <option value="general" selected>일반과세자 (매출·매입 부가세 상계)</option>
+              <option value="simple15">간이과세자 · 소매업 (부가가치율 15%)</option>
+              <option value="simple20">간이과세자 · 제조업 (부가가치율 20%)</option>
+              <option value="simple30">간이과세자 · 기타 서비스업 (부가가치율 30%)</option>
+              <option value="none">면세 사업자 · 미가입 (부가세 없음)</option>
+            </select>
+            <p class="hint">부가세는 판매가 안에 들어 있는 내 돈이 아닙니다. 유형에 따라 마진에서 빼는 방식이 달라집니다. → <a href="./vat-calculator.html">부가세 신고 도우미</a></p>
+          </div>
+
+          <div class="field" style="margin-bottom:0">
+            <label for="target">목표 마진율 (%)</label>
+            <input type="text" inputmode="decimal" id="target" value="20">
+            <p class="hint">이 마진율을 내려면 채널별로 판매가를 얼마로 올려야 하는지 표의 마지막 칸에 표시합니다.</p>
+          </div>
+        </form>
+
+        <!-- ---------- result ---------- -->
+        <div class="result" id="result" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </div>
+
+    <h3>채널별 비교 결과</h3>
+    <div class="table-wrap" id="cmp-table" style="margin-top:12px">
+      <table>
+        <caption class="skip">채널별 수수료·정산금·순수익·마진율 비교</caption>
+        <thead>
+          <tr>
+            <th>채널</th>
+            <th>수수료<br><span class="small">(실효율)</span></th>
+            <th>정산금</th>
+            <th>순수익</th>
+            <th>마진율</th>
+            <th>손익분기<br>판매가</th>
+            <th id="tgt-head">목표 마진<br>판매가</th>
+          </tr>
+        </thead>
+        <tbody id="cmp"></tbody>
+      </table>
+    </div>
+    <div id="cmp-cards" class="grid"></div>
+    <p class="scroll-hint" id="cmp-hint">표가 넓으면 좌우로 넘겨서 보세요. 손익분기·목표 마진 판매가는 10원 단위로 올림했습니다.</p>
+  </section>
+
+  <!-- ================= CHANNEL SETTINGS ================= -->
+  <section id="channels" aria-labelledby="ch-h">
+    <h2 id="ch-h">채널별 수수료 설정</h2>
+    <p class="sub">기본값은 각 채널이 공개한 2026년 12월 기준 요율입니다. 내 계약·카테고리 요율이 다르면 <strong>실제 차감률</strong> 칸을 직접 고치세요.</p>
+
+    <div class="grid">
+
+      <div class="card">
+        <span class="tag">스마트스토어</span>
+        <h3 style="font-size:15px">Npay 주문관리 + 판매수수료</h3>
+        <div class="field">
+          <label for="npay">Npay 등급 (VAT 포함)</label>
+          <select id="npay">
+            <option value="1.947" selected>영세 · 1.947%</option>
+            <option value="2.563">중소1 · 2.563%</option>
+            <option value="2.728">중소2 · 2.728%</option>
+            <option value="3.003">중소3 · 3.003%</option>
+            <option value="3.630">일반 · 3.630%</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="salesType">판매수수료 유형 (VAT 포함)</label>
+          <select id="salesType">
+            <option value="3" selected>일반 판매 · 3%</option>
+            <option value="1">판매자 마케팅 유입 · 1%</option>
+            <option value="4">브랜드스토어 · 4%</option>
+            <option value="2">브랜드스토어 마케팅 · 2%</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="r-smart">실제 차감률 (%) · 상품금액 기준</label>
+          <input type="text" inputmode="decimal" id="r-smart" value="4.947">
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="tag">쿠팡</span>
+        <h3 style="font-size:15px">카테고리 판매수수료 (VAT 별도)</h3>
+        <div class="field">
+          <label for="coupangCat">카테고리 (표기 요율 · VAT 별도)</label>
+          <select id="coupangCat">
+            <option value="10.5" selected>패션 · 10.5%</option>
+            <option value="9.6">뷰티 · 9.6%</option>
+            <option value="10.6">식품 · 10.6%</option>
+            <option value="7.8">생활용품 · 7.8%</option>
+            <option value="7.8">가전디지털 · 7.8%</option>
+            <option value="10.8">스포츠·주방·문구·도서 · 10.8%</option>
+            <option value="10.0">출산·유아 · 10.0%</option>
+            <option value="10.9">면·라면 · 10.9%</option>
+            <option value="4.0">순금·골드바 · 4.0%</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="r-coupang">실제 차감률 (%) · VAT 포함 환산</label>
+          <input type="text" inputmode="decimal" id="r-coupang" value="11.55">
+          <p class="hint">표에 10.5%로 적혀 있어도 정산에서는 10.5%×1.1 = 11.55%가 빠집니다.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="tag">크몽</span>
+        <h3 style="font-size:15px">구간별 서비스 이용료 + 결제망 3.3%</h3>
+        <p style="font-size:13px;color:var(--muted);margin:0">70만원까지 16.4%, 70만~200만원 9.4%, 200만원 초과 4.4%를 <strong>구간별로 나눠</strong> 적용하고, 결제망 이용료 3.3%와 그 합계의 부가세 10%를 더합니다(실효 21.67%·13.97%·8.47%).</p>
+        <div class="field" style="margin:10px 0 0">
+          <label for="r-kmong">직접 차감률 (%) · 비우면 구간 자동</label>
+          <input type="text" inputmode="decimal" id="r-kmong" value="" placeholder="자동 (구간 계산)">
+          <p class="hint">카테고리·등급에 따라 요율이 다르면 정산서의 실효 요율을 넣으세요. 배송비는 반영하지 않습니다.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="tag">11번가</span>
+        <h3 style="font-size:15px">카테고리 판매수수료 (VAT 포함 고시)</h3>
+        <div class="field">
+          <label for="elevenCat">카테고리</label>
+          <select id="elevenCat">
+            <option value="13.2" selected>패션·뷰티·생활·가구 · 13.2%</option>
+            <option value="11">식품·도서 · 11%</option>
+            <option value="8.8">가전·디지털 · 8.8%</option>
+            <option value="15">도서(일부) · 15%</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="r-11st">실제 차감률 (%)</label>
+          <input type="text" inputmode="decimal" id="r-11st" value="13.2">
+          <p class="hint">11번가는 VAT 포함 요율로 고시해 표기 값이 곧 정산 값입니다. 선결제 배송비에는 3.3%가 붙습니다.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="tag">G마켓 · 옥션</span>
+        <h3 style="font-size:15px">카테고리별 서비스 이용료</h3>
+        <div class="field">
+          <label for="gmarketCat">카테고리</label>
+          <select id="gmarketCat">
+            <option value="13" selected>패션·잡화·생활·가구 · 13%</option>
+            <option value="12">신선식품 · 12%</option>
+            <option value="11">생필품 · 11%</option>
+            <option value="9">가전·디지털 · 9%</option>
+            <option value="15">도서·음반 · 15%</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="r-gmarket">실제 차감률 (%)</label>
+          <input type="text" inputmode="decimal" id="r-gmarket" value="13">
+          <p class="hint">공식 표에 VAT 별도 표기가 없어 표기 요율을 그대로 씁니다. 선결제 배송비 3.3%는 따로 붙습니다.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="tag">자사몰</span>
+        <h3 style="font-size:15px">PG 결제 수수료</h3>
+        <div class="field" style="margin-bottom:0">
+          <label for="r-own">PG 수수료 (%) · 결제금액 기준</label>
+          <input type="text" inputmode="decimal" id="r-own" value="3.3">
+          <p class="hint">카드 일반 가맹점 기준 3.3% 안팎입니다. 계약 요율로 바꾸세요. 자사몰은 유입 광고비를 따로 잡아야 실제 비교가 됩니다.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= CONTENT ================= -->
+  <section id="guide">
+    <h2>한 줄 요약</h2>
+    <div class="box ok">
+      <strong>수수료는 “표기 %”가 아니라 “정산에서 실제로 빠지는 %”로 비교해야 합니다.</strong>
+      <p>네이버 판매수수료 2.73%, 쿠팡 10.5%, 크몽 16.4%는 모두 <strong>부가세 별도</strong> 표기입니다. 정산에서는 각각 3%, 11.55%, 21.67%(결제망 포함)로 빠집니다. 같은 29,900원 상품이라도 스마트스토어와 쿠팡의 순수익 차이는 1,800원 안팎이고, 월 1,000건이면 180만원입니다.</p>
+    </div>
+
+    <h2>사용법</h2>
+    <ul>
+      <li><strong>① 판매가·원가·배송비 입력</strong> — 판매가는 고객이 실제 결제한 금액(부가세 포함)을 넣습니다. 부가세 별도로 관리 중이면 <em>부가세 별도</em> 버튼을 눌러 공급가액을 넣으세요. 자동으로 1.1을 곱해 환산합니다.</li>
+      <li><strong>② 채널 요율 확인</strong> — 각 채널 카드의 카테고리·등급을 고르면 실제 차감률이 자동으로 채워집니다. 내 계약 요율이 다르면 숫자를 직접 고치세요.</li>
+      <li><strong>③ 비교표 읽기</strong> — 채널별 수수료, 정산금, 순수익, 마진율, 손익분기 판매가, 목표 마진 판매가가 한 표에 나옵니다. 가장 유리한 채널이 위쪽 결과 카드에 표시됩니다.</li>
+      <li><strong>④ 손익분기·역산 활용</strong> — “이 가격으로 팔면 남는 게 있나”는 손익분기 칸으로, “마진 20%를 내려면 얼마에 팔아야 하나”는 마지막 칸으로 확인합니다.</li>
+    </ul>
+
+    <h2>채널별 수수료 구조 (2026년 12월 17일 확인)</h2>
+    <div class="table-wrap">
+      <table>
+        <caption class="skip">채널별 수수료율과 부가세 표기</caption>
+        <thead>
+          <tr><th>채널</th><th>구성</th><th>표기 요율</th><th>정산 실차감</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>스마트스토어</strong></td>
+            <td>Npay 주문관리 + 판매수수료(유입 경로별 1개)</td>
+            <td class="num">1.947~3.630%<br>+ 2.73%</td>
+            <td class="num">1.947~3.630%<br>+ 3%</td>
+          </tr>
+          <tr>
+            <td><strong>쿠팡</strong></td>
+            <td>카테고리 판매수수료 + 배송비 3%(별도)</td>
+            <td class="num">4~10.9%</td>
+            <td class="num">4.4~11.99%<br>배송비 3.3%</td>
+          </tr>
+          <tr>
+            <td><strong>크몽</strong></td>
+            <td>서비스 이용료(구간) + 결제망 3.3% + 부가세 10%</td>
+            <td class="num">16.4 / 9.4 / 4.4%</td>
+            <td class="num">21.67 / 13.97 / 8.47%</td>
+          </tr>
+          <tr>
+            <td><strong>11번가</strong></td>
+            <td>카테고리 판매수수료(VAT 포함 고시) + 배송비 3.3%</td>
+            <td class="num">8.8~13.2%<br>(도서 15%)</td>
+            <td class="num">표기와 동일</td>
+          </tr>
+          <tr>
+            <td><strong>G마켓·옥션</strong></td>
+            <td>카테고리 서비스 이용료 + 선결제 배송비 3.3%</td>
+            <td class="num">1~15%<br>(대부분 13%)</td>
+            <td class="num">표기와 동일</td>
+          </tr>
+          <tr>
+            <td><strong>자사몰</strong></td>
+            <td>PG 결제 수수료 (광고비 별도)</td>
+            <td class="num">약 3.3%</td>
+            <td class="num">3.3%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="scroll-hint">표가 넓으면 좌우로 넘겨서 보세요.</p>
+
+    <div class="box warn">
+      <strong>월 고정비는 이 계산기에 포함되지 않습니다</strong>
+      <p>쿠팡은 배송비를 뺀 월 매출이 100만원 이상이면 판매자 서비스 이용료 <strong>월 55,000원(VAT 포함)</strong>이 붙고(가전·디지털은 500만원 이상), G마켓·옥션은 전월 판매대금 500만원 이상일 때 월 55,000원, 11번가는 전월 구매확정 500만원 이상일 때 서버 이용료 77,000원이 붙습니다. 건당으로 나눠 넣고 싶다면 월 고정비 ÷ 월 판매 건수를 광고비·기타 칸에 더하세요.</p>
+    </div>
+
+    <h2>부가세 포함·별도, 왜 2.73%가 3%로 빠지나</h2>
+    <p>플랫폼 공지에는 <strong>부가세를 뺀 요율</strong>을 소수점 셋째 자리에서 올려 적는 경우가 많습니다. 네이버 판매수수료 2.73%는 실제 2.727%이고, 여기에 부가세 10%를 더한 <strong>3%</strong>가 정산에서 빠집니다. 쿠팡 카테고리 요율표의 10.5%도 부가세 별도여서 정산은 11.55%입니다. 크몽은 서비스 이용료와 결제망 이용료를 더한 금액에 부가세 10%를 붙여 16.4%+3.3% → <strong>21.67%</strong>가 됩니다.</p>
+    <p>반대로 11번가는 카테고리 요율을 부가세 포함으로 고시합니다. 그래서 13.2%가 표기와 정산이 같습니다. <strong>채널마다 표기 기준이 다르다</strong>는 점이 마진 계산이 틀어지는 가장 흔한 원인입니다.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>같은 29,900원</th><th>공급가액</th><th>부가세</th><th>정산 시 수수료</th></tr></thead>
+        <tbody>
+          <tr><td>스마트스토어 영세 + 일반 판매</td><td class="num">27,182원</td><td class="num">2,718원</td><td class="num">1,538원 (5.14%)</td></tr>
+          <tr><td>쿠팡 패션 10.5%</td><td class="num">27,182원</td><td class="num">2,718원</td><td class="num">3,552원 (11.88%)</td></tr>
+          <tr><td>11번가 패션 13.2%</td><td class="num">27,182원</td><td class="num">2,718원</td><td class="num">3,947원 (13.20%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">배송비 3,000원을 고객이 낸 경우를 포함한 값입니다. 수수료는 상품금액과 배송비에 각각 다른 요율로 붙습니다.</p>
+
+    <h2>숫자로 보는 예시</h2>
+
+    <h3>① 판매가 29,900원 · 원가 12,000원 · 배송비 3,000원 · 광고 1,000원 (일반과세자)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>구분</th><th>스마트스토어(영세)</th><th>쿠팡(패션)</th></tr></thead>
+        <tbody>
+          <tr><td>고객 결제액 (상품+배송비)</td><td class="num">32,900원</td><td class="num">32,900원</td></tr>
+          <tr><td>플랫폼 수수료</td><td class="num">−1,538원</td><td class="num">−3,552원</td></tr>
+          <tr><td><strong>정산금(입금액)</strong></td><td class="num"><strong>31,362원</strong></td><td class="num"><strong>29,348원</strong></td></tr>
+          <tr><td>원가</td><td class="num">−12,000원</td><td class="num">−12,000원</td></tr>
+          <tr><td>택배비·포장비</td><td class="num">−3,000원</td><td class="num">−3,000원</td></tr>
+          <tr><td>광고비</td><td class="num">−1,000원</td><td class="num">−1,000원</td></tr>
+          <tr><td>낼 부가세 (매출−매입)</td><td class="num">−1,487원</td><td class="num">−1,304원</td></tr>
+          <tr><td class="num"><strong>순수익</strong></td><td class="num"><strong>13,875원</strong></td><td class="num"><strong>12,043원</strong></td></tr>
+          <tr><td>마진율 (판매가 기준)</td><td class="num">46.4%</td><td class="num">40.3%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>같은 상품을 팔아도 채널에 따라 <strong>1,831원</strong>이 갈립니다. 다만 쿠팡은 유입을 플랫폼이 만들어 주므로 광고비를 0원에 가깝게 잡을 수 있고, 스마트스토어는 유입 광고비가 더 든다는 점을 함께 봐야 합니다. 그래서 광고비 칸에 채널별 실제 광고비를 넣고 비교하세요.</p>
+
+    <h3>② 무료배송 + 배송비 판매자 부담 3,000원</h3>
+    <p>고객 배송비가 0원이면 수수료는 상품금액에만 붙습니다. 스마트스토어 영세는 29,900원×4.947% = <strong>1,479원</strong>, 쿠팡 패션은 29,900원×11.55% = <strong>3,453원</strong>입니다. 배송비를 판매자가 부담하면 정산금은 줄지 않지만 택배비 3,000원이 비용으로 나가므로, 마진은 ①보다 3,000원 적어집니다. 무료배송은 “매출을 올려주는 마케팅 비용”이지 공짜가 아닙니다.</p>
+
+    <h3>③ 크몽 350만원 판매 (외주 원가 100만원 · 일반과세자)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>단계</th><th>금액</th></tr></thead>
+        <tbody>
+          <tr><td>서비스 이용료 (70만×16.4% + 130만×9.4% + 150만×4.4%)</td><td class="num">303,000원</td></tr>
+          <tr><td>결제망 이용료 (3.3%)</td><td class="num">115,500원</td></tr>
+          <tr><td>위 두 금액의 부가세 (10%)</td><td class="num">41,850원</td></tr>
+          <tr><td><strong>정산금</strong></td><td class="num"><strong>3,039,650원</strong></td></tr>
+          <tr><td>외주 원가</td><td class="num">−1,000,000원</td></tr>
+          <tr><td>낼 부가세</td><td class="num">−185,423원</td></tr>
+          <tr><td><strong>순수익</strong></td><td class="num"><strong>1,854,227원</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>크몽은 금액이 커질수록 서비스 이용료율이 낮아지는 <strong>역누진</strong> 구조입니다. 70만원 이하 소액 판매는 실효 21.67%지만 350만원은 13.15%까지 내려갑니다. 또 개인 판매자라면 크몽이 3.3% 원천징수를 하므로, 실제 입금액은 <a href="./freelancer-tax.html">프리랜서 원천징수 계산기</a>로 한 번 더 확인하세요.</p>
+
+    <h2>손익분기 판매가와 목표 마진 역산</h2>
+    <p>표의 <strong>손익분기 판매가</strong>는 순수익이 0원이 되는 최저 판매가입니다. 원가·배송비·광고비가 고정이면 판매가를 올릴수록 마진은 늘어나므로, 이 값 아래로 내려가면 팔수록 손해입니다. <strong>목표 마진 판매가</strong>는 설정한 마진율(기본 20%)을 처음 넘기는 판매가입니다.</p>
+    <ul>
+      <li>수수료율이 높은 채널은 손익분기 판매가도 함께 올라갑니다. 쿠팡 10.5% 상품은 스마트스토어보다 손익분기점이 높습니다.</li>
+      <li>마진율은 <strong>판매가(부가세 포함)</strong>로 나눈 값입니다. 부가세 별도 기준 마진율(공급가액 대비)을 원하면 표시 값에 1.1을 곱하세요.</li>
+      <li>목표 마진이 아무리 높아도 <strong>1 − (수수료율 + 부가세 부담률)</strong>을 넘을 수는 없습니다. 그 값에 가까우면 “달성 불가(—)”로 표시됩니다.</li>
+    </ul>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>왜 네이버 수수료가 2.73%인데 3%로 빠지나요?</summary>
+        <div class="a"><p>2.73%는 부가세를 뺀 실제 요율 2.727%를 소수점 셋째 자리에서 올려 표기한 값입니다. 정산은 부가세를 포함한 3%로 계산됩니다. 여기에 Npay 주문관리 수수료(영세 1.947%~일반 3.630%)가 별도로 붙고, Npay는 <strong>상품금액과 초기 배송비</strong> 모두에, 판매수수료는 <strong>상품금액에만</strong> 붙습니다.</p></div>
+      </details>
+      <details>
+        <summary>쿠팡 10.5%면 실제로는 얼마가 빠지나요?</summary>
+        <div class="a"><p>카테고리 요율표가 부가세 별도여서 <strong>11.55%</strong>가 빠집니다. 여기에 고객이 낸 배송비의 3%(부가세 포함 3.3%)가 따로 붙습니다. 판매자 서비스 이용료 월 55,000원(배송비 제외 월 매출 100만원 이상)은 건당 계산에 넣지 않았으니 필요하면 광고비 칸에 나눠 더하세요.</p></div>
+      </details>
+      <details>
+        <summary>크몽 수수료는 20%인가요, 21.67%인가요?</summary>
+        <div class="a"><p>70만원 이하 판매는 <strong>21.67%</strong>입니다. 서비스 이용료 16.4% + 결제망 이용료 3.3% = 19.7%에, 그 합계의 부가세 10%(1.97%)가 붙기 때문입니다. 70만~200만원 구간은 13.97%, 200만원 초과분은 8.47%입니다. 구간은 누진처럼 나눠 적용합니다.</p></div>
+      </details>
+      <details>
+        <summary>부가세를 마진에서 또 빼는 게 맞나요?</summary>
+        <div class="a"><p>판매가에 포함된 부가세는 내 매출이 아니라 <strong>고객에게 받아 나중에 내는 돈</strong>입니다. 일반과세자는 매출세액에서 매입세액(원가·수수료·택배비에 붙은 부가세)을 빼고 남은 금액을 내므로, 결과적으로 <strong>부가가치에 대한 10%</strong>가 비용이 됩니다. 간이과세자는 공급대가×업종별 부가가치율×10%를 내고 매입 공제는 0.5%뿐이라 계산이 다릅니다. 이 계산기는 그 차이를 사업자 유형 select로 반영합니다.</p></div>
+      </details>
+      <details>
+        <summary>정산금과 통장에 찍히는 금액이 다른 이유는요?</summary>
+        <div class="a"><p>채널이 정산금에서 <strong>원천징수(개인 사업소득 3.3%)</strong>나 보류금, 반품 충당금을 추가로 떼는 경우가 있습니다. 특히 크몽·숨고 같은 용역 플랫폼은 지급 시 3.3%를 원천징수합니다. 정산서의 ‘공제 후 지급액’을 기준으로 확인하고, 원천징수분은 5월 종합소득세에서 정산됩니다.</p></div>
+      </details>
+      <details>
+        <summary>배송비를 고객이 내면 수수료가 더 붙나요?</summary>
+        <div class="a"><p>네. 스마트스토어는 Npay 수수료가 초기 배송비에도 붙고, 쿠팡·11번가·G마켓은 선결제 배송비에 3.3%가 붙습니다. 판매수수료(2.73%)는 배송비에 붙지 않습니다. 그래서 배송비를 3,000원 받고 실제 택배비가 3,000원이면, 배송비만으로는 100원 안팎 손해가 날 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>어느 채널이 제일 유리한가요?</summary>
+        <div class="a"><p>수수료만 보면 스마트스토어(영세·마케팅 유입)나 자사몰이 유리합니다. 하지만 쿠팡은 유입을 플랫폼이 만들어 주고, 11번가·G마켓은 기획전·쿠폰 참여 시 추가 부담이 생깁니다. <strong>같은 광고비를 넣고 비교</strong>하거나, 채널별 실제 광고비를 광고비 칸에 넣어 비교해야 결론이 뒤집히지 않습니다.</p></div>
+      </details>
+      <details>
+        <summary>요율이 또 바뀌면 어떻게 하나요?</summary>
+        <div class="a"><p>각 채널 카드의 <strong>실제 차감률</strong> 칸을 직접 고치면 바로 반영됩니다. 요율은 수시로 바뀌므로 분기마다 스마트스토어센터·쿠팡 윙·셀러오피스의 정산서와 이 계산기를 대조하세요. 아래 참고 자료의 기준일도 함께 확인하세요.</p></div>
+      </details>
+    </div>
+
+    <h2>참고 자료와 계산 기준</h2>
+    <ul class="src">
+      <li>네이버 스마트스토어 고객센터 「Npay 수수료가 무엇인가요?」 — 영세 1.947%·중소1 2.563%·중소2 2.728%·중소3 3.003%·일반 3.630%(VAT 포함, 2025년 10월 1일 00시 결제건부터). https://help.sell.smartstore.naver.com/faq/content.help?faqId=3713</li>
+      <li>네이버 스마트스토어 고객센터 「판매수수료의 정산 기준 수수료율」 — 스마트스토어 판매수수료 2.73%(정산 3%), 판매자 마케팅 0.91%(정산 1%), 브랜드스토어 3.64%(4%)·1.82%(2%). 2025년 6월 2일 결제건부터. https://help.sell.smartstore.naver.com/faq/content.help?faqId=15759</li>
+      <li>쿠팡 마켓플레이스 「알면 알수록 더 좋은, 쿠팡 수수료」(2025-08-04) — 카테고리별 4~10.9%, 판매자 서비스 이용료 월 55,000원(VAT 포함, 배송비 제외 월 매출 100만원 이상). https://marketplace.coupang.com/guide-blog/guide-news6</li>
+      <li>쿠팡 판매자 도움말 카테고리별 판매수수료 표 — 요율은 VAT 별도, 배송비에는 서비스 이용 수수료 3%(VAT 별도) 부과.</li>
+      <li>크몽 전문가센터 「서비스 이용료 개편 안내」(2024-07-01 시행) · 「판매 수수료 정책」 — 서비스 이용료 16.4%/9.4%/4.4% 구간, 결제망 이용료 3.3%, 두 금액의 부가세 10%. 350만원 판매 시 정산 3,039,650원 예시. https://kmong.com/support/expert-center/posts/588</li>
+      <li>11번가 판매이용약관 제4조(서비스이용료) 및 셀러오피스 서비스이용료 표 — 카테고리별 8.8~13.2%(VAT 포함 고시, 도서 일부 15%), 선결제 배송비 3.3%. https://www.11st.co.kr/annc/AnncMainPreview.tmall?anncCd=05</li>
+      <li>ESM PLUS G마켓·옥션 서비스 이용료 안내 — 카테고리별 1~15%, 선결제 배송비 3.3%, 서버 이용료 월 55,000원(전월 판매대금 500만원 이상). https://item.esmplus.com/gmarket-service-fee.html</li>
+      <li>부가가치세법 제30조(세율 10%), 제37조(납부세액), 제46조(신용카드 매출세액공제), 제63조(간이과세자 납부세액), 시행령 제111조(업종별 부가가치율).</li>
+    </ul>
+    <p class="small">요율 최종 확인일: 2026년 12월 17일. 플랫폼 요율·정산 정책은 예고 없이 바뀔 수 있습니다.</p>
+
+    <div class="box soft">
+      <strong>면책</strong>
+      <p>이 계산기는 공개된 요율표를 바탕으로 한 추정 도구이며 세무·회계 자문이 아닙니다. 실제 정산금은 카테고리, 판매자 등급, 계약 요율, 프로모션·쿠폰 부담, 반품·교환 처리, 보류금, 원천징수에 따라 달라집니다. 정산서의 실제 공제 내역과 대조하고, 세금 신고는 홈택스·세무 전문가와 확인하세요.</p>
+    </div>
+
+    <p class="small">다른 툴: <a href="./freelancer-tax.html">프리랜서 원천징수 실수령액 계산기</a> · <a href="./vat-calculator.html">부가세 신고 도우미</a> · <a href="./index.html">툴 목록</a> · <a href="./about.html">사이트 소개</a> · <a href="./privacy.html">개인정보처리방침</a> · <a href="./contact.html">문의·오류 제보</a></p>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> JY Web Tools · 운영 JYPLAYGAME</span>
+    <nav aria-label="하단 메뉴">
+      <a href="./index.html">툴 목록</a>
+      <a href="./freelancer-tax.html">원천징수</a>
+      <a href="./seller-margin.html">마진 비교</a>
+      <a href="./vat-calculator.html">부가세</a>
+      <a href="./privacy.html">개인정보</a>
+      <a href="./terms.html">이용약관</a>
+      <a href="./contact.html">문의</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "셀러 채널별 정산금·마진 비교기",
+  "url": "https://thswndud100-son.github.io/jy-web-tools/seller-margin.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "스마트스토어, 쿠팡, 크몽, 11번가, G마켓·옥션, 자사몰의 2025~2026년 수수료를 반영해 실수령 정산금, 순수익, 마진율, 손익분기 판매가, 목표 마진 판매가를 비교합니다."
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var nf = new Intl.NumberFormat("ko-KR");
+  function num(v){ var n = Number(String(v).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; }
+  function won(n){ return nf.format(Math.round(n)) + "원"; }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  function formatInput(el){
+    var raw = el.value;
+    var caret = el.selectionStart === null ? raw.length : el.selectionStart;
+    var digitsBefore = raw.slice(0, caret).replace(/[^0-9]/g, "").length;
+    var digits = raw.replace(/[^0-9]/g, "").slice(0, 12);
+    var formatted = digits ? nf.format(Number(digits)) : "";
+    if (formatted === raw) return;
+    el.value = formatted;
+    var pos = formatted.length, seen = 0;
+    if (digitsBefore === 0){ pos = 0; }
+    else {
+      for (var i = 0; i < formatted.length; i++){
+        if (/[0-9]/.test(formatted.charAt(i))) seen++;
+        if (seen === digitsBefore){ pos = i + 1; break; }
+      }
+    }
+    try { el.setSelectionRange(pos, pos); } catch(e){}
+  }
+
+  var state = { mode: "incl" };
+
+  var CH = [
+    { id: "smart",   name: "스마트스토어", ship: "npay" },
+    { id: "coupang", name: "쿠팡",         ship: 3.3 },
+    { id: "kmong",   name: "크몽",         ship: 0, service: true },
+    { id: "11st",    name: "11번가",       ship: 3.3 },
+    { id: "gmarket", name: "G마켓·옥션",   ship: 3.3 },
+    { id: "own",     name: "자사몰",       ship: 0 }
+  ];
+
+  function npayRate(){ return Number($("npay").value); }
+
+  function syncSmart(){
+    var base = npayRate() + Number($("salesType").value);
+    $("r-smart").value = String(Math.round(base * 1000) / 1000);
+  }
+  function syncCoupang(){
+    var base = Number($("coupangCat").value) * 1.1;
+    $("r-coupang").value = String(Math.round(base * 100) / 100);
+  }
+  function syncEleven(){ $("r-11st").value = $("elevenCat").value; }
+  function syncGmarket(){ $("r-gmarket").value = $("gmarketCat").value; }
+
+  function kmongFee(P){
+    var s = 0;
+    s += Math.min(P, 700000) * 0.164;
+    s += Math.max(0, Math.min(P, 2000000) - 700000) * 0.094;
+    s += Math.max(0, P - 2000000) * 0.044;
+    var pay = P * 0.033;
+    return (s + pay) * 1.1;
+  }
+
+  function readInputs(){
+    var raw = num($("price").value);
+    var price = state.mode === "incl" ? raw : raw * 1.1;
+    return {
+      price: price,
+      priceRaw: raw,
+      cost: num($("cost").value),
+      shipIn: num($("shipIn").value),
+      shipOut: num($("shipOut").value),
+      ads: num($("ads").value),
+      type: $("sellerType").value,
+      target: Math.max(0, Math.min(95, num($("target").value)))
+    };
+  }
+
+  function feeAt(P, ch, d){
+    var S = d.shipIn;
+    var rawRate = $("r-" + ch.id).value;
+    var rate = String(rawRate).trim() === "" ? null : num(rawRate) / 100;
+
+    if (ch.id === "kmong"){
+      return rate === null ? kmongFee(P) : P * rate;
+    }
+    if (rate === null) rate = 0;
+    if (ch.id === "smart") return P * rate + S * npayRate() / 100;
+    if (ch.id === "own")   return (P + S) * rate;
+    return P * rate + S * (ch.ship || 0) / 100;
+  }
+
+  function vatOf(sales, cost, fee, shipOut, type){
+    if (type === "general") return Math.max(0, (sales - cost - fee - shipOut) / 11);
+    if (type === "none") return 0;
+    var r = type === "simple15" ? 0.15 : type === "simple20" ? 0.20 : 0.30;
+    return Math.max(0, sales * r * 0.1 - cost * 0.005);
+  }
+
+  function calc(P, d, ch){
+    var fee = feeAt(P, ch, d);
+    var sales = P + (ch.service ? 0 : d.shipIn);
+    var vat = vatOf(sales, d.cost, fee, d.shipOut, d.type);
+    var payout = sales - fee;
+    var net = payout - d.cost - d.shipOut - d.ads - vat;
+    return { fee: fee, sales: sales, vat: vat, payout: payout, net: net, margin: P > 0 ? net / P : 0 };
+  }
+
+  // 순수익 0 또는 목표 마진을 처음 넘는 판매가를 이분법으로 찾는다 (10원 올림)
+  function solvePrice(d, ch, kind, target){
+    var lo = 0, hi = 100000000;
+    function f(P){
+      var c = calc(P, d, ch);
+      return kind === "be" ? c.net : (c.margin - target);
+    }
+    if (f(hi) < 0) return null;
+    for (var i = 0; i < 90; i++){
+      var mid = (lo + hi) / 2;
+      if (f(mid) >= 0) hi = mid; else lo = mid;
+    }
+    return Math.ceil(hi / 10) * 10;
+  }
+
+  function render(){
+    var d = readInputs();
+    var rows = [], results = [];
+
+    CH.forEach(function(ch){
+      var c = calc(d.price, d, ch);
+      var be = solvePrice(d, ch, "be");
+      var tgt = d.target > 0 ? solvePrice(d, ch, "tm", d.target / 100) : null;
+      var eff = c.sales > 0 ? c.fee / c.sales * 100 : 0;
+      results.push({ ch: ch, c: c, be: be, tgt: tgt, eff: eff });
+    });
+
+    var sorted = results.slice().sort(function(a, b){ return b.c.net - a.c.net; });
+    var best = sorted[0];
+    var second = sorted[1];
+
+    results.forEach(function(r){
+      var cls = r.ch.id === best.ch.id ? " style=\"background:var(--accent-soft)\"" : "";
+      rows.push(
+        "<tr" + cls + ">" +
+        "<td><strong>" + esc(r.ch.name) + "</strong>" + (r.ch.id === best.ch.id ? " <span class=\"small\">최고</span>" : "") + "</td>" +
+        "<td class=\"num\">" + won(r.c.fee) + "<br><span class=\"small\">" + r.eff.toFixed(2) + "%</span></td>" +
+        "<td class=\"num\">" + won(r.c.payout) + "</td>" +
+        "<td class=\"num\"><strong>" + won(r.c.net) + "</strong></td>" +
+        "<td class=\"num\">" + (r.c.margin * 100).toFixed(1) + "%</td>" +
+        "<td class=\"num\">" + (r.be === null ? "—" : won(r.be)) + "</td>" +
+        "<td class=\"num\">" + (r.tgt === null ? "—" : won(r.tgt)) + "</td>" +
+        "</tr>"
+      );
+    });
+
+    $("cmp").innerHTML = rows.join("");
+    if ($("tgt-head")) $("tgt-head").innerHTML = "목표 " + d.target + "%<br>판매가";
+
+    if ($("cmp-cards")){
+      $("cmp-cards").innerHTML = sorted.map(function(r){
+        return "<div class=\"card\">" +
+          "<span class=\"tag\">" + esc(r.ch.name) + (r.ch.id === best.ch.id ? " · 최고" : "") + "</span>" +
+          "<div style=\"font-size:22px;font-weight:800;letter-spacing:-.02em\">" + won(r.c.net) + "</div>" +
+          "<div class=\"small\">순수익 · 마진율 " + (r.c.margin * 100).toFixed(1) + "%</div>" +
+          "<ul class=\"rows\">" +
+            "<li><span class=\"k\">수수료 (" + r.eff.toFixed(2) + "%)</span><span class=\"v\">" + won(r.c.fee) + "</span></li>" +
+            "<li><span class=\"k\">정산금</span><span class=\"v\">" + won(r.c.payout) + "</span></li>" +
+            "<li><span class=\"k\">손익분기 판매가</span><span class=\"v\">" + (r.be === null ? "—" : won(r.be)) + "</span></li>" +
+            "<li><span class=\"k\">목표 " + d.target + "% 판매가</span><span class=\"v\">" + (r.tgt === null ? "—" : won(r.tgt)) + "</span></li>" +
+          "</ul></div>";
+      }).join("");
+    }
+
+    var b = best.c;
+    var gap = second ? b.net - second.c.net : 0;
+    var vatNote = "";
+    if (d.type === "general"){
+      vatNote = "일반과세자: 매출세액에서 원가·수수료·택배비의 매입세액을 뺀 차액을 낼 세금으로 계산했습니다.";
+    } else if (d.type === "none"){
+      vatNote = "면세·미가입으로 부가세를 빼지 않았습니다.";
+    } else {
+      var rr = d.type === "simple15" ? 15 : d.type === "simple20" ? 20 : 30;
+      vatNote = "간이과세자: 공급대가×부가가치율 " + rr + "%×10% − 매입 공급대가×0.5%로 계산했습니다.";
+    }
+
+    var priceIncl = b.sales - (best.ch.service ? 0 : d.shipIn);
+    var supply = priceIncl / 1.1;
+
+    var cls = b.net >= 0 ? "" : "minus";
+    $("result").innerHTML =
+      "<p class=\"label\">가장 유리한 채널 · " + esc(best.ch.name) + "</p>" +
+      "<p class=\"big\" style=\"color:" + (b.net >= 0 ? "inherit" : "var(--warn)") + "\">" + nf.format(Math.round(b.net)) + "<small>원</small></p>" +
+      "<p class=\"small\" style=\"margin:0\">이 채널의 1건당 순수익(마진)입니다 · 마진율 " + (b.margin * 100).toFixed(1) + "%</p>" +
+      "<ul class=\"rows\">" +
+        "<li><span class=\"k\">판매가 (VAT 포함)</span><span class=\"v\">" + won(priceIncl) + "</span></li>" +
+        "<li><span class=\"k\">공급가액 / 부가세</span><span class=\"v\">" + nf.format(Math.round(supply)) + " / " + nf.format(Math.round(priceIncl - supply)) + "</span></li>" +
+        "<li><span class=\"k\">고객 배송비</span><span class=\"v\">" + won(best.ch.service ? 0 : d.shipIn) + "</span></li>" +
+        "<li><span class=\"k\">수수료 (" + best.eff.toFixed(2) + "%)</span><span class=\"v\">−" + won(b.fee) + "</span></li>" +
+        "<li><span class=\"k\">정산금 (입금액)</span><span class=\"v\">" + won(b.payout) + "</span></li>" +
+        "<li><span class=\"k\">원가</span><span class=\"v\">−" + won(d.cost) + "</span></li>" +
+        "<li><span class=\"k\">택배비·포장비</span><span class=\"v\">−" + won(d.shipOut) + "</span></li>" +
+        "<li><span class=\"k\">광고비·기타</span><span class=\"v\">−" + won(d.ads) + "</span></li>" +
+        "<li><span class=\"k\">낼 부가세</span><span class=\"v\">" + (b.vat > 0 ? "−" : "") + won(b.vat) + "</span></li>" +
+        "<li class=\"sum\"><span class=\"k\">순수익(마진)</span><span class=\"v\">" + won(b.net) + "</span></li>" +
+      "</ul>" +
+      (second ? "<p class=\"delta\">2위 " + esc(second.ch.name) + "(" + won(second.c.net) + ")보다 " + (b.net >= 0 ? "<strong>" + won(gap) + "</strong> 더 남습니다." : "손실이 <strong>" + won(gap) + "</strong> 적습니다.") + "</p>" : "") +
+      "<p class=\"delta zero\">" + vatNote + "</p>";
+
+    if (b.net < 0){
+      $("result").insertAdjacentHTML("beforeend", "<p class=\"delta minus\">이 가격으로는 팔수록 손해입니다. 손익분기 판매가는 " + (best.be === null ? "계산 범위를 넘습니다" : won(best.be)) + "입니다.</p>");
+    }
+
+    $("year").textContent = new Date().getFullYear();
+  }
+
+  // --- events ---
+  ["price","cost","shipIn","shipOut","ads","target"].forEach(function(id){
+    $(id).addEventListener("input", function(){
+      formatInput(this);
+      render();
+    });
+  });
+  ["sellerType","npay","salesType","coupangCat","elevenCat","gmarketCat"].forEach(function(id){
+    $(id).addEventListener("change", function(){
+      if (id === "npay" || id === "salesType") syncSmart();
+      if (id === "coupangCat") syncCoupang();
+      if (id === "elevenCat") syncEleven();
+      if (id === "gmarketCat") syncGmarket();
+      render();
+    });
+  });
+  ["r-smart","r-coupang","r-kmong","r-11st","r-gmarket","r-own"].forEach(function(id){
+    $(id).addEventListener("input", render);
+  });
+
+  $("mode-incl").addEventListener("click", function(){
+    state.mode = "incl";
+    this.setAttribute("aria-pressed","true");
+    $("mode-excl").setAttribute("aria-pressed","false");
+    $("price-hint").textContent = "쿠폰·즉시할인을 적용한 뒤 고객이 실제로 결제한 금액을 넣으세요. 수수료는 이 금액을 기준으로 부과됩니다.";
+    render();
+  });
+  $("mode-excl").addEventListener("click", function(){
+    state.mode = "excl";
+    this.setAttribute("aria-pressed","true");
+    $("mode-incl").setAttribute("aria-pressed","false");
+    $("price-hint").textContent = "세금계산서·정산서의 공급가액(VAT 별도)을 넣으면 1.1을 곱해 부가세 포함 금액으로 환산합니다.";
+    render();
+  });
+
+  document.querySelectorAll("[data-price]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var v = btn.getAttribute("data-price");
+      $("price").value = nf.format(Number(v));
+      document.querySelectorAll("[data-price]").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      render();
+    });
+  });
+  $("price").addEventListener("input", function(){
+    document.querySelectorAll("[data-price]").forEach(function(x){ x.removeAttribute("aria-pressed"); });
+  });
+
+  $("year").textContent = new Date().getFullYear();
+  ["price","cost","shipIn","shipOut","ads"].forEach(function(id){ formatInput($(id)); });
+  syncSmart(); syncCoupang(); syncEleven(); syncGmarket();
+  render();
+})();
+</script>
+
+</body>
+</html>
