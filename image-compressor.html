@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이미지 용량 줄이기 · WebP 변환 · EXIF(GPS) 제거 — 서버 전송 없는 브라우저 압축 | JY Web Tools</title>
+<meta name="description" content="사진을 올려 품질·최대 크기·목표 KB를 정하면 브라우저 안에서 다시 인코딩해 용량을 줄입니다. JPG·PNG·WebP 변환, 원본 대비 절감률 표시, 즉시 다운로드. Canvas 재인코딩으로 GPS·촬영정보 같은 EXIF가 자동 제거되고 파일은 서버로 전송되지 않습니다.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://thswndud100-son.github.io/jy-web-tools/image-compressor.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JY Web Tools">
+<meta property="og:title" content="이미지 용량 줄이기 · WebP 변환 · EXIF 제거 (서버 전송 없음)">
+<meta property="og:description" content="품질과 최대 크기로 사진 용량을 줄이고, GPS·촬영정보를 지우고, JPG·PNG·WebP로 변환합니다. 브라우저 안에서만.">
+<meta property="og:url" content="https://thswndud100-son.github.io/jy-web-tools/image-compressor.html">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fff'%3EJY%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/style.css">
+<style>
+  /* 이 페이지 전용 */
+  .drop{border:2px dashed var(--line); border-radius:var(--radius); padding:24px 18px; text-align:center;
+        background:var(--surface); cursor:pointer; display:block}
+  .drop.over{border-color:var(--accent); background:var(--accent-soft)}
+  .drop strong{display:block; margin-bottom:4px}
+  .drop p{margin:0; font-size:13px; color:var(--muted)}
+  .drop input[type="file"]{display:none}
+  .range-row{display:flex; align-items:center; gap:10px}
+  .range-row input[type="range"]{flex:1; accent-color:var(--accent); height:34px}
+  .range-row output{font-size:13px; color:var(--muted); min-width:48px; text-align:right; font-variant-numeric:tabular-nums}
+  .btns{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .btn{appearance:none; font:inherit; font-size:14px; font-weight:700; cursor:pointer;
+       border-radius:var(--radius-sm); padding:11px 15px; min-height:44px; border:1px solid var(--line);
+       background:var(--surface); color:var(--text)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  a.btn{display:inline-flex; align-items:center; justify-content:center; text-decoration:none}
+  a.btn:hover{text-decoration:none}
+  .item{display:flex; gap:12px; align-items:center; padding:12px; border:1px solid var(--line);
+        border-radius:var(--radius-sm); background:var(--surface); margin-bottom:10px}
+  .item img{width:56px; height:56px; object-fit:cover; border-radius:8px; background:var(--surface-2); flex:none}
+  .item .txt{flex:1 1 auto; min-width:0}
+  .item .fname{font-size:13.5px; font-weight:700; margin:0 0 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .item .meta{font-size:12.5px; color:var(--muted); margin:0; line-height:1.5}
+  .item .save{flex:none}
+  .item .save .btn{padding:9px 12px; min-height:40px; font-size:13px}
+  .sum{font-size:13.5px; color:var(--muted); margin:0 0 12px}
+  .sum strong{color:var(--text)}
+  .err{color:var(--warn); font-size:13px}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#tool">압축 도구로 바로 가기</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="./index.html" aria-label="JY Web Tools 홈">
+      <span class="logo" aria-hidden="true">JY</span>
+      <span class="name">JY Web Tools</span>
+    </a>
+    <nav class="site" aria-label="주요 메뉴">
+      <a href="./index.html">툴 목록</a>
+      <a href="./about.html" class="hide-sm">소개</a>
+      <a href="./terms.html" class="hide-sm">이용약관</a>
+      <a href="./contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="pill new">NEW · 사진은 서버로 전송되지 않습니다</span>
+    <h1>이미지 용량 줄이기 · WebP 변환<br><span style="font-size:.62em;font-weight:700">EXIF(GPS·촬영정보) 제거까지</span></h1>
+    <p class="lead">사진을 끌어다 놓고 <strong>품질</strong>과 <strong>최대 크기</strong>를 정하면 브라우저가 다시 인코딩해 용량을 줄입니다. <strong>JPG·PNG·WebP</strong> 중 원하는 형식으로 바꾸고, 목표 <strong>KB</strong>에 맞춰 화질을 자동 조정하며, 원본 대비 <strong>절감률</strong>을 바로 보여줍니다. 다시 인코딩하는 과정에서 <strong>GPS 위치·촬영시각·카메라 기종 같은 EXIF가 자동으로 사라집니다.</strong> 파일은 어디에도 업로드되지 않습니다.</p>
+  </div>
+
+  <!-- ================= TOOL ================= -->
+  <section id="tool" aria-labelledby="tool-h">
+    <h2 id="tool-h">사진 압축하기</h2>
+
+    <div class="panel">
+      <label class="drop" id="drop" for="file">
+        <strong>사진 선택 또는 여기로 끌어다 놓기 (여러 장 가능)</strong>
+        <p>JPG · PNG · WebP · GIF(첫 장) — 처리 결과는 이 브라우저 안에서만 만들어집니다</p>
+        <input type="file" id="file" accept="image/*" multiple>
+      </label>
+
+      <div class="tool" style="margin-top:16px">
+        <div>
+          <div class="field">
+            <label for="format">출력 형식</label>
+            <select id="format">
+              <option value="image/jpeg" selected>JPG (JPEG) — 호환성 가장 좋음</option>
+              <option value="image/webp">WebP — 같은 화질에 더 작음</option>
+              <option value="image/png">PNG — 무손실, 투명 배경 유지</option>
+            </select>
+            <p class="hint">WebP는 크롬·엣지·사파리·파이어폭스 최신 버전에서 열립니다. 오래된 프로그램이나 일부 커뮤니티 게시판은 WebP 업로드를 막는 경우가 있어, 그럴 때는 JPG를 쓰세요.</p>
+          </div>
+
+          <div class="field">
+            <label for="quality">화질 (품질)</label>
+            <div class="range-row">
+              <input type="range" id="quality" min="10" max="100" step="1" value="80">
+              <output id="qualityOut">80%</output>
+            </div>
+            <p class="hint">JPG·WebP에서만 적용됩니다. 70~80%면 눈으로 차이를 느끼기 어렵고 용량은 크게 줄어듭니다. 50% 아래로 내리면 사진 가장자리와 어두운 부분에 블록이 보일 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="field">
+            <label for="maxDim">최대 긴 변 (해상도)</label>
+            <select id="maxDim">
+              <option value="0" selected>원본 크기 유지</option>
+              <option value="3840">3,840px (4K)</option>
+              <option value="2560">2,560px</option>
+              <option value="1920">1,920px (블로그·쇼핑몰 권장)</option>
+              <option value="1280">1,280px</option>
+              <option value="800">800px (상세페이지 썸네일)</option>
+            </select>
+            <p class="hint">가로·세로 중 긴 쪽을 이 값에 맞춰 비율을 유지한 채 줄입니다. 화면에 보이는 크기보다 큰 사진은 용량만 차지하므로, 블로그 본문은 1,200~1,920px이면 충분합니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="targetKb">목표 용량 (KB, 선택)</label>
+            <input type="number" id="targetKb" value="0" min="0" max="20000" step="10" inputmode="numeric" placeholder="0이면 목표 없음">
+            <div class="chips" role="group" aria-label="목표 용량 빠른 선택">
+              <button type="button" class="chip" data-kb="0">목표 없음</button>
+              <button type="button" class="chip" data-kb="500">500KB</button>
+              <button type="button" class="chip" data-kb="300">300KB</button>
+              <button type="button" class="chip" data-kb="200">200KB</button>
+              <button type="button" class="chip" data-kb="100">100KB</button>
+            </div>
+            <p class="hint">값을 넣으면 목표를 넘지 않는 선에서 <strong>가장 높은 화질</strong>을 자동으로 찾습니다. 화질을 최저로 낮춰도 넘으면 해상도를 단계적으로 줄입니다.</p>
+          </div>
+
+          <div class="btns">
+            <button type="button" class="btn" id="clear">목록 비우기</button>
+            <button type="button" class="btn primary" id="saveAll" disabled>모두 저장</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px">
+        <p class="sum" id="summary">사진을 선택하면 원본과 결과 용량을 비교해 보여줍니다.</p>
+        <div id="list"></div>
+      </div>
+    </div>
+
+    <div class="box soft" style="margin-top:18px">
+      <strong>이 도구가 하는 일과 하지 않는 일</strong>
+      <p><strong>합니다</strong> — 크기 변경, 다시 인코딩(압축), JPG·PNG·WebP 변환, EXIF 제거, 일괄 처리, 즉시 다운로드.</p>
+      <p><strong>하지 않습니다</strong> — 얼굴·피부 보정, 배경 제거, 워터마크, 자르기(크롭). 사진 자체를 편집하지 않고 <strong>용량과 형식만</strong> 바꿉니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= CONTENT ================= -->
+  <section id="guide">
+    <h2>한 줄 요약</h2>
+    <div class="box ok">
+      <strong>용량은 “픽셀 수 × 화질”로 정해집니다</strong>
+      <p>사진 파일이 큰 이유는 대부분 <strong>해상도</strong>입니다. 3,000×4,000 사진을 긴 변 1,920px로 줄이면 픽셀 수가 <strong>약 12분의 1</strong>로 줄어듭니다. 여기에 품질 80%로 다시 저장하면 원본 4~5MB가 수백 KB로 떨어지는 것이 보통입니다. 화질을 90%에서 80%로 10%포인트 낮추는 것보다, <strong>해상도를 절반으로 줄이는 쪽이 용량을 훨씬 많이 줄입니다.</strong></p>
+    </div>
+
+    <h2>사용법</h2>
+    <ul>
+      <li><strong>사진 선택</strong> — 여러 장을 한 번에 고르거나 끌어다 놓습니다. 고르는 즉시 압축이 끝나고 결과 카드가 쌓입니다.</li>
+      <li><strong>출력 형식</strong> — JPG는 어디에나 올라가고, WebP는 같은 화질에서 20~35% 더 작습니다. 투명 배경이 필요하면 PNG나 WebP를 고르세요(JPG는 투명 부분이 흰색으로 채워집니다).</li>
+      <li><strong>화질</strong> — 70~80%를 권합니다. 인쇄용 원본을 남길 생각이라면 90% 이상으로 한 번 더 저장하세요.</li>
+      <li><strong>최대 긴 변</strong> — 블로그·쇼핑몰은 1,200~1,920px이면 충분합니다. 800px는 목록 썸네일용입니다.</li>
+      <li><strong>목표 용량</strong> — 업로드 제한이 500KB처럼 정해져 있을 때 숫자를 넣으면, 그 선을 넘지 않는 최고 화질을 자동으로 찾습니다.</li>
+      <li><strong>저장</strong> — 카드의 ‘저장’을 누르면 결과 파일이 내려받아집니다. 원본 파일은 그대로 남아 있습니다.</li>
+    </ul>
+
+    <h2>EXIF가 사라지면 무엇이 없어지나</h2>
+    <p>스마트폰 사진에는 눈에 보이지 않는 <strong>EXIF</strong> 정보가 붙어 있습니다. Canvas에 다시 그려 인코딩하면 이 정보는 파일에 남지 않습니다. 사진을 올리기 전에 위치 정보를 지우고 싶을 때 유용합니다.</p>
+    <div class="table-wrap">
+      <table>
+        <caption class="skip">재인코딩 후 남는 정보와 사라지는 정보</caption>
+        <thead><tr><th>항목</th><th>결과</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><td>GPS 위·경도</td><td><strong>사라짐</strong></td><td>촬영 장소가 드러나지 않습니다. 중고 거래·블로그 사진에서 특히 중요합니다.</td></tr>
+          <tr><td>촬영 일시</td><td><strong>사라짐</strong></td><td>언제 찍었는지가 파일에 남지 않습니다. 사진 앱의 정렬은 촬영일 기준이므로, 보관용이라면 원본을 따로 두세요.</td></tr>
+          <tr><td>카메라·렌즈 기종, 조리개·ISO</td><td><strong>사라짐</strong></td><td>촬영 설정 정보가 없어집니다.</td></tr>
+          <tr><td>회전 정보(orientation)</td><td>픽셀에 반영</td><td>세로로 찍은 사진이 눕지 않도록 <strong>보이는 방향 그대로</strong> 다시 그립니다. 회전 정보 자체는 남지 않습니다.</td></tr>
+          <tr><td>화면에 보이는 그림</td><td>유지</td><td>해상도·화질을 낮춘 만큼만 달라집니다.</td></tr>
+          <tr><td>파일 이름</td><td>새로 붙임</td><td><code>원본이름-compressed.jpg</code> 형태로 저장합니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="scroll-hint">표가 넓으면 좌우로 넘겨서 보세요.</p>
+    <p>정리하면 <strong>“위치·촬영정보를 지우고 싶다면 이 도구를 거치면 됩니다.”</strong> 반대로 <strong>촬영 정보를 보존해야 하는 사진(보정용 원본, 증빙 자료)</strong>은 압축본이 아니라 원본을 보관하세요. EXIF를 지우는 것과 화질을 낮추는 것은 별개이므로, 화질 100%·원본 크기로 저장해도 메타데이터는 사라집니다.</p>
+
+    <h2>형식별 차이</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>형식</th><th>압축</th><th>투명 배경</th><th>용량</th><th>쓰는 곳</th></tr></thead>
+        <tbody>
+          <tr><td>JPG</td><td>손실</td><td>불가(흰색)</td><td>작음</td><td>블로그·쇼핑몰·정부 사이트·이메일 첨부</td></tr>
+          <tr><td>WebP</td><td>손실/무손실</td><td>가능</td><td>가장 작음</td><td>웹사이트·블로그 본문(최신 브라우저)</td></tr>
+          <tr><td>PNG</td><td>무손실</td><td>가능</td><td>큼</td><td>로고·아이콘·스크린샷·투명 이미지</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>사진을 PNG로 저장하면 용량이 오히려 늘어날 수 있습니다. PNG는 사진처럼 색이 연속으로 변하는 이미지에 맞는 형식이 아닙니다. <strong>사진은 JPG나 WebP, 로고·아이콘은 PNG</strong>가 기본입니다.</p>
+
+    <h2>목표 KB에 맞추는 순서</h2>
+    <ol>
+      <li><strong>화질을 먼저 낮춥니다.</strong> 80%에서 시작해 목표를 넘으면 70%, 60%로 내려가며 가장 높은 화질을 찾습니다.</li>
+      <li><strong>화질을 최저(30%)로 낮춰도 넘으면 해상도를 줄입니다.</strong> 긴 변을 80%씩 줄여가며 다시 시도합니다.</li>
+      <li><strong>그래도 안 되면 카드에 경고가 뜹니다.</strong> 목표를 조금 올리거나 최대 긴 변을 직접 낮추세요.</li>
+    </ol>
+    <p>예를 들어 4,000×3,000 사진을 200KB에 맞추려면, 1,920px·품질 75%에서 한 번에 들어가는 경우가 많습니다. 들어가지 않으면 1,280px로 낮추는 편이 품질 30%로 뭉개는 것보다 보기 좋습니다.</p>
+
+    <h2>숫자로 보는 예시</h2>
+    <ul>
+      <li><strong>스마트폰 원본</strong> 3,000×4,000 · 4.8MB → 긴 변 1,920px · JPG 품질 80% → 보통 300~500KB (약 90% 절감)</li>
+      <li><strong>같은 사진을 WebP 80%</strong>로 → JPG보다 20~30% 더 작음. 블로그 본문에 쓰기 좋습니다.</li>
+      <li><strong>스크린샷</strong> 1,080×2,400 PNG · 1.2MB → JPG 85%로 200KB 안팎. 글자가 많은 화면은 85% 이상을 권합니다.</li>
+      <li><strong>증명사진·여권사진</strong>처럼 규격과 KB가 함께 정해진 경우는 <a href="./id-photo.html">증명사진 규격 맞추기</a> 도구가 더 편합니다.</li>
+    </ul>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>사진이 정말 서버로 안 가나요?</summary>
+        <div class="a"><p>네. 파일은 브라우저 메모리로만 읽히고, 자르기·압축·저장 모두 <code>canvas</code>와 <code>Blob</code>으로 처리됩니다. 처리 중 네트워크 요청을 보내지 않으므로, 페이지를 연 뒤 인터넷을 끊어도 동작합니다(페이지를 처음 불러올 때만 접속이 필요합니다).</p></div>
+      </details>
+      <details>
+        <summary>여러 장을 한 번에 할 수 있나요?</summary>
+        <div class="a"><p>가능합니다. 파일 선택 창에서 여러 장을 고르거나 끌어다 놓으면 한 장씩 차례로 처리합니다. 20장이 넘으면 휴대폰에서 시간이 걸릴 수 있으니 5~10장씩 나눠 처리하세요.</p></div>
+      </details>
+      <details>
+        <summary>품질 100%인데도 용량이 줄어드는 이유는?</summary>
+        <div class="a"><p>다시 인코딩하면 원본의 압축 손실이 한 번 더 누적되고, 촬영 정보(EXIF)와 미리보기 이미지가 빠지기 때문입니다. 화질 100%로도 메타데이터는 사라지므로, 위치 정보를 지우는 목적이라면 이 방법으로 충분합니다.</p></div>
+      </details>
+      <details>
+        <summary>WebP로 바꿨더니 어떤 프로그램에서 안 열립니다</summary>
+        <div class="a"><p>오래된 이미지 뷰어나 일부 게시판은 WebP를 지원하지 않습니다. 그럴 때는 출력 형식을 JPG로 다시 저장하세요. 최신 브라우저(크롬·엣지·사파리 14 이상·파이어폭스)는 모두 WebP를 표시합니다.</p></div>
+      </details>
+      <details>
+        <summary>아이폰 HEIC 사진도 되나요?</summary>
+        <div class="a"><p>브라우저가 HEIC를 직접 열 수 있으면 처리되지만, 대부분의 데스크톱 브라우저는 지원하지 않습니다. 아이폰에서 <strong>설정 → 카메라 → 포맷 → 높은 호환성</strong>으로 바꾸면 JPG로 찍히고, 이미 찍은 사진은 공유할 때 ‘호환성 우선’으로 내보내면 JPG가 됩니다.</p></div>
+      </details>
+      <details>
+        <summary>사진이 회전되어 나옵니다</summary>
+        <div class="a"><p>세로로 찍은 사진의 회전 정보를 픽셀에 반영해 다시 그리기 때문입니다. 대부분의 화면에서 올바르게 보이지만, 회전 정보를 읽는 일부 프로그램에서는 다르게 보일 수 있습니다. 그런 경우 원본을 그대로 쓰는 편이 안전합니다.</p></div>
+      </details>
+      <details>
+        <summary>용량은 줄었는데 화질이 눈에 띄게 나빠졌습니다</summary>
+        <div class="a"><p>해상도를 너무 낮췄거나 품질이 50% 아래로 내려간 경우입니다. 최대 긴 변을 한 단계 올리고 화질을 80%로 다시 시도해 보세요. 글자가 많은 스크린샷은 JPG보다 PNG가 더 선명합니다.</p></div>
+      </details>
+      <details>
+        <summary>원본 파일이 지워지나요?</summary>
+        <div class="a"><p>아니요. 이 도구는 원본을 읽기만 하고, 내려받는 파일은 별도의 새 파일입니다. 원본은 선택한 위치에 그대로 있습니다.</p></div>
+      </details>
+    </div>
+
+    <h2>참고 자료와 처리 방식</h2>
+    <ul class="src">
+      <li>MDN Web Docs — <code>createImageBitmap()</code>의 <code>imageOrientation: "from-image"</code> 옵션(회전 정보를 픽셀에 반영).</li>
+      <li>MDN Web Docs — <code>HTMLCanvasElement.toBlob()</code>과 <code>image/jpeg</code>·<code>image/webp</code> 품질 인자.</li>
+      <li>W3C — HTML Standard, Canvas 2D Context(그리기·크기 조정 시 메타데이터가 복사되지 않음).</li>
+      <li>CIPA / JEITA — Exchangeable image file format(EXIF) 규격: GPS, 촬영일시, 기기 정보 항목.</li>
+      <li>Google — WebP 압축·품질 문서: 같은 화질에서 JPEG보다 25~34% 작은 것을 목표로 설계.</li>
+    </ul>
+    <p class="small">기준 확인일: 2026년 12월 17일. 결과 용량은 원본 내용·해상도·브라우저 인코더에 따라 달라지며, 카드에 표시되는 값이 실제 내려받는 파일의 크기입니다.</p>
+
+    <div class="box soft">
+      <strong>면책</strong>
+      <p>이 도구는 이미지 파일의 크기와 형식을 바꾸는 도구이며, 원본 보존이나 백업을 대신하지 않습니다. 압축본을 올린 뒤 원본이 필요해지는 경우가 있으니, 중요한 사진은 원본을 따로 보관하세요. 업로드 대상 사이트의 이미지 규격·용량 정책은 해당 사이트 안내를 확인하세요.</p>
+    </div>
+
+    <p class="small">다른 툴: <a href="./id-photo.html">증명사진·여권사진 규격 맞추기</a> · <a href="./unemployment-benefit.html">실업급여 예상 수령액 계산기</a> · <a href="./loan-interest.html">대출 이자·상환방식 비교기</a> · <a href="./index.html">툴 목록</a></p>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> JY Web Tools · 운영 JYPLAYGAME</span>
+    <nav aria-label="하단 메뉴">
+      <a href="./index.html">툴 목록</a>
+      <a href="./freelancer-tax.html">원천징수</a>
+      <a href="./seller-margin.html">마진 비교</a>
+      <a href="./vat-calculator.html">부가세</a>
+      <a href="./youtube-revenue.html">유튜브 수익</a>
+      <a href="./id-photo.html">증명사진</a>
+      <a href="./severance-pay.html">퇴직금</a>
+      <a href="./annual-leave.html">연차수당</a>
+      <a href="./unemployment-benefit.html">실업급여</a>
+      <a href="./loan-interest.html">대출이자</a>
+      <a href="./image-compressor.html">이미지 압축</a>
+      <a href="./privacy.html">개인정보</a>
+      <a href="./terms.html">이용약관</a>
+      <a href="./contact.html">문의</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "이미지 용량 줄이기 · WebP 변환 · EXIF 제거",
+  "url": "https://thswndud100-son.github.io/jy-web-tools/image-compressor.html",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "브라우저 Canvas로 사진을 다시 인코딩해 용량을 줄이고 JPG·PNG·WebP로 변환하며, 목표 KB에 맞춰 화질을 자동 조정합니다. 재인코딩으로 EXIF(GPS·촬영정보)가 제거되고 파일은 서버로 전송되지 않습니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "이미지 압축할 때 사진이 서버로 전송되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전송되지 않습니다. 파일은 브라우저 메모리로 읽혀 canvas와 Blob으로만 처리되며, 네트워크 요청을 보내지 않습니다. 페이지를 연 뒤 인터넷을 끊어도 동작합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "사진의 GPS 위치 정보도 지워지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. canvas에 다시 그려 인코딩하면 EXIF가 복사되지 않으므로 GPS 위·경도, 촬영 일시, 카메라 기종이 제거됩니다. 화질 100%로 저장해도 메타데이터는 사라집니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "사진 용량을 줄이는 가장 효과적인 방법은?",
+      "acceptedAnswer": { "@type": "Answer", "text": "해상도를 줄이는 것이 가장 효과적입니다. 3,000×4,000 사진을 긴 변 1,920px로 줄이면 픽셀 수가 약 12분의 1이 됩니다. 그다음 품질을 70~80%로 맞추면 원본 4~5MB가 수백 KB로 줄어듭니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "WebP로 변환하면 어떤 단점이 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "같은 화질에서 JPG보다 20~35% 작지만, 오래된 이미지 뷰어나 일부 게시판은 WebP 업로드·표시를 지원하지 않습니다. 그런 곳에는 JPG를 쓰세요." }
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var nf = new Intl.NumberFormat("ko-KR");
+  var items = [];   // {file, name, url, blob, w, h, ow, oh, q, ok, error, id}
+
+  function kb(n){ return nf.format(Math.round(n / 1024)) + "KB"; }
+  function mb(n){ return (n / 1048576).toFixed(2) + "MB"; }
+  function sizeText(n){ return n >= 1048576 ? mb(n) : kb(n); }
+  function extFor(mime){ return mime === "image/webp" ? "webp" : mime === "image/png" ? "png" : "jpg"; }
+  function baseName(name){
+    return String(name || "image").replace(/\.[^.]+$/, "").slice(0, 60) || "image";
+  }
+
+  function loadBitmap(file){
+    if (window.createImageBitmap){
+      return createImageBitmap(file, { imageOrientation: "from-image" })
+        .then(function(b){ return { src: b, w: b.width, h: b.height }; })
+        .catch(function(){ return loadImg(file); });
+    }
+    return loadImg(file);
+  }
+  function loadImg(file){
+    return new Promise(function(resolve, reject){
+      var url = URL.createObjectURL(file);
+      var im = new Image();
+      im.onload = function(){ resolve({ src: im, w: im.naturalWidth, h: im.naturalHeight }); };
+      im.onerror = function(){ URL.revokeObjectURL(url); reject(new Error("decode")); };
+      im.src = url;
+    });
+  }
+
+  function toBlob(canvas, mime, q){
+    return new Promise(function(resolve){
+      try {
+        canvas.toBlob(function(b){ resolve(b); }, mime, q);
+      } catch(e){ resolve(null); }
+    });
+  }
+
+  function drawTo(canvas, src, w, h, mime){
+    canvas.width = w;
+    canvas.height = h;
+    var g = canvas.getContext("2d");
+    g.clearRect(0, 0, w, h);
+    if (mime === "image/jpeg"){
+      g.fillStyle = "#ffffff";
+      g.fillRect(0, 0, w, h);
+    }
+    g.imageSmoothingEnabled = true;
+    g.imageSmoothingQuality = "high";
+    g.drawImage(src, 0, 0, w, h);
+    return canvas;
+  }
+
+  function targetDims(w, h){
+    var maxDim = Number($("maxDim").value) || 0;
+    var longSide = Math.max(w, h);
+    if (!maxDim || longSide <= maxDim) return { w: w, h: h };
+    var r = maxDim / longSide;
+    return { w: Math.max(1, Math.round(w * r)), h: Math.max(1, Math.round(h * r)) };
+  }
+
+  // 목표 KB에 맞는 (해상도, 화질) 찾기
+  function encode(src, mime, q, limit){
+    var dims = targetDims(src.w, src.h);
+    var canvas = document.createElement("canvas");
+    var attempt = { w: dims.w, h: dims.h };
+
+    function attemptEncode(){
+      drawTo(canvas, src.src, attempt.w, attempt.h, mime);
+      if (!limit){
+        return toBlob(canvas, mime, q).then(function(b){
+          return { blob: b, w: attempt.w, h: attempt.h, q: q };
+        });
+      }
+      var lo = 0.30, hi = Math.max(0.30, q), best = null, i = 0;
+      function step(){
+        if (i >= 6) return Promise.resolve(best);
+        i++;
+        var qq = (lo + hi) / 2;
+        return toBlob(canvas, mime, qq).then(function(b){
+          if (!b) return best;
+          if (b.size <= limit){ best = { blob: b, w: attempt.w, h: attempt.h, q: qq }; lo = qq; }
+          else { hi = qq; }
+          return step();
+        });
+      }
+      return step().then(function(found){
+        if (found) return found;
+        // 최저 화질에서도 초과 → 해상도 축소
+        return toBlob(canvas, mime, 0.30).then(function(smallest){
+          if (smallest && smallest.size <= limit){
+            return { blob: smallest, w: attempt.w, h: attempt.h, q: 0.30 };
+          }
+          var nw = Math.round(attempt.w * 0.8), nh = Math.round(attempt.h * 0.8);
+          if (nw < 160 || nh < 160){
+            return { blob: smallest, w: attempt.w, h: attempt.h, q: 0.30, over: true };
+          }
+          attempt = { w: nw, h: nh };
+          return attemptEncode();
+        });
+      });
+    }
+    return attemptEncode();
+  }
+
+  function itemHtml(it){
+    if (it.error){
+      return "<div class=\"item\" data-id=\"" + it.id + "\"><div class=\"txt\"><p class=\"fname\">" +
+        escapeHtml(it.name) + "</p><p class=\"err\">" + it.error + "</p></div></div>";
+    }
+    if (!it.blob){
+      return "<div class=\"item\" data-id=\"" + it.id + "\"><div class=\"txt\"><p class=\"fname\">" +
+        escapeHtml(it.name) + "</p><p class=\"meta\">변환 중… " + sizeText(it.size) + "</p></div></div>";
+    }
+    return "<div class=\"item\" data-id=\"" + it.id + "\">" +
+      "<img src=\"" + it.url + "\" alt=\"압축 결과 미리보기\" loading=\"lazy\">" +
+      "<div class=\"txt\"><p class=\"fname\">" + escapeHtml(it.name) + "</p>" +
+      "<p class=\"meta\"><strong>" + sizeText(it.size) + "</strong> → <strong>" + sizeText(it.blob.size) + "</strong> (" +
+        (it.size > 0 ? Math.round((1 - it.blob.size / it.size) * 100) : 0) + "% 절감) · " +
+        it.ow + "×" + it.oh + " → " + it.w + "×" + it.h +
+        (it.mime === "image/png" ? " · PNG" : " · 품질 " + Math.round(it.q * 100) + "%") +
+        (it.over ? " · <span class=\"err\">목표 미달</span>" : "") + "</p></div>" +
+      "<div class=\"save\"><a class=\"btn\" download=\"" + it.download + "\" href=\"" + it.url + "\">저장</a></div></div>";
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c];
+    });
+  }
+
+  function renderItem(it){
+    var holder = document.querySelector("[data-id=\"" + it.id + "\"]");
+    if (holder){ holder.outerHTML = itemHtml(it); }
+    else { $("list").insertAdjacentHTML("beforeend", itemHtml(it)); }
+  }
+
+  function renderSummary(){
+    var done = items.filter(function(i){ return i.blob; });
+    var total = done.reduce(function(a, i){ return a + i.size; }, 0);
+    var out = done.reduce(function(a, i){ return a + i.blob.size; }, 0);
+    if (!done.length){
+      $("summary").textContent = "사진을 선택하면 원본과 결과 용량을 비교해 보여줍니다.";
+      $("saveAll").disabled = true;
+      return;
+    }
+    $("summary").innerHTML = "<strong>" + done.length + "장</strong> · 원본 " + sizeText(total) +
+      " → 결과 " + sizeText(out) + " · <strong>" +
+      (total > 0 ? Math.round((1 - out / total) * 100) : 0) + "% 절감</strong>";
+    $("saveAll").disabled = false;
+  }
+
+  var counter = 0;
+  function addFiles(fileList){
+    var mime = $("format").value;
+    var q = Math.max(0.1, Math.min(1, (Number($("quality").value) || 80) / 100));
+    var limitKb = Number($("targetKb").value) || 0;
+    var limit = limitKb > 0 ? limitKb * 1024 : 0;
+
+    Array.prototype.forEach.call(fileList, function(file){
+      if (!file || !/^image\//.test(file.type)){
+        return;
+      }
+      var it = {
+        id: ++counter, file: file, name: file.name, size: file.size,
+        mime: mime, url: "", blob: null, w: 0, h: 0, ow: 0, oh: 0, q: q
+      };
+      items.push(it);
+      renderItem(it);
+
+      loadBitmap(file).then(function(src){
+        it.ow = src.w; it.oh = src.h;
+        return Promise.all([src, encode(src, mime, q, limit)]);
+      }).then(function(pair){
+        var src = pair[0], r = pair[1];
+        if (!r || !r.blob){ throw new Error("encode"); }
+        it.blob = r.blob;
+        it.w = r.w; it.h = r.h; it.q = r.q; it.over = !!r.over;
+        if (r.blob.type && r.blob.type !== mime){
+          it.mime = r.blob.type;     // 브라우저가 미지원이면 실제 형식으로 표시
+        }
+        it.url = URL.createObjectURL(r.blob);
+        it.download = baseName(it.name) + "-compressed." + extFor(it.mime);
+        renderItem(it);
+        renderSummary();
+        if (src.src && src.src.close) { try { src.src.close(); } catch(e){} }
+      }).catch(function(){
+        it.error = "이 파일은 브라우저에서 열 수 없습니다. JPG·PNG·WebP로 변환해 주세요.";
+        renderItem(it);
+        renderSummary();
+      });
+    });
+  }
+
+  // ---------- 이벤트 ----------
+  $("file").addEventListener("change", function(e){
+    addFiles(e.target.files);
+    this.value = "";
+  });
+
+  var drop = $("drop");
+  ["dragenter","dragover"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave","drop"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function(e){
+    if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+  });
+
+  $("quality").addEventListener("input", function(){
+    $("qualityOut").textContent = this.value + "%";
+  });
+
+  document.querySelectorAll("[data-kb]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      $("targetKb").value = btn.getAttribute("data-kb");
+    });
+  });
+
+  $("clear").addEventListener("click", function(){
+    items.forEach(function(i){ if (i.url) URL.revokeObjectURL(i.url); });
+    items = [];
+    $("list").innerHTML = "";
+    renderSummary();
+  });
+
+  $("saveAll").addEventListener("click", function(){
+    var links = $("list").querySelectorAll("a[download]");
+    Array.prototype.forEach.call(links, function(a, i){
+      setTimeout(function(){ a.click(); }, i * 250);
+    });
+  });
+
+  $("year").textContent = new Date().getFullYear();
+  renderSummary();
+})();
+</script>
+
+</body>
+</html>

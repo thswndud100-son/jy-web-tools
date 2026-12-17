@@ -30,6 +30,9 @@
 ├─ id-photo.html       # 5호 툴: 증명사진·여권사진 규격/용량 맞추기 (Canvas, 서버 전송 없음)
 ├─ severance-pay.html  # 6호 툴: 퇴직금·퇴직소득세 세후 실수령 계산기
 ├─ annual-leave.html   # 7호 툴: 연차 발생일수·미사용 연차수당 계산기
+├─ unemployment-benefit.html # 8호 툴: 실업급여(구직급여) 예상 수령액·수급기간 계산기
+├─ loan-interest.html  # 9호 툴: 대출 이자·상환방식 비교·중도상환수수료 계산기
+├─ image-compressor.html # 10호 툴: 이미지 용량 압축·WebP 변환·EXIF 제거(Canvas, 서버 전송 없음)
 ├─ about.html          # 사이트 소개 · 운영자
 ├─ contact.html        # 문의 · 오류/요율 제보
 ├─ terms.html          # 이용약관 · 계산 결과 면책
@@ -70,12 +73,12 @@ GitHub Pages 프로젝트 사이트는 `/jy-web-tools/` 하위 경로에서 열�
 3. 저장소에 `CNAME` 파일 추가(값: `tools.jyplaygame.com`)
 4. 다음 문자열을 `thswndud100-son.github.io/jy-web-tools` → `tools.jyplaygame.com`으로 일괄 변경
    - 각 페이지의 `<link rel="canonical">`, `og:url`
-   - `sitemap.xml`의 `<loc>` 12개
+   - `sitemap.xml`의 `<loc>` 15개
    - `robots.txt`의 `Sitemap:` 줄
    - JSON-LD의 `url`
 5. Google Search Console에 새 속성 등록 후 `sitemap.xml` 제출
 
-## 툴 현황 (2026-12-17)
+## 툴 현황 (2026-12-17 · 10종 완료)
 
 | # | 파일 | 내용 | 기준 |
 | --- | --- | --- | --- |
@@ -86,6 +89,9 @@ GitHub Pages 프로젝트 사이트는 `/jy-web-tools/` 하위 경로에서 열�
 | 5 | id-photo.html | 증명사진·여권사진 규격/용량 | 외교부 여권사진 규격(2022.10 개정) |
 | 6 | severance-pay.html | 퇴직금·퇴직소득세 | 근로자퇴직급여법 §8, 소득세법 §48·§55 |
 | 7 | annual-leave.html | 연차 발생일수·수당 | 근로기준법 §60 |
+| 8 | unemployment-benefit.html | 실업급여 예상 수령액·수급기간 | 고용보험법 §45·§46·§50·별표1, 시행령 §68 (2026년 상한 68,100원·하한 66,048원) |
+| 9 | loan-interest.html | 대출 이자·상환방식·중도상환수수료 | 금소법 §20, 2026년 5대 은행 수수료율 공시 |
+| 10 | image-compressor.html | 이미지 압축·WebP 변환·EXIF 제거 | Canvas 재인코딩 (법령 기준 없음) |
 
 ## 참고: 1호 툴의 법령 상태
 

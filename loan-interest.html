@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대출 이자 계산기 · 원리금균등·원금균등·만기일시 비교와 중도상환수수료 (2026년 요율 기준) | JY Web Tools</title>
+<meta name="description" content="대출 원금·금리·기간·거치기간을 넣으면 원리금균등·원금균등·만기일시 세 방식의 월 상환액과 총 이자를 나란히 비교합니다. 중도상환수수료는 잔여기간 비례 공식과 3년 경과 면제(금융소비자보호법 제20조)까지 계산합니다.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://thswndud100-son.github.io/jy-web-tools/loan-interest.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JY Web Tools">
+<meta property="og:title" content="대출 이자 계산기 · 상환방식 3종 비교 + 중도상환수수료">
+<meta property="og:description" content="원리금균등·원금균등·만기일시의 월 상환액과 총 이자를 한 표에서. 중도상환수수료와 3년 면제 시점까지.">
+<meta property="og:url" content="https://thswndud100-son.github.io/jy-web-tools/loan-interest.html">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fff'%3EJY%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/style.css">
+<style>
+  /* 이 페이지 전용 */
+  #schedWrap{max-height:380px; overflow:auto; border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--surface); margin-top:10px}
+  #schedWrap table{min-width:0}
+  #schedWrap th{position:sticky; top:0; z-index:1}
+  .cmp td.num, .cmp th.num{text-align:right}
+  .best{background:var(--ok-soft)}
+  .best td{font-weight:700}
+  .formgrid{display:grid; gap:0 18px; align-items:start}
+  @media (min-width:760px){ .formgrid{grid-template-columns:1fr 1fr} }
+  .row2{display:flex; gap:10px}
+  .row2 > *{min-width:0}
+  #loanForm, #feeForm{min-width:0}
+  .tool > *{min-width:0}
+  #result, #feeResult, #schedBlock{min-width:0}
+  @media (max-width:560px){
+    .cmp{display:block; min-width:0}
+    .cmp thead{display:none}
+    .cmp tbody{display:block}
+    .cmp tr{display:block; padding:10px 0; border-bottom:1px solid var(--line)}
+    .cmp tr:last-child{border-bottom:0}
+    .cmp td{display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+            padding:2px 0; border:0; font-size:12.5px; white-space:nowrap}
+    .cmp td:first-child{font-weight:700; font-size:13.5px; margin-bottom:3px}
+    .cmp td.num{text-align:right}
+    .cmp td::before{content:attr(data-label); color:var(--muted); font-weight:600; white-space:nowrap}
+    .cmp td:first-child::before{content:none}
+    #schedWrap table{font-size:11px}
+    #schedWrap th, #schedWrap td{padding:5px 4px}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#tool">계산기로 바로 가기</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="./index.html" aria-label="JY Web Tools 홈">
+      <span class="logo" aria-hidden="true">JY</span>
+      <span class="name">JY Web Tools</span>
+    </a>
+    <nav class="site" aria-label="주요 메뉴">
+      <a href="./index.html">툴 목록</a>
+      <a href="./about.html" class="hide-sm">소개</a>
+      <a href="./terms.html" class="hide-sm">이용약관</a>
+      <a href="./contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="pill new">NEW · 상환방식 3종 한눈 비교</span>
+    <h1>대출 이자 계산기<br><span style="font-size:.62em;font-weight:700">상환방식 비교 · 중도상환수수료</span></h1>
+    <p class="lead">같은 원금, 같은 금리라도 <strong>갚는 방식</strong>에 따라 총 이자가 달라집니다. 원금·금리·기간을 넣으면 <strong>원리금균등·원금균등·만기일시</strong> 세 가지의 월 상환액(첫 달·마지막 달)과 총 이자·총 상환액을 한 표로 보여줍니다. <strong>중도상환수수료</strong>는 잔여기간에 비례해 줄어드는 구조와 <strong>3년 경과 면제</strong>까지 계산합니다. 입력값은 서버로 전송되지 않습니다.</p>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <section id="tool" aria-labelledby="tool-h">
+    <h2 id="tool-h">계산하기</h2>
+
+    <div class="panel">
+      <div class="seg" role="tablist" aria-label="계산 종류">
+        <button type="button" id="tab-repay" role="tab" aria-selected="true" aria-controls="pane-repay">상환방식 비교</button>
+        <button type="button" id="tab-fee" role="tab" aria-selected="false" aria-controls="pane-fee">중도상환수수료</button>
+      </div>
+
+      <!-- ---------- 상환방식 비교 ---------- -->
+      <div id="pane-repay" role="tabpanel" aria-labelledby="tab-repay">
+        <form id="loanForm" class="formgrid" novalidate autocomplete="off">
+            <div class="field">
+              <label for="principal">대출 원금</label>
+              <input type="text" inputmode="numeric" id="principal" value="30,000,000">
+              <div class="chips" role="group" aria-label="원금 빠른 선택">
+                <button type="button" class="chip" data-p="10000000">1,000만</button>
+                <button type="button" class="chip" data-p="30000000">3,000만</button>
+                <button type="button" class="chip" data-p="50000000">5,000만</button>
+                <button type="button" class="chip" data-p="100000000">1억</button>
+                <button type="button" class="chip" data-p="300000000">3억</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="rate">연 이자율 (%)</label>
+              <input type="number" id="rate" value="4.5" min="0" max="30" step="0.01" inputmode="decimal">
+              <p class="hint">약정서의 <strong>연이율</strong>을 넣으세요. 변동금리라면 지금 적용되는 금리로 계산한 참고값입니다. 인지세·근저당 설정비 같은 부대비용은 포함하지 않습니다.</p>
+            </div>
+
+            <div class="field">
+              <label for="term">대출 기간</label>
+              <div class="row2">
+                <input type="number" id="term" value="5" min="1" max="50" step="1" inputmode="numeric" style="flex:1" aria-label="대출 기간 숫자">
+                <select id="termUnit" aria-label="대출 기간 단위" style="flex:.8">
+                  <option value="year" selected>년</option>
+                  <option value="month">개월</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="grace">거치기간 (이자만 내는 기간)</label>
+              <input type="number" id="grace" value="0" min="0" max="480" step="1" inputmode="numeric">
+              <p class="hint">개월 단위입니다. 0이면 처음부터 원금을 갚습니다. 거치기간에는 이자만 내고, 남은 기간에 원금을 나눠 갚습니다.</p>
+            </div>
+
+            <div class="check">
+              <input type="checkbox" id="showSched" checked>
+              <label for="showSched">월별 상환 스케줄 표시 (원리금균등 기준)</label>
+            </div>
+        </form>
+
+        <div id="result" class="result" style="margin-top:16px" aria-live="polite" aria-atomic="true"></div>
+
+        <div id="schedBlock" style="margin-top:18px">
+          <h3 style="margin-top:0">월별 상환 스케줄</h3>
+          <div class="field" style="margin-bottom:0">
+            <label for="schedMethod">방식</label>
+            <select id="schedMethod">
+              <option value="equalTotal" selected>원리금균등</option>
+              <option value="equalPrincipal">원금균등</option>
+              <option value="bullet">만기일시</option>
+            </select>
+          </div>
+          <div id="schedWrap"></div>
+        </div>
+      </div>
+
+      <!-- ---------- 중도상환수수료 ---------- -->
+      <div id="pane-fee" role="tabpanel" aria-labelledby="tab-fee" hidden>
+        <form id="feeForm" class="formgrid" novalidate autocomplete="off">
+            <div class="field">
+              <label for="feeAmt">중도상환 금액 (전액 또는 일부)</label>
+              <input type="text" inputmode="numeric" id="feeAmt" value="30,000,000">
+              <p class="hint">일부만 갚는다면 그 금액만 넣으세요. 수수료는 <strong>갚는 금액</strong>에만 붙습니다.</p>
+            </div>
+
+            <div class="field">
+              <label for="feeRate">중도상환수수료율 (%)</label>
+              <input type="number" id="feeRate" value="0.75" min="0" max="3" step="0.01" inputmode="decimal">
+              <div class="chips" role="group" aria-label="요율 빠른 선택">
+                <button type="button" class="chip" data-r="0.11">신용 변동 0.11%</button>
+                <button type="button" class="chip" data-r="0.55">주담대 변동 0.55%</button>
+                <button type="button" class="chip" data-r="0.75">주담대 고정 0.75%</button>
+                <button type="button" class="chip" data-r="1.40">2025.1 이전 1.40%</button>
+              </div>
+              <p class="hint">2025년 1월 13일 이후 신규 계약은 <strong>실비용 기준</strong>으로 요율이 내려갔습니다(은행권 주담대 고정 1.43%→0.56%, 신용 변동 0.83%→0.11%). 약정서에 적힌 요율을 넣는 것이 가장 정확합니다.</p>
+            </div>
+
+            <div class="field">
+              <label for="feeTerm">대출 기간</label>
+              <div class="row2">
+                <input type="number" id="feeTerm" value="5" min="1" max="50" step="1" inputmode="numeric" style="flex:1" aria-label="대출 기간 숫자">
+                <select id="feeTermUnit" aria-label="대출 기간 단위" style="flex:.8">
+                  <option value="year" selected>년</option>
+                  <option value="month">개월</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="elapsed">대출 실행 후 지난 기간</label>
+              <input type="number" id="elapsed" value="12" min="0" max="600" step="1" inputmode="numeric">
+              <p class="hint">개월 단위입니다. 36개월(3년)이 지나면 수수료가 <strong>0원</strong>입니다(금융소비자보호법 제20조).</p>
+            </div>
+        </form>
+
+        <div id="feeResult" class="result" style="margin-top:16px" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTENT ================= -->
+  <section id="guide">
+    <h2>한 줄 요약</h2>
+    <div class="box ok">
+      <strong>총 이자는 “빚을 오래 들고 있는 금액”에 비례합니다</strong>
+      <p>원금을 빨리 갚는 방식일수록 총 이자가 적습니다. 그래서 총 이자는 <strong>원금균등 &lt; 원리금균등 &lt; 만기일시</strong> 순서가 됩니다. 대신 첫 달 부담은 원금균등이 가장 큽니다. 3,000만원·연 4.5%·5년이면 원금균등 총 이자가 약 343만원, 원리금균등이 약 356만원, 만기일시가 675만원입니다. 같은 조건에서 <strong>만기일시는 원금균등의 두 배</strong> 가까운 이자를 냅니다.</p>
+    </div>
+
+    <h2>사용법</h2>
+    <ul>
+      <li><strong>대출 원금 · 연 이자율 · 기간</strong>을 넣으면 세 방식이 동시에 계산됩니다.</li>
+      <li><strong>거치기간</strong>을 넣으면 그동안은 이자만 내고, 남은 기간에 원금을 나눠 갚는 것으로 계산합니다(예: 1년 거치 4년 상환).</li>
+      <li><strong>비교표</strong>에서 첫 달·마지막 달 상환액, 총 이자, 총 상환액을 봅니다. 총 이자가 가장 적은 방식에 색이 들어갑니다.</li>
+      <li><strong>월별 상환 스케줄</strong>은 방식을 골라 회차별 이자·원금·잔액을 확인할 수 있습니다.</li>
+      <li><strong>중도상환수수료</strong> 탭에서 갚을 금액·요율·경과 기간을 넣으면 지금 갚을 때의 수수료가 나옵니다.</li>
+    </ul>
+
+    <h2>세 가지 상환방식의 차이</h2>
+    <div class="table-wrap">
+      <table>
+        <caption class="skip">상환방식별 특징</caption>
+        <thead><tr><th>방식</th><th>매달 내는 돈</th><th>총 이자</th><th>이런 사람에게</th></tr></thead>
+        <tbody>
+          <tr><td><strong>원리금균등</strong></td><td>원금과 이자를 섞어 <strong>매달 같은 금액</strong></td><td>중간</td><td>월 지출을 일정하게 맞추고 싶을 때. 가장 많이 쓰는 방식입니다.</td></tr>
+          <tr><td><strong>원금균등</strong></td><td>원금은 매달 같고 이자가 줄어 <strong>처음이 가장 많고 점점 감소</strong></td><td>가장 적음</td><td>초반 상환 여력이 있고 총 이자를 줄이고 싶을 때.</td></tr>
+          <tr><td><strong>만기일시</strong></td><td>기간 중에는 <strong>이자만</strong>, 만기에 원금 전액</td><td>가장 많음</td><td>만기에 큰 자금이 들어올 계획이 있을 때(주로 기업·전세자금).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="scroll-hint">표가 넓으면 좌우로 넘겨서 보세요.</p>
+
+    <h2>계산식</h2>
+    <ul>
+      <li><strong>원리금균등 월 상환액</strong> = 원금 × 월이율 ÷ (1 − (1 + 월이율)<sup>-개월수</sup>). 월이율 = 연이율 ÷ 12.</li>
+      <li><strong>원금균등</strong> = 매달 원금 ÷ 개월수 + 남은 잔액 × 월이율. 첫 달이 가장 크고 마지막 달이 가장 작습니다.</li>
+      <li><strong>만기일시</strong> = 매달 원금 × 월이율, 마지막 달에 원금 전액을 더합니다.</li>
+      <li><strong>중도상환수수료</strong> = 중도상환금액 × 수수료율 × (잔존일수 ÷ 부과기간). 부과기간은 대출기간과 3년 중 짧은 쪽입니다.</li>
+    </ul>
+
+    <h2>숫자로 보는 예시 (3,000만원 · 연 4.5% · 5년)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>방식</th><th class="num">첫 달</th><th class="num">마지막 달</th><th class="num">총 이자</th><th class="num">총 상환액</th></tr></thead>
+        <tbody>
+          <tr><td>원리금균등</td><td class="num">약 559,000원</td><td class="num">약 559,000원</td><td class="num">약 3,557,000원</td><td class="num">약 33,557,000원</td></tr>
+          <tr><td>원금균등</td><td class="num">약 612,500원</td><td class="num">약 501,900원</td><td class="num">약 3,431,000원</td><td class="num">약 33,431,000원</td></tr>
+          <tr><td>만기일시</td><td class="num">약 112,500원</td><td class="num">약 30,112,500원</td><td class="num">6,750,000원</td><td class="num">36,750,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>원금균등은 첫 달에 61만원을 내지만 5년 동안 이자를 12만 6천원 아낍니다. 만기일시는 매달 11만원만 내다가 마지막 달에 3,011만원을 내야 하므로, 만기 자금 계획이 없다면 위험합니다. 계산기에 숫자를 넣으면 원 단위까지 정확히 나옵니다.</p>
+
+    <h2>중도상환수수료 — 3년이 지나면 0원</h2>
+    <p>중도상환수수료는 원칙적으로 <strong>부과가 금지</strong>되어 있습니다. 금융소비자보호법 제20조 제1항 제4호는 어떤 명목으로든 중도상환수수료를 받는 행위를 불공정영업행위로 보고, <strong>대출일부터 3년 이내에 상환하는 경우</strong> 등 예외에만 부과를 허용합니다. 그래서 3년이 지나면 은행이 받을 근거 자체가 없습니다.</p>
+    <p>금액은 <strong>잔여기간에 비례</strong>합니다. 1억원을 요율 0.65%로 빌리고 1년 뒤 전액 갚으면 1억 × 0.65% × (24개월 ÷ 36개월) = <strong>433,333원</strong>입니다. 같은 대출을 2년 뒤에 갚으면 216,667원, 3년이 지나면 0원입니다. 30년 만기 주택담보대출도 분모는 3년이 기준이므로, 갚는 시점이 3년에 가까울수록 수수료가 급격히 줄어듭니다.</p>
+    <div class="box warn">
+      <strong>요율은 계약 시점에 고정됩니다</strong>
+      <p>2025년 1월 13일 이후 신규 계약(갱신 포함)은 실비용(자금운용 기회비용 + 행정·모집비용) 안에서만 요율을 매기도록 제도가 바뀌었습니다. 그 전에 받은 대출은 <strong>약정 당시 요율(주담대 1.2~1.4%, 신용 0.6~0.7%)</strong>이 그대로 적용됩니다. 금리나 담보가 바뀌어도 요율은 바뀌지 않습니다.</p>
+    </div>
+
+    <h3>2026년 5대 은행 가계 중도상환수수료율 (공시 기준)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>은행</th><th class="num">부동산담보 고정</th><th class="num">부동산담보 변동</th><th class="num">신용 고정</th><th class="num">신용 변동</th></tr></thead>
+        <tbody>
+          <tr><td>KB국민</td><td class="num">0.75%</td><td class="num">0.55%</td><td class="num">0.18%</td><td class="num">0.11%</td></tr>
+          <tr><td>신한</td><td class="num">0.59%</td><td class="num">0.69%</td><td class="num">0.17%</td><td class="num">0.13%</td></tr>
+          <tr><td>우리</td><td class="num">0.71%</td><td class="num">0.95%</td><td class="num">0.03%</td><td class="num">0.03%</td></tr>
+          <tr><td>하나</td><td class="num">0.65%</td><td class="num">0.78%</td><td class="num">0.20%</td><td class="num">0.05%</td></tr>
+          <tr><td>NH농협</td><td class="num">0.63%</td><td class="num">0.93%</td><td class="num">0.01%</td><td class="num">0.01%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="scroll-hint">표가 넓으면 좌우로 넘겨서 보세요.</p>
+    <p>2025년 개편으로 내려갔던 요율이 2026년 1월 재산정에서 <strong>일부 다시 올랐습니다.</strong> 금리 하락기의 기회비용이 반영됐기 때문입니다. 요율은 매년 1월 각 협회 홈페이지에 공시되므로, 갈아타기 전에 내 대출의 공시 요율과 약정 요율을 함께 확인하세요.</p>
+
+    <h2>갈아타기, 언제 이득인가</h2>
+    <p>대환(갈아타기)의 손익은 <strong>수수료 ÷ 금리 차이</strong>로 판단합니다. 잔액 3억원, 금리를 0.6%포인트 낮추는 경우 월 이자 절감은 약 15만원, 수수료와 부대비용이 120만원이라면 <strong>8개월이면 회수</strong>됩니다. 반대로 3년 경과까지 두 달 남았다면, 그 두 달을 기다리는 것만으로 수수료가 0원이 되므로 기다리는 편이 유리합니다. 대환 대출의 중도상환수수료율과 회수기간을 함께 계산해 보세요.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>원리금균등과 원금균등 중 무엇이 유리한가요?</summary>
+        <div class="a"><p>총 이자는 원금균등이 적고, 첫 달 부담은 원리금균등이 적습니다. 여유 자금이 있어 초반 상환을 감당할 수 있다면 원금균등이 유리하고, 월 지출을 일정하게 유지해야 한다면 원리금균등이 편합니다. 중도상환수수료 없이 일부를 미리 갚을 계획이라면 원리금균등도 총 이자를 크게 줄일 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>거치기간이 있으면 이자가 얼마나 늘어나나요?</summary>
+        <div class="a"><p>거치기간에는 원금이 줄지 않으므로 그만큼 이자가 더 붙습니다. 3,000만원·연 4.5%에서 1년 거치를 넣으면 거치 중 이자 1,350,000원이 그대로 추가되고, 남은 4년 동안 원금을 갚게 되어 총 이자가 늘어납니다. 계산기의 거치기간 칸에 12를 넣어 비교해 보세요.</p></div>
+      </details>
+      <details>
+        <summary>중도상환수수료는 언제부터 0원인가요?</summary>
+        <div class="a"><p>대출 실행일부터 <strong>3년</strong>이 지나면 0원입니다(금융소비자보호법 제20조). 3년 미만 대출은 만기일까지가 부과기간입니다. 2년 11개월에 갚으면 남은 한 달치만큼만 내고, 3년을 넘기면 전액 면제됩니다.</p></div>
+      </details>
+      <details>
+        <summary>일부만 갚아도 수수료가 붙나요?</summary>
+        <div class="a"><p>붙습니다. 다만 <strong>갚는 금액에만</strong> 붙습니다. 1억원 중 5,000만원을 갚으면 5,000만원에 대해서만 계산합니다. 은행이 '연간 원금의 몇 %까지는 수수료 없이' 정한 상품도 있으니 약정서를 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>변동금리 대출도 이 계산기로 되나요?</summary>
+        <div class="a"><p>지금 적용되는 금리가 계속된다고 가정한 참고값입니다. 금리가 오르면 원리금균등의 월 상환액과 총 이자가 함께 늘고, 원금균등은 이자만 늘어납니다. 스트레스 DSR처럼 금리 상승을 가정한 심사 기준과는 다릅니다.</p></div>
+      </details>
+      <details>
+        <summary>계산한 이자와 은행 안내 금액이 다릅니다</summary>
+        <div class="a"><p>① 원 단위 절사 시점 ② 첫 달 이자 계산일수(대출 실행일이 월 중간이면 일수로 계산) ③ 인지세·보증료·근저당 설정비 같은 부대비용 ④ 변동금리 주기 ⑤ 거치기간의 실제 적용 방식에서 차이가 납니다. 은행의 상환계획표와 대조해 보고, 차이가 크면 대출 담당자에게 계산 근거를 요청하세요.</p></div>
+      </details>
+      <details>
+        <summary>만기일시는 어떤 경우에 쓰나요?</summary>
+        <div class="a"><p>기간 중 이자만 내다가 만기에 원금을 한 번에 갚는 방식입니다. 전세자금대출·중도금대출·기업 운전자금에서 흔합니다. 총 이자가 가장 많으므로, 매달 원금을 조금이라도 갚을 여력이 있다면 원리금균등이나 원금균등이 유리합니다.</p></div>
+      </details>
+      <details>
+        <summary>이 계산 결과로 대출을 받을 수 있나요?</summary>
+        <div class="a"><p>아니요. 이 도구는 상환액과 이자를 비교하는 계산기입니다. 실제 한도와 금리는 신용점수, 소득, 담보, DSR·LTV 규제, 은행 심사로 정해집니다.</p></div>
+      </details>
+    </div>
+
+    <h2>참고 자료와 계산 기준</h2>
+    <ul class="src">
+      <li>금융소비자보호법 제20조 제1항 제4호 — 중도상환수수료 부과 금지와 3년 이내 상환 예외.</li>
+      <li>금융위원회 보도자료(2025.1.9) — 실비용 내 중도상환수수료 부과 개편, 업권 평균 요율(은행권 주담대 고정 1.43%→0.56%, 신용 변동 0.83%→0.11%).</li>
+      <li>금융위원회 「주요정책문답」(2025.1.9) — 2025.1.13 이후 체결 계약부터 적용, 기존 계약은 종전 요율.</li>
+      <li>KB국민은행 상품공시 「대출 중도상환수수료」 — 계산식(중도상환원금 × 수수료율 × 잔존일수 ÷ 대출기간, 3년 초과 시 3년째 날을 만기로 간주)과 2026.1.1 이후 요율.</li>
+      <li>은행연합회 소비자포털 「대출관련 중도상환수수료율 비교공시」 — 2026년 가계 공시 요율(5대 은행).</li>
+      <li>금융소비자보호 감독규정 제14조 제6항 제9호 — 실비용 외 항목 가산 금지.</li>
+      <li>상환액 계산은 매월 말 상환·월이율 = 연이율 ÷ 12를 가정한 표준 원리금균등·원금균등·만기일시 공식을 사용했습니다.</li>
+    </ul>
+    <p class="small">기준 확인일: 2026년 12월 17일. 금리와 수수료율은 계약 시점·은행·상품별로 다르며, 요율은 매년 1월 재산정됩니다.</p>
+
+    <div class="box soft">
+      <strong>면책</strong>
+      <p>이 계산기는 참고용이며 금융 자문이 아닙니다. 실제 상환액과 수수료는 약정서의 이자 계산 방식(월 단위·일 단위), 원 단위 처리, 변동금리 주기, 은행별 면제 조항에 따라 달라집니다. 정확한 금액은 거래 은행의 상환계획표와 예상 수수료 조회로 확인하세요.</p>
+    </div>
+
+    <p class="small">다른 툴: <a href="./unemployment-benefit.html">실업급여 예상 수령액 계산기</a> · <a href="./severance-pay.html">퇴직금·퇴직소득세 계산기</a> · <a href="./vat-calculator.html">부가세 신고 도우미</a> · <a href="./index.html">툴 목록</a></p>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> JY Web Tools · 운영 JYPLAYGAME</span>
+    <nav aria-label="하단 메뉴">
+      <a href="./index.html">툴 목록</a>
+      <a href="./freelancer-tax.html">원천징수</a>
+      <a href="./seller-margin.html">마진 비교</a>
+      <a href="./vat-calculator.html">부가세</a>
+      <a href="./youtube-revenue.html">유튜브 수익</a>
+      <a href="./id-photo.html">증명사진</a>
+      <a href="./severance-pay.html">퇴직금</a>
+      <a href="./annual-leave.html">연차수당</a>
+      <a href="./unemployment-benefit.html">실업급여</a>
+      <a href="./loan-interest.html">대출이자</a>
+      <a href="./image-compressor.html">이미지 압축</a>
+      <a href="./privacy.html">개인정보</a>
+      <a href="./terms.html">이용약관</a>
+      <a href="./contact.html">문의</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "대출 이자 · 상환방식 비교 · 중도상환수수료 계산기",
+  "url": "https://thswndud100-son.github.io/jy-web-tools/loan-interest.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "대출 원금·금리·기간·거치기간으로 원리금균등·원금균등·만기일시의 월 상환액과 총 이자를 비교하고, 잔여기간 비례 중도상환수수료와 3년 경과 면제를 계산합니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "중도상환수수료는 언제 0원이 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "대출 실행일부터 3년이 지나면 중도상환수수료는 0원입니다. 금융소비자보호법 제20조가 원칙적으로 부과를 금지하고 3년 이내 상환만 예외로 허용하기 때문입니다. 3년 미만 대출은 만기일까지가 부과기간입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "원리금균등과 원금균등의 총 이자는 얼마나 차이 나나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "3,000만원·연 4.5%·5년 기준으로 원금균등 총 이자는 약 343만원, 원리금균등은 약 356만원으로 12만 6천원 정도 차이입니다. 만기일시는 675만원으로 가장 많습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "중도상환수수료 계산식은 무엇인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "중도상환금액 × 수수료율 × (잔존일수 ÷ 부과기간)입니다. 부과기간은 대출기간과 3년 중 짧은 쪽이며, 30년 만기 대출도 3년을 기준으로 계산합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "일부만 중도상환해도 수수료가 붙나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "갚는 금액에만 붙습니다. 1억원 중 5,000만원을 갚으면 5,000만원에 대해서만 같은 공식으로 계산합니다. 은행별로 연간 원금의 일정 비율까지 면제하는 조항이 있는지 약정서를 확인하세요." }
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var nf = new Intl.NumberFormat("ko-KR");
+  function won(n){ return nf.format(Math.round(n)) + "원"; }
+  function num(v){ var n = Number(String(v).replace(/[^0-9.]/g, "")); return isFinite(n) ? n : 0; }
+
+  function formatInput(el){
+    var raw = el.value;
+    var caret = el.selectionStart === null ? raw.length : el.selectionStart;
+    var digitsBefore = raw.slice(0, caret).replace(/[^0-9]/g, "").length;
+    var digits = raw.replace(/[^0-9]/g, "").slice(0, 15);
+    var formatted = digits ? nf.format(Number(digits)) : "";
+    if (formatted === raw) return;
+    el.value = formatted;
+    var pos = formatted.length, seen = 0;
+    if (digitsBefore === 0){ pos = 0; }
+    else {
+      for (var i = 0; i < formatted.length; i++){
+        if (/[0-9]/.test(formatted.charAt(i))) seen++;
+        if (seen === digitsBefore){ pos = i + 1; break; }
+      }
+    }
+    try { el.setSelectionRange(pos, pos); } catch(e){}
+  }
+
+  // ---------- 상환 계산 ----------
+  function schedule(P, annualRate, n, grace, type){
+    var r = annualRate / 100 / 12;
+    var rows = [];
+    var balance = P;
+    var totalInterest = 0, totalPay = 0;
+    var n2 = Math.max(1, n - grace);
+    var pmt = 0;
+    if (type === "equalTotal"){
+      pmt = r === 0 ? P / n2 : P * r / (1 - Math.pow(1 + r, -n2));
+    }
+    var prinPer = P / n2;
+
+    for (var m = 1; m <= n; m++){
+      var interest = balance * r;
+      var principal = 0;
+      if (m <= grace){
+        principal = 0;
+      } else if (type === "equalTotal"){
+        principal = (m === n) ? balance : Math.min(balance, Math.max(0, pmt - interest));
+      } else if (type === "equalPrincipal"){
+        principal = (m === n) ? balance : Math.min(balance, prinPer);
+      } else {
+        principal = (m === n) ? balance : 0;
+      }
+      if (principal > balance) principal = balance;
+      var payment = principal + interest;
+      balance -= principal;
+      if (balance < 0.0001) balance = 0;
+      totalInterest += interest;
+      totalPay += payment;
+      rows.push({ m: m, pay: payment, interest: interest, principal: principal, bal: balance });
+    }
+    return { rows: rows, interest: totalInterest, total: totalPay, pmt: rows.length ? rows[0].pay : 0,
+             last: rows.length ? rows[rows.length - 1].pay : 0 };
+  }
+
+  function renderLoan(){
+    var P = num($("principal").value);
+    var rate = Number($("rate").value) || 0;
+    var term = Math.max(1, Number($("term").value) || 1);
+    var n = $("termUnit").value === "year" ? term * 12 : term;
+    var grace = Math.min(Math.max(0, Number($("grace").value) || 0), n - 1);
+
+    if (P <= 0){
+      $("result").innerHTML = "<p class=\"label\">비교 결과</p><p class=\"big\">—</p><p class=\"small\" style=\"margin:0\">대출 원금을 입력하세요.</p>";
+      $("schedWrap").innerHTML = "";
+      return;
+    }
+
+    var types = [
+      { key: "equalTotal", label: "원리금균등" },
+      { key: "equalPrincipal", label: "원금균등" },
+      { key: "bullet", label: "만기일시" }
+    ];
+    var res = {};
+    var minInt = Infinity, minKey = "";
+    types.forEach(function(t){
+      var s = schedule(P, rate, n, grace, t.key);
+      res[t.key] = s;
+      if (s.interest < minInt){ minInt = s.interest; minKey = t.key; }
+    });
+
+    var body = "";
+    types.forEach(function(t){
+      var s = res[t.key];
+      body += "<tr" + (t.key === minKey ? " class=\"best\"" : "") + ">" +
+        "<td>" + t.label + "</td>" +
+        "<td class=\"num\" data-label=\"첫 달\">" + won(s.pmt) + "</td>" +
+        "<td class=\"num\" data-label=\"마지막 달\">" + won(s.last) + "</td>" +
+        "<td class=\"num\" data-label=\"총 이자\">" + won(s.interest) + "</td>" +
+        "<td class=\"num\" data-label=\"총 상환액\">" + won(P + s.interest) + "</td></tr>";
+    });
+
+    var diff = res.equalTotal.interest - res.equalPrincipal.interest;
+
+    $("result").innerHTML =
+      "<p class=\"label\">총 이자 (원리금균등 기준)</p>" +
+      "<p class=\"big\">" + nf.format(Math.round(res.equalTotal.interest)) + "<small>원</small></p>" +
+      "<p class=\"small\" style=\"margin:0\">" + won(P) + " · 연 " + rate + "% · " + n + "개월" +
+      (grace > 0 ? " (거치 " + grace + "개월)" : "") + "</p>" +
+      "<div class=\"table-wrap\" style=\"margin-top:16px\">" +
+      "<table class=\"cmp\"><thead><tr><th>방식</th><th class=\"num\">첫 달</th><th class=\"num\">마지막 달</th><th class=\"num\">총 이자</th><th class=\"num\">총 상환액</th></tr></thead><tbody>" +
+      body + "</tbody></table></div>" +
+      "<p class=\"delta\">총 이자가 가장 적은 방식은 <strong>" + (minKey === "equalPrincipal" ? "원금균등" : minKey === "equalTotal" ? "원리금균등" : "만기일시") + "</strong>입니다. 원리금균등과 원금균등의 차이는 " + won(diff) + "이고, 만기일시는 원금균등보다 " + won(res.bullet.interest - res.equalPrincipal.interest) + " 더 냅니다.</p>";
+
+    renderSched();
+  }
+
+  function renderSched(){
+    var wrap = $("schedWrap");
+    if (!$("showSched").checked){ wrap.innerHTML = ""; return; }
+    var P = num($("principal").value);
+    var rate = Number($("rate").value) || 0;
+    var term = Math.max(1, Number($("term").value) || 1);
+    var n = $("termUnit").value === "year" ? term * 12 : term;
+    var grace = Math.min(Math.max(0, Number($("grace").value) || 0), n - 1);
+    if (P <= 0){ wrap.innerHTML = ""; return; }
+    var s = schedule(P, rate, n, grace, $("schedMethod").value);
+    var html = "<table><thead><tr><th>회차</th><th class=\"num\">상환액</th><th class=\"num\">이자</th><th class=\"num\">원금</th><th class=\"num\">잔액</th></tr></thead><tbody>";
+    s.rows.forEach(function(r){
+      html += "<tr><td>" + r.m + "</td><td class=\"num\">" + nf.format(Math.round(r.pay)) + "</td><td class=\"num\">" +
+        nf.format(Math.round(r.interest)) + "</td><td class=\"num\">" + nf.format(Math.round(r.principal)) +
+        "</td><td class=\"num\">" + nf.format(Math.round(r.bal)) + "</td></tr>";
+    });
+    html += "</tbody></table>";
+    wrap.innerHTML = html;
+  }
+
+  // ---------- 중도상환수수료 ----------
+  function renderFee(){
+    var amt = num($("feeAmt").value);
+    var rate = Number($("feeRate").value) || 0;
+    var term = Math.max(1, Number($("feeTerm").value) || 1);
+    var n = $("feeTermUnit").value === "year" ? term * 12 : term;
+    var elapsed = Math.max(0, Number($("elapsed").value) || 0);
+
+    var period = Math.min(n, 36);              // 부과기간 (최대 3년)
+    var remain = period - elapsed;             // 잔존기간
+    var fee = 0, ratio = 0;
+    if (remain > 0 && amt > 0 && rate > 0){
+      ratio = remain / period;
+      fee = amt * (rate / 100) * ratio;
+    }
+
+    var exempt = elapsed >= 36;
+    var rows = "";
+    rows += "<li><span class=\"k\">부과기간</span><span class=\"v\">" + period + "개월 (3년 기준)</span></li>";
+    rows += "<li><span class=\"k\">잔존기간</span><span class=\"v\">" + Math.max(0, remain) + "개월</span></li>";
+    rows += "<li><span class=\"k\">잔존 비율</span><span class=\"v\">" + (ratio * 100).toFixed(1) + "%</span></li>";
+    rows += "<li><span class=\"k\">중도상환 금액 × 요율</span><span class=\"v\">" + won(amt * rate / 100) + "</span></li>";
+    rows += "<li class=\"sum\"><span class=\"k\">예상 중도상환수수료</span><span class=\"v\">" + won(fee) + "</span></li>";
+
+    var notes = "";
+    if (exempt){
+      notes = "<p class=\"delta\">대출 실행 후 3년이 지나 <strong>수수료가 0원</strong>입니다. 금융소비자보호법 제20조에 따라 3년 경과 후에는 어떤 명목으로도 부과할 수 없습니다.</p>";
+    } else if (remain > 0){
+      notes = "<p class=\"delta zero\">" + (36 - elapsed) + "개월 뒤(3년 경과) 갚으면 수수료가 0원이 됩니다. 지금 갚으면 " + won(fee) + "을 내고, 기다리면 그만큼 아납니다. 다만 기다리는 동안 대출 이자가 계속 붙으니, 이자와 수수료를 함께 견줘 판단하세요.</p>";
+    } else {
+      notes = "<p class=\"delta minus\">대출 기간이 이미 끝났거나 입력값을 확인하세요.</p>";
+    }
+
+    $("feeResult").innerHTML =
+      "<p class=\"label\">예상 중도상환수수료</p>" +
+      "<p class=\"big\">" + nf.format(Math.round(fee)) + "<small>원</small></p>" +
+      "<p class=\"small\" style=\"margin:0\">" + won(amt) + " × " + rate + "% × (" + Math.max(0, remain) + "개월 ÷ " + period + "개월)</p>" +
+      "<ul class=\"rows\">" + rows + "</ul>" + notes;
+  }
+
+  // ---------- 이벤트 ----------
+  ["rate","term","grace"].forEach(function(id){
+    $(id).addEventListener("input", renderLoan);
+    $(id).addEventListener("change", renderLoan);
+  });
+  ["termUnit","showSched","schedMethod"].forEach(function(id){
+    $(id).addEventListener("change", renderLoan);
+  });
+  $("principal").addEventListener("input", function(){ formatInput(this); renderLoan(); });
+
+  ["feeRate","feeTerm","elapsed"].forEach(function(id){
+    $(id).addEventListener("input", renderFee);
+    $(id).addEventListener("change", renderFee);
+  });
+  ["feeTermUnit"].forEach(function(id){ $(id).addEventListener("change", renderFee); });
+  $("feeAmt").addEventListener("input", function(){ formatInput(this); renderFee(); });
+
+  document.querySelectorAll("[data-p]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      $("principal").value = nf.format(Number(btn.getAttribute("data-p")));
+      renderLoan();
+    });
+  });
+  document.querySelectorAll("[data-r]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      $("feeRate").value = btn.getAttribute("data-r");
+      renderFee();
+    });
+  });
+
+  // 탭
+  var tabR = $("tab-repay"), tabF = $("tab-fee");
+  function selectTab(which){
+    var isRepay = which === "repay";
+    tabR.setAttribute("aria-selected", isRepay ? "true" : "false");
+    tabF.setAttribute("aria-selected", isRepay ? "false" : "true");
+    $("pane-repay").hidden = !isRepay;
+    $("pane-fee").hidden = isRepay;
+  }
+  tabR.addEventListener("click", function(){ selectTab("repay"); });
+  tabF.addEventListener("click", function(){ selectTab("fee"); });
+
+  $("year").textContent = new Date().getFullYear();
+  formatInput($("principal"));
+  formatInput($("feeAmt"));
+  renderLoan();
+  renderFee();
+})();
+</script>
+
+</body>
+</html>
