@@ -161,7 +161,7 @@ td.num{font-variant-numeric:tabular-nums; white-space:nowrap}
 
 .box{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
      padding:16px 18px; margin:16px 0; font-size:14.5px}
-.box strong{display:block; margin-bottom:4px}
+.box > strong:first-child{display:block; margin-bottom:4px}
 .box p:last-child, .box ul:last-child{margin-bottom:0}
 .box.ok{background:var(--ok-soft); border-color:transparent}
 .box.warn{background:var(--warn-soft); border-color:transparent}
