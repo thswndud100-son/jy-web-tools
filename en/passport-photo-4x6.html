@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>4×6 Passport Photo Print Sheet Maker — 300 DPI, CVS / Walgreens / Walmart | JY Web Tools</title>
+<meta name="description" content="Make a 4 × 6 inch print sheet of passport and visa photos — 2 × 2 in (US, India), 35 × 45 mm (Schengen, UK, Korea, Japan) or 50 × 70 mm (Canada) — at a true 300 DPI, with crop marks and a print scale ruler. Runs in your browser; no upload.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://tools.jyplaygame.com/en/passport-photo-4x6.html">
+<link rel="alternate" hreflang="en" href="https://tools.jyplaygame.com/en/passport-photo-4x6.html">
+<link rel="alternate" hreflang="ko" href="https://tools.jyplaygame.com/id-photo.html">
+<link rel="alternate" hreflang="x-default" href="https://tools.jyplaygame.com/en/passport-photo-4x6.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JY Web Tools">
+<meta property="og:title" content="4×6 Passport Photo Print Sheet Maker — 300 DPI">
+<meta property="og:description" content="Lay out 2 × 2 in, 35 × 45 mm or 50 × 70 mm passport photos on a 4 × 6 inch sheet at a true 300 DPI, with crop marks and a 1-inch scale check.">
+<meta property="og:url" content="https://tools.jyplaygame.com/en/passport-photo-4x6.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fff'%3EJY%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  /* page-specific: passport sheet maker */
+  .stage{position:relative; background:var(--surface-2); border:1px solid var(--line);
+         border-radius:var(--radius); padding:12px; display:flex; justify-content:center}
+  #edit{display:block; width:auto; max-width:100%; max-height:46vh; border-radius:8px;
+        background:#fff; touch-action:none; cursor:grab; box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  #edit.dragging{cursor:grabbing}
+  .sheetbox{background:var(--surface-2); border:1px solid var(--line); border-radius:var(--radius);
+            padding:12px; display:flex; justify-content:center; margin-top:6px}
+  #sheet{display:block; width:100%; height:auto; max-width:640px; border-radius:6px;
+         background:#fff; box-shadow:0 2px 12px rgba(0,0,0,.14)}
+  .drop{border:2px dashed var(--line); border-radius:var(--radius); padding:18px 16px; text-align:center;
+        background:var(--surface); cursor:pointer}
+  .drop.over{border-color:var(--accent); background:var(--accent-soft)}
+  .drop strong{display:block; margin-bottom:3px; font-size:15px}
+  .drop p{margin:0; font-size:12.5px; color:var(--muted); line-height:1.5}
+  .drop input[type="file"]{display:none}
+  .btn{appearance:none; font:inherit; font-size:14px; font-weight:700; cursor:pointer;
+       border-radius:var(--radius-sm); padding:11px 15px; min-height:44px; border:1px solid var(--line);
+       background:var(--surface); color:var(--text)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .btn:disabled{opacity:.45; cursor:not-allowed}
+  .btns{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .range-row{display:flex; align-items:center; gap:10px}
+  .range-row input[type="range"]{flex:1; accent-color:var(--accent); height:34px; min-width:0}
+  .range-row output{font-size:13px; color:var(--muted); min-width:46px; text-align:right;
+                    font-variant-numeric:tabular-nums}
+  .fact{font-size:13px; color:var(--muted); margin:12px 0 0; line-height:1.6}
+  .fact strong{color:var(--text)}
+  .fact .warnline{display:block; margin-top:6px; color:var(--warn); font-weight:600}
+  .steps{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); margin:14px 0 4px}
+  .step{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:14px 15px}
+  .step b{display:block; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin-bottom:4px}
+  .step p{margin:0; font-size:13.5px; color:var(--muted)}
+  .step h3{margin:0 0 4px; font-size:14.5px}
+  .store{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin:14px 0 4px}
+  .store div{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:14px 15px}
+  .store h3{margin:0 0 6px; font-size:15px}
+  .store ol{margin:0; padding-left:18px; font-size:13.5px; color:var(--muted)}
+  .store li{margin-bottom:4px}
+</style>
+<meta name="google-adsense-account" content="ca-pub-4484121394056624">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4484121394056624" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<a class="skip" href="#tool">Skip to the sheet maker</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="./index.html" aria-label="JY Web Tools — English home">
+      <span class="logo" aria-hidden="true">JY</span>
+      <span class="name">JY Web Tools</span>
+    </a>
+    <nav class="site" aria-label="Main menu">
+      <a href="./index.html">Tools</a>
+      <a href="./shorts-safe-zone.html" class="hide-sm">Safe zones</a>
+      <a href="./passport-photo-4x6.html" aria-current="page" class="hide-sm">Passport sheet</a>
+      <a href="../index.html" lang="ko" hreflang="ko">한국어</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="pill new">Nothing is uploaded — the photo stays in your browser</span>
+    <h1>Passport photo print sheet<br>for a 4 × 6 print</h1>
+    <p class="lead">Fit <strong>2 × 2 in</strong>, <strong>35 × 45 mm</strong> or <strong>50 × 70 mm</strong> passport and visa photos onto one standard 4 × 6 inch print, at a true <strong>300 DPI</strong> with the resolution written into the file. Crop marks, a head-height guide and a 1-inch scale check are included, so a drugstore kiosk prints it at the size you meant.</p>
+  </div>
+
+  <section id="tool" aria-labelledby="tool-h">
+    <h2 id="tool-h">Make the sheet</h2>
+    <p class="sub">Drop a photo, or use the demo bust to try it. Drag to move, slide to zoom — the sheet updates as you go.</p>
+
+    <div class="panel">
+      <div class="tool">
+
+        <div>
+          <div class="stage">
+            <canvas id="edit" width="600" height="600" aria-label="Single photo with head height guide"></canvas>
+          </div>
+          <p class="fact" id="editFact">Head guide: keep the crown and chin between the two dashed lines.</p>
+
+          <div class="field" style="margin-top:16px">
+            <label for="zoom">Zoom</label>
+            <div class="range-row">
+              <input type="range" id="zoom" min="100" max="350" step="1" value="100">
+              <output id="zoomOut" for="zoom">100%</output>
+            </div>
+          </div>
+
+          <div class="chips">
+            <button type="button" class="chip" id="tHead" aria-pressed="true">Head guide</button>
+            <button type="button" class="chip" id="tMarks" aria-pressed="true">Cut marks</button>
+            <button type="button" class="chip" id="tRuler" aria-pressed="true">Scale check</button>
+            <button type="button" class="chip" id="tReset" aria-pressed="false">Reset position</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="drop" id="drop" for="file">
+            <strong>Drop a photo here, or tap to choose</strong>
+            <p id="fileNote">JPG, PNG, WebP or HEIC (if your browser can read it). A phone photo of 1200 × 1600 px or more is plenty for 300 DPI.</p>
+            <input type="file" id="file" accept="image/*">
+          </label>
+
+          <div class="field" style="margin-top:16px">
+            <label for="preset">Photo size</label>
+            <select id="preset">
+              <option value="us2x2">US / India passport — 2 × 2 in (51 × 51 mm)</option>
+              <option value="mm3545">Schengen / UK / Korea / Japan — 35 × 45 mm</option>
+              <option value="ca5070">Canada passport / PR — 50 × 70 mm</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="layout">Sheet layout</label>
+            <select id="layout"></select>
+            <p class="hint">A 4 × 6 print is 6 by 4 inches; the sheet rotates to landscape (1800 × 1200 px) or portrait (1200 × 1800 px) to fit the photos.</p>
+          </div>
+
+          <div class="btns">
+            <button type="button" class="btn primary" id="dlJpg">Download JPG — 300 DPI</button>
+            <button type="button" class="btn" id="dlPng">PNG</button>
+          </div>
+          <p class="hint" id="hintOut">The JPEG carries a 300 DPI density header, the PNG a 300 DPI pixel-per-metre chunk, so a kiosk opens it at exactly 4 × 6 inches.</p>
+
+          <p class="fact" id="sheetFact"></p>
+        </div>
+
+      </div>
+
+      <div class="field" style="margin-top:22px">
+        <label>Print sheet preview</label>
+        <div class="sheetbox"><canvas id="sheet" width="900" height="600" aria-label="Preview of the 4 by 6 inch print sheet"></canvas></div>
+        <p class="hint" id="sheetNote">Print this at 100% — never "scale to fit" — and check the 1-inch bar with a ruler before cutting.</p>
+        <p class="hint">The scale check is a test-print aid: it covers the corner of one photo, so turn it off once you have confirmed the size.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How to use it</h2>
+    <div class="steps">
+      <div class="step"><b>Step 1</b><h3>Choose the size</h3><p>2 × 2 in for the US and India, 35 × 45 mm for the Schengen area, the UK, Korea and Japan, 50 × 70 mm for Canada.</p></div>
+      <div class="step"><b>Step 2</b><h3>Fit the head</h3><p>Drag and zoom so the crown and chin sit between the dashed lines. The guide follows your country's head-height range, for example 25–35 mm on a US 2 × 2.</p></div>
+      <div class="step"><b>Step 3</b><h3>Pick a layout</h3><p>Six, four or two copies per sheet. The 2-up layout leaves a wide white margin, which survives a kiosk's automatic cropping.</p></div>
+      <div class="step"><b>Step 4</b><h3>Download and print</h3><p>Download the 300 DPI JPEG, then order a standard 4 × 6 print. Do not buy the store's "passport photo" service — it is the same print at many times the price.</p></div>
+    </div>
+  </section>
+
+  <section id="print">
+    <h2>Printing at CVS, Walgreens or Walmart</h2>
+    <p class="sub">All three chains print a 4 × 6 for well under a dollar at a self-service kiosk or through their app. What matters is which product you choose and whether cropping is switched off.</p>
+
+    <div class="store">
+      <div>
+        <h3>CVS</h3>
+        <ol>
+          <li>Choose <em>Prints</em>, then <em>4 × 6</em> — not the passport photo service.</li>
+          <li>Upload the JPEG from this page; if the kiosk offers auto-correct or auto-crop, turn both off.</li>
+          <li>Order a single print, pick it up in about an hour, and cut along the guide lines.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Walgreens</h3>
+        <ol>
+          <li>Choose <em>Photo Prints</em> → 4 × 6, one copy.</li>
+          <li>Turn off <em>Auto-correct</em> / <em>Enhance</em> and any "fit to frame" option.</li>
+          <li>Check the preview shows the whole sheet, then print at a store with a same-day kiosk.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Walmart</h3>
+        <ol>
+          <li>Choose <em>Prints</em> → 4 × 6 at the photo centre or in the app.</li>
+          <li>Decline auto-enhancement and make sure the crop box covers the full image.</li>
+          <li>Use matte or glossy photo paper; matte hides fingerprints on a passport photo better.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="box warn">
+      <strong>Do not buy the "$16.99 passport photo" service</strong>
+      <p>The same kiosk sells a passport photo package for roughly $15–17 and a standard 4 × 6 print for under a dollar. The package adds a clerk with scissors and a template — the paper and the print are the same. Order the plain 4 × 6, print this sheet at 100%, and cut it yourself. Prices vary by store and by city, so check the total before you pay.</p>
+    </div>
+
+    <div class="box">
+      <strong>Printing at home</strong>
+      <p>Use a photo printer with 4 × 6 photo paper, set the paper size to 4 × 6 in, and choose <em>Actual size</em> or <em>100%</em> — never "fit to page", which scales the sheet by a few percent and makes every photo the wrong size. Print one sheet, measure the 1-inch bar with a ruler, and only then print the rest.</p>
+    </div>
+  </section>
+
+  <section id="sizes">
+    <h2>Size reference</h2>
+    <p class="sub">Every figure this tool uses, at 300 DPI.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Where</th><th>Photo size</th><th>Pixels at 300 DPI</th><th>Head, chin to crown</th><th>Sheet layout</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>US, India</td><td class="num">2 × 2 in<br>51 × 51 mm</td><td class="num">600 × 600</td><td class="num">1 – 1 3⁄8 in<br>25 – 35 mm</td><td>6-up (3 × 2), 4-up, 2-up</td></tr>
+          <tr><td>Schengen area, EU</td><td class="num">35 × 45 mm<br>1.38 × 1.77 in</td><td class="num">413 × 531</td><td class="num">32 – 36 mm<br>70 – 80% of height</td><td>8-up (4 × 2)</td></tr>
+          <tr><td>United Kingdom</td><td class="num">35 × 45 mm</td><td class="num">413 × 531</td><td class="num">29 – 34 mm</td><td>8-up (4 × 2)</td></tr>
+          <tr><td>Korea, Japan</td><td class="num">35 × 45 mm</td><td class="num">413 × 531</td><td class="num">32 – 36 mm (Korea)<br>about 34 mm (Japan)</td><td>8-up (4 × 2)</td></tr>
+          <tr><td>Canada (passport, PR card)</td><td class="num">50 × 70 mm<br>2 × 2 3⁄4 in</td><td class="num">591 × 827</td><td class="num">31 – 36 mm</td><td>4-up (2 × 2) portrait, 2-up landscape</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="scroll-hint">On a narrow screen, swipe the table sideways.</p>
+    <p>Pixels are millimetres ÷ 25.4 × 300, rounded to the nearest pixel: 35 mm is 413.4 px, so 413 px. A 4 × 6 inch sheet at 300 DPI is 1800 × 1200 px in landscape, or 1200 × 1800 px in portrait — the same piece of paper.</p>
+
+    <h3>Why the file needs a 300 DPI tag</h3>
+    <p>A JPEG has no size in inches, only pixels. It carries a density value in its JFIF header (an APP0 segment) that tells the printer how many pixels belong to an inch; without it, the printer assumes 72 or 96 and prints your 1800-pixel sheet at 25 inches wide. Canvas output from a browser usually leaves that value unset, so this tool writes <strong>300 × 300 dpi, unit = inch</strong> into the JPEG itself, and a 11811 pixels-per-metre <code>pHYs</code> chunk into the PNG. That is why the download opens at 4 × 6 inches in a kiosk or a print dialog instead of half a page.</p>
+  </section>
+
+  <section id="caveats">
+    <h2>What this tool cannot do</h2>
+    <div class="box soft">
+      <strong>It sizes your photo. It cannot make it acceptable.</strong>
+      <p>The sizes match the published specifications, but a passport desk rejects photos for reasons no cropping tool can fix: a shadow behind the ear, a smile, glasses glare, a background that is not plain, or a photo older than six months. Canada goes further — it requires passport photos to be taken by a commercial photographer and says it will reject photos that were edited, including cropping around the head and shoulders. If a country asks for a studio photo, use this sheet only for the sizes you are allowed to print yourself.</p>
+    </div>
+    <div class="box">
+      <strong>The kiosk may still crop</strong>
+      <p>Automatic cropping trims one to three millimetres from each edge to compensate for print drift. That is harmless on the 8-up and 2-up layouts, which have white margins, but a 6-up 2 × 2 sheet fills the paper edge to edge. If your store's kiosk crops, print the 4-up or 2-up layout instead, and leave the cut marks visible until you cut.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <div class="faq">
+
+      <details>
+        <summary>Is the JPEG really 300 DPI, or just 1800 pixels wide?</summary>
+        <div class="a"><p>Both. The pixels are 1800 × 1200, and the file's JFIF header says 300 dots per inch with the unit set to inches. Some online generators only resize the canvas and leave the header alone, so the file says 72 dpi and prints four times too large. You can check this download yourself: on a Mac, open it in Preview and choose Tools → Show Inspector; on Windows, right-click → Properties → Details, which shows the resolution.</p></div>
+      </details>
+
+      <details>
+        <summary>Can I use my phone photo?</summary>
+        <div class="a"><p>Yes, if it is sharp and large enough. A modern phone photo is far more than 600 × 600 px, so there is plenty of resolution. What usually fails is the lighting: a phone flash leaves a hard shadow behind the head, and a portrait-mode background blur can leave the edges of the face soft. Stand in front of a plain white wall, use daylight from a window, and have someone else take the photo from about 2 metres away with the camera at eye level rather than at arm's length.</p></div>
+      </details>
+
+      <details>
+        <summary>Why should I not buy the store's passport photo service?</summary>
+        <div class="a"><p>Because it is the same 4 × 6 print. The stores charge roughly $15–17 for a passport photo package and under a dollar for a standard 4 × 6 print from the same kiosk. The package includes a clerk, a template and scissors. If your photo is already correct, the plain print plus a pair of scissors gives you the same six photos for a fraction of the cost — and you keep the extra copies.</p></div>
+      </details>
+
+      <details>
+        <summary>Which layout should I choose?</summary>
+        <div class="a"><p>Six-up for 2 × 2 photos when you want the most copies per print and can cut accurately. Four-up when the kiosk might crop — it leaves 300 px (1 inch) of white on each side. Two-up when you want the safest print of all, or when you only need a couple of photos. For 35 × 45 mm the 8-up gives eight photos with about 6 mm of margin; for 50 × 70 mm the 4-up portrait sheet is the tight one, and the 2-up landscape layout is the comfortable one.</p></div>
+      </details>
+
+      <details>
+        <summary>What are the dashed lines and the corner marks?</summary>
+        <div class="a"><p>The dashed lines are cut guides between photos. The corner marks show where a cut should start and stop when there is a white margin. Cut with scissors along the lines, or use a paper trimmer for a straight edge — a slightly crooked edge is usually accepted, but a photo that is 1 mm too large is not.</p></div>
+      </details>
+
+      <details>
+        <summary>What is the scale check for?</summary>
+        <div class="a"><p>Printers and kiosks sometimes scale an image by a few percent to avoid white borders. On a passport photo, 3% is about 1.5 mm — enough to fail a measurement check. The badge in the corner contains a bar that is exactly one inch (25.4 mm) and another that is exactly 10 mm at 300 DPI. Print one sheet, measure them with a ruler, and only print more if they match.</p></div>
+      </details>
+
+      <details>
+        <summary>Is my photo uploaded anywhere?</summary>
+        <div class="a"><p>No. The image is read by your browser, drawn on a canvas and encoded locally. There is no upload step, no account and no server that stores it. After the page has loaded it even works offline.</p></div>
+      </details>
+
+      <details>
+        <summary>Do these sizes match the official requirements?</summary>
+        <div class="a"><p>The dimensions are the published ones: 2 × 2 in for the US and India, 35 × 45 mm with a 32–36 mm head for the Schengen area and Korea, 29–34 mm for the UK, and 50 × 70 mm with a 31–36 mm head for Canada. Requirements change, and some countries add rules about background colour, glasses or the age of the photo, so check the form you are filling in. If a figure here conflicts with the official page, trust the official page and tell me through the contact link so it can be corrected.</p></div>
+      </details>
+
+      <details>
+        <summary>Can I print two different photos on one sheet?</summary>
+        <div class="a"><p>Not on one sheet — every copy on the sheet is the same crop, which is what an application expects: the photos you submit must be identical. Make one sheet per person, or one sheet per photo.</p></div>
+      </details>
+
+    </div>
+  </section>
+
+  <section id="related">
+    <h2>Related</h2>
+    <div class="grid">
+      <a class="card" href="./shorts-safe-zone.html">
+        <span class="tag">Video</span>
+        <h3>TikTok, Shorts &amp; Reels Safe Zone Checker</h3>
+        <p>See where the app's interface covers your vertical video, and export a transparent 1080 × 1920 overlay for your editor.</p>
+        <div class="status live">Open tool</div>
+      </a>
+      <a class="card" href="./index.html">
+        <span class="tag">Hub</span>
+        <h3>All English tools</h3>
+        <p>The full list of the tools on this site that are written in English.</p>
+        <div class="status live">Open</div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> JY Web Tools · Operated by JYPLAYGAME</span>
+    <nav aria-label="Footer menu">
+      <a href="./index.html">Tools</a>
+      <a href="./shorts-safe-zone.html">Safe zones</a>
+      <a href="./passport-photo-4x6.html">Passport sheet</a>
+      <a href="../index.html" lang="ko" hreflang="ko">한국어</a>
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "4×6 Passport Photo Print Sheet Maker",
+  "url": "https://tools.jyplaygame.com/en/passport-photo-4x6.html",
+  "applicationCategory": "PhotographyApplication",
+  "operatingSystem": "Any browser",
+  "browserRequirements": "Requires JavaScript and HTML5 canvas",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Lay out 2 × 2 inch, 35 × 45 mm or 50 × 70 mm passport and visa photos on one 4 × 6 inch print at a true 300 DPI, with crop marks and a print scale check. The photo is processed in the browser and never uploaded.",
+  "featureList": "US/India 2×2, Schengen/UK/Korea/Japan 35×45 mm and Canada 50×70 mm presets, 6-up/4-up/2-up layouts, head-height guide, cut marks, 300 DPI JPEG and PNG export"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is the JPEG really 300 DPI, or just 1800 pixels wide?", "acceptedAnswer": { "@type": "Answer", "text": "Both. The pixels are 1800 × 1200, and the file's JFIF header says 300 dots per inch with the unit set to inches. Some online generators only resize the canvas and leave the header alone, so the file says 72 dpi and prints four times too large." } },
+    { "@type": "Question", "name": "Can I use my phone photo?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, if it is sharp and large enough. A modern phone photo is far more than 600 × 600 px. What usually fails is the lighting: a phone flash leaves a hard shadow behind the head, and portrait-mode background blur can leave the edges of the face soft." } },
+    { "@type": "Question", "name": "Why should I not buy the store's passport photo service?", "acceptedAnswer": { "@type": "Answer", "text": "Because it is the same 4 × 6 print. The stores charge roughly $15–17 for a passport photo package and under a dollar for a standard 4 × 6 print from the same kiosk. If your photo is already correct, the plain print plus scissors gives you the same six photos for a fraction of the cost." } },
+    { "@type": "Question", "name": "Which layout should I choose?", "acceptedAnswer": { "@type": "Answer", "text": "Six-up for 2 × 2 photos when you can cut accurately. Four-up when the kiosk might crop, because it leaves 300 px (1 inch) of white on each side. Two-up when you want the safest print or only need a couple of photos." } },
+    { "@type": "Question", "name": "What are the dashed lines and the corner marks?", "acceptedAnswer": { "@type": "Answer", "text": "The dashed lines are cut guides between photos. The corner marks show where a cut should start and stop when there is a white margin. Cut along the lines with scissors or a paper trimmer." } },
+    { "@type": "Question", "name": "What is the scale check for?", "acceptedAnswer": { "@type": "Answer", "text": "Printers and kiosks sometimes scale an image by a few percent. The badge in the corner contains a bar that is exactly one inch (25.4 mm) and another that is exactly 10 mm at 300 DPI. Print one sheet, measure them with a ruler, and only print more if they match." } },
+    { "@type": "Question", "name": "Is my photo uploaded anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. The image is read by your browser, drawn on a canvas and encoded locally. There is no upload step, no account and no server that stores it. After the page has loaded it works offline." } },
+    { "@type": "Question", "name": "Do these sizes match the official requirements?", "acceptedAnswer": { "@type": "Answer", "text": "The dimensions are the published ones: 2 × 2 in for the US and India, 35 × 45 mm with a 32–36 mm head for the Schengen area and Korea, 29–34 mm for the UK, and 50 × 70 mm with a 31–36 mm head for Canada. Requirements change, so check the form you are filling in." } },
+    { "@type": "Question", "name": "Can I print two different photos on one sheet?", "acceptedAnswer": { "@type": "Answer", "text": "No. Every copy on the sheet is the same crop, which is what an application expects: the photos you submit must be identical. Make one sheet per person or per photo." } }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var W = 1800, H = 1200;          // 6 × 4 in at 300 dpi, landscape
+  var DPI = 300;
+  var $ = function(id){ return document.getElementById(id); };
+
+  var PRESETS = {
+    us2x2: {
+      label:"US / India 2 × 2 in", wmm:50.8, hmm:50.8,
+      headMM:"25–35 mm", headFrac:[0.49, 0.69],
+      layouts:[
+        { id:"6up", name:"6-up (3 × 2) — full bleed", cols:3, rows:2, sheet:"landscape" },
+        { id:"4up", name:"4-up (2 × 2) — 1 in margins", cols:2, rows:2, sheet:"landscape" },
+        { id:"2up", name:"2-up (2 × 1) — kiosk safe", cols:2, rows:1, sheet:"landscape" }
+      ]
+    },
+    mm3545: {
+      label:"35 × 45 mm", wmm:35, hmm:45,
+      headMM:"32–36 mm", headFrac:[0.71, 0.80],
+      layouts:[
+        { id:"8up", name:"8-up (4 × 2)", cols:4, rows:2, sheet:"landscape" },
+        { id:"4up", name:"4-up (2 × 2)", cols:2, rows:2, sheet:"landscape" }
+      ]
+    },
+    ca5070: {
+      label:"Canada 50 × 70 mm", wmm:50, hmm:70,
+      headMM:"31–36 mm", headFrac:[0.44, 0.51],
+      layouts:[
+        { id:"4up", name:"4-up (2 × 2) — portrait sheet", cols:2, rows:2, sheet:"portrait" },
+        { id:"2up", name:"2-up (2 × 1) — landscape sheet", cols:2, rows:1, sheet:"landscape" }
+      ]
+    }
+  };
+
+  var state = { preset:"us2x2", layout:"6up", head:true, marks:true, ruler:true };
+  var view = { zoom:1, ox:0, oy:0 };
+  var img = null;
+
+  var editCv = $("edit");
+  var ectx = editCv.getContext("2d");
+  var sheetCv = $("sheet");
+  var sctx = sheetCv.getContext("2d");
+
+  function preset(){ return PRESETS[state.preset]; }
+  function layout(){
+    var l = preset().layouts, id = state.layout;
+    for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i];
+    return l[0];
+  }
+  function cellSize(){
+    var p = preset();
+    return { w: Math.round(p.wmm / 25.4 * DPI), h: Math.round(p.hmm / 25.4 * DPI) };
+  }
+  function sheetSize(){
+    return layout().sheet === "portrait" ? { w:1200, h:1800 } : { w:1800, h:1200 };
+  }
+  function grid(){
+    var S = sheetSize(), c = cellSize(), L = layout();
+    var gw = L.cols * c.w, gh = L.rows * c.h;
+    if (gw > S.w || gh > S.h) return null;
+    return { x0: Math.round((S.w - gw) / 2), y0: Math.round((S.h - gh) / 2),
+             gw:gw, gh:gh, cols:L.cols, rows:L.rows, cw:c.w, ch:c.h,
+             mx: Math.round((S.w - gw) / 2), my: Math.round((S.h - gh) / 2) };
+  }
+
+  /* ---------- demo bust ---------- */
+  function makeDemo(){
+    var c = document.createElement("canvas");
+    c.width = 1200; c.height = 1600;
+    var g = c.getContext("2d");
+    var bg = g.createRadialGradient(600, 700, 80, 600, 800, 900);
+    bg.addColorStop(0, "#f6f8fb");
+    bg.addColorStop(1, "#dfe5ee");
+    g.fillStyle = bg; g.fillRect(0, 0, 1200, 1600);
+
+    g.fillStyle = "#b9c4d4";
+    g.beginPath();
+    g.moveTo(40, 1600);
+    g.bezierCurveTo(90, 1290, 330, 1060, 600, 1060);
+    g.bezierCurveTo(870, 1060, 1110, 1290, 1160, 1600);
+    g.closePath(); g.fill();
+
+    g.fillRect(500, 900, 200, 220);
+    g.beginPath(); g.ellipse(600, 640, 250, 350, 0, 0, Math.PI*2); g.fill();
+
+    g.fillStyle = "#a6b2c4";
+    g.beginPath(); g.ellipse(600, 570, 250, 250, 0, Math.PI, Math.PI*2); g.fill();
+
+    g.fillStyle = "rgba(255,255,255,.55)";
+    g.beginPath(); g.ellipse(520, 668, 38, 15, 0, 0, Math.PI*2); g.fill();
+    g.beginPath(); g.ellipse(680, 668, 38, 15, 0, 0, Math.PI*2); g.fill();
+
+    g.fillStyle = "rgba(90,104,126,.7)";
+    g.font = "700 38px system-ui,-apple-system,Segoe UI,sans-serif";
+    g.textAlign = "center";
+    g.fillText("DEMO PHOTO — replace with yours", 600, 1290);
+    return c;
+  }
+
+  /* ---------- geometry / drawing ---------- */
+  function srcRect(c){
+    if (!img) return null;
+    var iw = img.width, ih = img.height, fr = c.w / c.h;
+    var cw = Math.min(iw, ih * fr) / view.zoom;
+    var ch = cw / fr;
+    if (ch > ih){ ch = ih / view.zoom; cw = ch * fr; }
+    var sx = (iw - cw) / 2 + view.ox;
+    var sy = (ih - ch) / 2 + view.oy;
+    sx = Math.max(0, Math.min(iw - cw, sx));
+    sy = Math.max(0, Math.min(ih - ch, sy));
+    return { sx:sx, sy:sy, sw:cw, sh:ch };
+  }
+
+  function paintPhoto(g, c){
+    var r = srcRect(c);
+    g.fillStyle = "#ffffff";
+    g.fillRect(0, 0, c.w, c.h);
+    if (!img || !r) return;
+    g.imageSmoothingEnabled = true;
+    g.imageSmoothingQuality = "high";
+    g.drawImage(img, r.sx, r.sy, r.sw, r.sh, 0, 0, c.w, c.h);
+  }
+
+  function drawHeadGuide(g, c){
+    var p = preset();
+    var w = c.w, h = c.h;
+    var hf = (p.headFrac[0] + p.headFrac[1]) / 2;
+    var top = Math.round(h * 0.06);
+    var chin = Math.round(top + h * hf);
+    var cx = w / 2, cy = (top + chin) / 2, ry = (chin - top) / 2;
+    var rx = Math.min(w * 0.30, ry * 0.74);
+    var lw = Math.max(1.4, w / 240);
+    var fs = Math.max(11, Math.round(w / 26));
+
+    g.save();
+    g.lineWidth = lw;
+    g.strokeStyle = "rgba(37,99,235,.85)";
+    g.setLineDash([Math.round(w / 34), Math.round(w / 46)]);
+
+    g.beginPath();
+    g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI*2);
+    g.stroke();
+
+    g.beginPath();
+    g.moveTo(0, top); g.lineTo(w, top);
+    g.moveTo(0, chin); g.lineTo(w, chin);
+    g.moveTo(cx, 0); g.lineTo(cx, h);
+    g.stroke();
+
+    g.setLineDash([]);
+    g.globalAlpha = 0.5;
+    var eye = Math.round(top + (chin - top) * 0.52);
+    g.beginPath(); g.moveTo(0, eye); g.lineTo(w, eye); g.stroke();
+    g.globalAlpha = 1;
+
+    g.font = "700 " + fs + "px system-ui,-apple-system,Segoe UI,sans-serif";
+    g.fillStyle = "rgba(37,99,235,.95)";
+    g.lineJoin = "round";
+    g.lineWidth = Math.max(2, fs / 6);
+    g.strokeStyle = "rgba(255,255,255,.9)";
+    g.textAlign = "left";
+    g.strokeText("crown", 6, top - Math.round(fs * 0.45));
+    g.fillText("crown", 6, top - Math.round(fs * 0.45));
+    g.strokeText("chin", 6, chin + Math.round(fs * 1.1));
+    g.fillText("chin", 6, chin + Math.round(fs * 1.1));
+    g.restore();
+  }
+
+  function drawEditor(){
+    var c = cellSize();
+    editCv.width = c.w; editCv.height = c.h;
+    paintPhoto(ectx, c);
+    if (state.head) drawHeadGuide(ectx, c);
+  }
+
+  function drawCutGuides(g, G){
+    g.save();
+    g.strokeStyle = "rgba(70,84,108,.65)";
+    g.lineWidth = 2;
+    g.setLineDash([12, 12]);
+    for (var i = 1; i < G.cols; i++){
+      var x = G.x0 + i * G.cw;
+      g.beginPath(); g.moveTo(x + 0.5, G.y0); g.lineTo(x + 0.5, G.y0 + G.gh); g.stroke();
+    }
+    for (var j = 1; j < G.rows; j++){
+      var y = G.y0 + j * G.ch;
+      g.beginPath(); g.moveTo(G.x0, y + 0.5); g.lineTo(G.x0 + G.gw, y + 0.5); g.stroke();
+    }
+    g.restore();
+
+    // corner marks, only where there is margin to hold them
+    var L = 26;
+    g.save();
+    g.strokeStyle = "rgba(40,52,72,.9)";
+    g.lineWidth = 3;
+    g.lineCap = "square";
+    function tick(x1, y1, x2, y2){ g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
+    if (G.mx >= L + 6){
+      tick(G.x0 - L, G.y0, G.x0 - 6, G.y0);
+      tick(G.x0 - L, G.y0 + G.gh, G.x0 - 6, G.y0 + G.gh);
+      tick(G.x0 + G.gw + 6, G.y0, G.x0 + G.gw + L, G.y0);
+      tick(G.x0 + G.gw + 6, G.y0 + G.gh, G.x0 + G.gw + L, G.y0 + G.gh);
+    }
+    if (G.my >= L + 6){
+      tick(G.x0, G.y0 - L, G.x0, G.y0 - 6);
+      tick(G.x0 + G.gw, G.y0 - L, G.x0 + G.gw, G.y0 - 6);
+      tick(G.x0, G.y0 + G.gh + 6, G.x0, G.y0 + G.gh + L);
+      tick(G.x0 + G.gw, G.y0 + G.gh + 6, G.x0 + G.gw, G.y0 + G.gh + L);
+    }
+    g.restore();
+  }
+
+  function drawScaleBadge(g, S){
+    var bw = 400, bh = 156;
+    var x = S.w - bw - 30, y = S.h - bh - 30;
+    if (x < 0 || y < 0){ x = 20; y = 20; }
+
+    g.save();
+    g.fillStyle = "rgba(255,255,255,.95)";
+    g.strokeStyle = "rgba(30,41,59,.55)";
+    g.lineWidth = 3;
+    g.beginPath();
+    g.rect(x, y, bw, bh);
+    g.fill(); g.stroke();
+
+    g.fillStyle = "#1f2937";
+    g.textAlign = "left";
+    var title = "PRINT AT 100% — CHECK THE SCALE";
+    var tfs = 21;
+    g.font = "700 " + tfs + "px system-ui,-apple-system,Segoe UI,sans-serif";
+    while (g.measureText(title).width > bw - 34 && tfs > 12){
+      tfs -= 1;
+      g.font = "700 " + tfs + "px system-ui,-apple-system,Segoe UI,sans-serif";
+    }
+    g.fillText(title, x + 17, y + 31);
+
+    // 1 inch bar
+    var bx = x + 20, by = y + 64, inch = 300;
+    g.strokeStyle = "#111827";
+    g.lineWidth = 6;
+    g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + inch, by); g.stroke();
+    g.lineWidth = 4;
+    g.beginPath(); g.moveTo(bx, by - 12); g.lineTo(bx, by + 12); g.stroke();
+    g.beginPath(); g.moveTo(bx + inch, by - 12); g.lineTo(bx + inch, by + 12); g.stroke();
+    g.font = "600 21px system-ui,-apple-system,Segoe UI,sans-serif";
+    g.fillText("1 in = 25.4 mm", bx, by + 34);
+
+    // 10 mm bar
+    var mm = Math.round(10 / 25.4 * DPI);
+    var my = y + 120;
+    g.strokeStyle = "#111827";
+    g.lineWidth = 5;
+    g.beginPath(); g.moveTo(bx, my); g.lineTo(bx + mm, my); g.stroke();
+    g.lineWidth = 3;
+    g.beginPath(); g.moveTo(bx, my - 9); g.lineTo(bx, my + 9); g.stroke();
+    g.beginPath(); g.moveTo(bx + mm, my - 9); g.lineTo(bx + mm, my + 9); g.stroke();
+    g.font = "600 21px system-ui,-apple-system,Segoe UI,sans-serif";
+    g.fillText("10 mm", bx + mm + 14, my + 7);
+    g.restore();
+  }
+
+  function drawSheet(g, S, opts, scale){
+    var k = scale || 1;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.fillStyle = "#ffffff";
+    g.fillRect(0, 0, S.w * k, S.h * k);
+    g.setTransform(k, 0, 0, k, 0, 0);
+
+    var G = grid();
+    if (!G){ g.setTransform(1, 0, 0, 1, 0, 0); return; }
+
+    var one = document.createElement("canvas");
+    one.width = G.cw; one.height = G.ch;
+    paintPhoto(one.getContext("2d"), { w:G.cw, h:G.ch });
+
+    for (var r = 0; r < G.rows; r++){
+      for (var c2 = 0; c2 < G.cols; c2++){
+        g.drawImage(one, G.x0 + c2 * G.cw, G.y0 + r * G.ch);
+      }
+    }
+
+    if (opts.marks) drawCutGuides(g, G);
+    if (opts.ruler) drawScaleBadge(g, S);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
+  var pending = false;
+  function render(){
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(function(){
+      pending = false;
+      drawEditor();
+      var S = sheetSize();
+      var k = Math.min(1, 900 / S.w);
+      sheetCv.width = Math.round(S.w * k);
+      sheetCv.height = Math.round(S.h * k);
+      drawSheet(sctx, S, { marks:state.marks, ruler:state.ruler }, k);
+      updateFacts();
+    });
+  }
+
+  function inInches(px){ return (px / DPI).toFixed(2); }
+
+  function updateFacts(){
+    var p = preset(), L = layout(), c = cellSize(), S = sheetSize(), G = grid();
+    $("editFact").innerHTML = "Head guide: crown to chin " + p.headMM + " — the dashed lines show the middle of that range.";
+    if (!G){
+      $("sheetFact").innerHTML = "<strong>This layout does not fit the sheet.</strong>";
+      return;
+    }
+    var html = "Each photo <strong>" + c.w + " × " + c.h + " px</strong> (" +
+      (p.wmm % 1 ? p.wmm.toFixed(1) : p.wmm) + " × " + (p.hmm % 1 ? p.hmm.toFixed(1) : p.hmm) +
+      " mm, 300 DPI) · " + (L.cols * L.rows) + " per sheet<br>" +
+      "Sheet <strong>" + S.w + " × " + S.h + " px</strong> (" +
+      (S.w > S.h ? "6 × 4 in landscape" : "4 × 6 in portrait") + ") · margins " +
+      inInches(G.mx) + " in sides, " + inInches(G.my) + " in top and bottom";
+    if (G.mx < 30 || G.my < 30){
+      html += "<span class=\"warnline\">This layout runs to the edge of the paper. If the kiosk auto-crops, choose a layout with a margin.</span>";
+    }
+    $("sheetFact").innerHTML = html;
+    $("sheetNote").textContent = "Preview of " + S.w + " × " + S.h + " px. Print at 100% — never \u201cscale to fit\u201d." +
+      (state.ruler ? " The scale check sits in the corner: use it on the test print, then switch it off before the sheet you cut." : "");
+  }
+
+  /* ---------- controls ---------- */
+  function fillLayouts(){
+    var sel = $("layout");
+    sel.innerHTML = "";
+    preset().layouts.forEach(function(l){
+      var o = document.createElement("option");
+      o.value = l.id; o.textContent = l.name;
+      sel.appendChild(o);
+    });
+    state.layout = preset().layouts[0].id;
+    sel.value = state.layout;
+  }
+
+  $("preset").addEventListener("change", function(e){
+    state.preset = e.target.value;
+    fillLayouts();
+    view.zoom = 1; view.ox = 0; view.oy = 0;
+    $("zoom").value = 100; $("zoomOut").textContent = "100%";
+    render();
+  });
+
+  $("layout").addEventListener("change", function(e){
+    state.layout = e.target.value;
+    render();
+  });
+
+  function resetView(){
+    view = { zoom:1, ox:0, oy:0 };
+    $("zoom").value = 100;
+    $("zoomOut").textContent = "100%";
+  }
+
+  $("zoom").addEventListener("input", function(e){
+    view.zoom = Number(e.target.value) / 100;
+    $("zoomOut").textContent = e.target.value + "%";
+    render();
+  });
+
+  $("tHead").addEventListener("click", function(){
+    state.head = !state.head;
+    this.setAttribute("aria-pressed", state.head ? "true" : "false");
+    drawEditor();
+  });
+  $("tMarks").addEventListener("click", function(){
+    state.marks = !state.marks;
+    this.setAttribute("aria-pressed", state.marks ? "true" : "false");
+    render();
+  });
+  $("tRuler").addEventListener("click", function(){
+    state.ruler = !state.ruler;
+    this.setAttribute("aria-pressed", state.ruler ? "true" : "false");
+    render();
+  });
+  $("tReset").addEventListener("click", function(){ resetView(); render(); });
+
+  /* drag to pan */
+  var drag = null;
+  editCv.addEventListener("pointerdown", function(e){
+    var c = cellSize(), r = srcRect(c);
+    if (!r) return;
+    var box = editCv.getBoundingClientRect();
+    drag = { x:e.clientX, y:e.clientY, ox:view.ox, oy:view.oy,
+             kx:r.sw / box.width, ky:r.sh / box.height };
+    editCv.classList.add("dragging");
+    if (editCv.setPointerCapture) editCv.setPointerCapture(e.pointerId);
+  });
+  editCv.addEventListener("pointermove", function(e){
+    if (!drag) return;
+    view.ox = drag.ox - (e.clientX - drag.x) * drag.kx;
+    view.oy = drag.oy - (e.clientY - drag.y) * drag.ky;
+    render();
+  });
+  function endDrag(){ drag = null; editCv.classList.remove("dragging"); }
+  editCv.addEventListener("pointerup", endDrag);
+  editCv.addEventListener("pointercancel", endDrag);
+  editCv.addEventListener("pointerleave", function(){ if (drag) endDrag(); });
+
+  editCv.addEventListener("wheel", function(e){
+    e.preventDefault();
+    view.zoom = Math.max(1, Math.min(3.5, view.zoom * (1 - e.deltaY * 0.0015)));
+    $("zoom").value = Math.round(view.zoom * 100);
+    $("zoomOut").textContent = Math.round(view.zoom * 100) + "%";
+    render();
+  }, { passive:false });
+
+  /* file loading */
+  function useImage(el, w, h, note){
+    img = el;
+    if (w) { /* keep natural size */ }
+    resetView();
+    $("fileNote").textContent = note;
+    render();
+  }
+
+  function loadFile(file){
+    var url = URL.createObjectURL(file);
+    $("fileNote").textContent = "Loading " + file.name + "…";
+    if (window.createImageBitmap){
+      window.createImageBitmap(file, { imageOrientation:"from-image" }).then(function(bmp){
+        img = bmp;
+        var c = cellSize();
+        var need = Math.max(c.w, c.h);
+        var got = Math.min(bmp.width, bmp.height);
+        $("fileNote").textContent = file.name + " · " + bmp.width + " × " + bmp.height + " px" +
+          (got >= need ? " — enough for 300 DPI." : " — smaller than " + need + " px, so it will be soft at 300 DPI.");
+        resetView();
+        render();
+      })["catch"](function(){
+        var im = new Image();
+        im.onload = function(){ img = im; $("fileNote").textContent = file.name; resetView(); render(); };
+        im.onerror = function(){ $("fileNote").textContent = "This file could not be read. Try a JPG or PNG."; };
+        im.src = url;
+      });
+    } else {
+      var im2 = new Image();
+      im2.onload = function(){ img = im2; $("fileNote").textContent = file.name; resetView(); render(); };
+      im2.src = url;
+    }
+  }
+
+  $("file").addEventListener("change", function(e){
+    var f = e.target.files && e.target.files[0];
+    if (f) loadFile(f);
+  });
+
+  var drop = $("drop");
+  ["dragenter", "dragover"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave", "dragend"].forEach(function(ev){
+    drop.addEventListener(ev, function(){ drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function(e){
+    e.preventDefault(); drop.classList.remove("over");
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) loadFile(f);
+  });
+
+  /* ---------- export with real DPI ---------- */
+  function sheetCanvas(){
+    var S = sheetSize();
+    var c = document.createElement("canvas");
+    c.width = S.w; c.height = S.h;
+    drawSheet(c.getContext("2d"), S, { marks:state.marks, ruler:state.ruler }, 1);
+    return c;
+  }
+
+  function jpegWithDpi(canvas, dpi, quality){
+    var url = canvas.toDataURL("image/jpeg", quality || 0.92);
+    var b64 = url.slice(url.indexOf(",") + 1);
+    var bin = atob(b64);
+    var n = bin.length;
+    var bytes = new Uint8Array(n);
+    for (var i = 0; i < n; i++) bytes[i] = bin.charCodeAt(i);
+
+    var out = null, p = 2;
+    while (p + 16 < n){
+      if (bytes[p] !== 0xFF) break;
+      var m = bytes[p + 1];
+      if (m === 0xD8 || m === 0x01 || (m >= 0xD0 && m <= 0xD7)){ p += 2; continue; }
+      if (m === 0xDA) break;
+      var len = (bytes[p + 2] << 8) | bytes[p + 3];
+      if (m === 0xE0 && bytes[p + 4] === 0x4A && bytes[p + 5] === 0x46 &&
+          bytes[p + 6] === 0x49 && bytes[p + 7] === 0x46 && bytes[p + 8] === 0x00){
+        var b2 = bytes.slice(0, n);
+        b2[p + 11] = 1;                       // units: dots per inch
+        b2[p + 12] = (dpi >> 8) & 0xFF;
+        b2[p + 13] = dpi & 0xFF;
+        b2[p + 14] = (dpi >> 8) & 0xFF;
+        b2[p + 15] = dpi & 0xFF;
+        out = b2;
+        break;
+      }
+      p += 2 + len;
+    }
+
+    if (!out){
+      var app0 = [0xFF, 0xE0, 0x00, 0x10, 0x4A, 0x46, 0x49, 0x46, 0x00,
+                  0x01, 0x02, 0x01, 0x01,
+                  (dpi >> 8) & 0xFF, dpi & 0xFF, (dpi >> 8) & 0xFF, dpi & 0xFF, 0x00, 0x00];
+      var res = new Uint8Array(n + 18);
+      res[0] = 0xFF; res[1] = 0xD8;
+      res.set(app0, 2);
+      res.set(bytes.subarray(2, n), 20);
+      out = res;
+    }
+    return new Blob([out], { type:"image/jpeg" });
+  }
+
+  var CRC_TABLE = (function(){
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++){
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(buf){
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < buf.length; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function pngWithDpi(canvas, dpi, cb){
+    canvas.toBlob(function(blob){
+      blob.arrayBuffer().then(function(ab){
+        var src = new Uint8Array(ab);
+        if (src[0] !== 0x89 || src[1] !== 0x50){ cb(blob); return; }
+        var ppu = Math.round(dpi / 0.0254);
+        var chunk = new Uint8Array(21);
+        var dv = new DataView(chunk.buffer);
+        dv.setUint32(0, 9);
+        chunk[4] = 0x70; chunk[5] = 0x48; chunk[6] = 0x59; chunk[7] = 0x73;  // pHYs
+        dv.setUint32(8, ppu);
+        dv.setUint32(12, ppu);
+        chunk[16] = 1;                                                        // metres
+        dv.setUint32(17, crc32(chunk.subarray(4, 17)));
+        var out = new Uint8Array(src.length + 21);
+        out.set(src.subarray(0, 33), 0);
+        out.set(chunk, 33);
+        out.set(src.subarray(33), 54);
+        cb(new Blob([out], { type:"image/png" }));
+      })["catch"](function(){ cb(blob); });
+    }, "image/png");
+  }
+
+  function saveBlob(blob, name){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+  }
+
+  function baseName(){
+    return "passport-sheet-4x6-300dpi-" + state.preset + "-" + state.layout;
+  }
+
+  $("dlJpg").addEventListener("click", function(){
+    saveBlob(jpegWithDpi(sheetCanvas(), DPI, 0.92), baseName() + ".jpg");
+  });
+
+  $("dlPng").addEventListener("click", function(){
+    var c = sheetCanvas();
+    pngWithDpi(c, DPI, function(blob){ saveBlob(blob, baseName() + ".png"); });
+  });
+
+  /* ---------- boot ---------- */
+  fillLayouts();
+  img = makeDemo();
+  render();
+
+  // small hook so an automated check can read state without touching the UI
+  window.__sheet = {
+    cell: function(){ return cellSize(); },
+    sheet: function(){ return sheetSize(); },
+    grid: function(){ return grid(); },
+    presetId: function(){ return state.preset; },
+    layoutId: function(){ return state.layout; },
+    jpgHead: function(){
+      var blob = jpegWithDpi(sheetCanvas(), DPI, 0.9);
+      return blob.arrayBuffer().then(function(ab){
+        var b = new Uint8Array(ab), p = 2;
+        while (p + 16 < b.length){
+          if (b[p] !== 0xFF) break;
+          var m = b[p + 1];
+          if (m === 0xD8 || m === 0x01 || (m >= 0xD0 && m <= 0xD7)){ p += 2; continue; }
+          if (m === 0xDA) break;
+          var len = (b[p + 2] << 8) | b[p + 3];
+          if (m === 0xE0 && b[p + 4] === 0x4A && b[p + 5] === 0x46 &&
+              b[p + 6] === 0x49 && b[p + 7] === 0x46){
+            return { bytes:b.length, units:b[p + 11],
+                     x:(b[p + 12] << 8) | b[p + 13], y:(b[p + 14] << 8) | b[p + 15] };
+          }
+          p += 2 + len;
+        }
+        return null;
+      });
+    }
+  };
+})();
+</script>
+</body>
+</html>

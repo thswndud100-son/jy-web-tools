@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TikTok, Shorts &amp; Reels Safe Zone Checker — Free 1080×1920 Overlay | JY Web Tools</title>
+<meta name="description" content="See exactly where TikTok, YouTube Shorts and Instagram Reels cover your vertical video. Drop an image or scrub a video frame, then download a transparent 1080 × 1920 overlay PNG for CapCut, Premiere or Canva. No upload, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://tools.jyplaygame.com/en/shorts-safe-zone.html">
+<link rel="alternate" hreflang="en" href="https://tools.jyplaygame.com/en/shorts-safe-zone.html">
+<link rel="alternate" hreflang="x-default" href="https://tools.jyplaygame.com/en/shorts-safe-zone.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JY Web Tools">
+<meta property="og:title" content="TikTok, Shorts &amp; Reels Safe Zone Checker — 1080×1920">
+<meta property="og:description" content="Check any vertical frame against the TikTok, Shorts and Reels safe zones. Export a transparent 1080 × 1920 overlay PNG. Runs entirely in your browser.">
+<meta property="og:url" content="https://tools.jyplaygame.com/en/shorts-safe-zone.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fff'%3EJY%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  /* page-specific: safe zone checker */
+  .stage{position:relative; background:#0b1020; border:1px solid var(--line); border-radius:var(--radius);
+         padding:10px; display:flex; justify-content:center; align-items:center}
+  #cv{display:block; width:auto; max-width:100%; max-height:62vh; border-radius:8px;
+      touch-action:none; cursor:grab; background:#111827}
+  #cv.dragging{cursor:grabbing}
+  .drop{border:2px dashed var(--line); border-radius:var(--radius); padding:18px 16px; text-align:center;
+        background:var(--surface); cursor:pointer}
+  .drop.over{border-color:var(--accent); background:var(--accent-soft)}
+  .drop strong{display:block; margin-bottom:3px; font-size:15px}
+  .drop p{margin:0; font-size:12.5px; color:var(--muted); line-height:1.5}
+  .drop input[type="file"]{display:none}
+  .btn{appearance:none; font:inherit; font-size:14px; font-weight:700; cursor:pointer;
+       border-radius:var(--radius-sm); padding:11px 15px; min-height:44px; border:1px solid var(--line);
+       background:var(--surface); color:var(--text)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .btn:disabled{opacity:.45; cursor:not-allowed}
+  .btns{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .range-row{display:flex; align-items:center; gap:10px}
+  .range-row input[type="range"]{flex:1; accent-color:var(--accent); height:34px; min-width:0}
+  .range-row output{font-size:13px; color:var(--muted); min-width:46px; text-align:right;
+                    font-variant-numeric:tabular-nums}
+  .seg{flex-wrap:wrap; border-radius:14px}
+  .seg button{border-radius:10px}
+  .zone-info{font-size:13px; color:var(--muted); margin:10px 0 0; line-height:1.55}
+  .zone-info strong{color:var(--text)}
+  .vid-row{display:none}
+  .vid-row.on{display:block}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); margin-top:8px}
+  .legend span{display:inline-flex; align-items:center; gap:6px}
+  .swatch{width:11px; height:11px; border-radius:3px; display:inline-block}
+  .steps{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); margin:14px 0 4px}
+  .step{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:14px 15px}
+  .step b{display:block; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin-bottom:4px}
+  .step p{margin:0; font-size:13.5px; color:var(--muted)}
+  .step h3{margin:0 0 4px; font-size:14.5px}
+</style>
+<meta name="google-adsense-account" content="ca-pub-4484121394056624">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4484121394056624" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<a class="skip" href="#tool">Skip to the checker</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="./index.html" aria-label="JY Web Tools — English home">
+      <span class="logo" aria-hidden="true">JY</span>
+      <span class="name">JY Web Tools</span>
+    </a>
+    <nav class="site" aria-label="Main menu">
+      <a href="./index.html">Tools</a>
+      <a href="./shorts-safe-zone.html" aria-current="page" class="hide-sm">Safe zones</a>
+      <a href="./passport-photo-4x6.html" class="hide-sm">Passport sheet</a>
+      <a href="../index.html" lang="ko" hreflang="ko">한국어</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="pill new">Nothing is uploaded — your frame stays on your device</span>
+    <h1>Safe zone checker for TikTok,<br>Shorts &amp; Reels</h1>
+    <p class="lead">Drop a frame from your vertical video — or start with the built-in sample — and see the strip of the canvas the app will cover with captions, buttons and the status bar. Then export a <strong>transparent 1080 × 1920 overlay PNG</strong> to use as a guide in CapCut, Premiere or Canva.</p>
+  </div>
+
+  <section id="tool" aria-labelledby="tool-h">
+    <h2 id="tool-h">Check a frame</h2>
+    <p class="sub">Image (JPG, PNG, WebP) or video (MP4, WebM, MOV). Drag to reposition, use the slider to zoom.</p>
+
+    <div class="panel">
+      <div class="tool">
+
+        <div>
+          <div class="stage">
+            <canvas id="cv" width="540" height="960" aria-label="Vertical video preview with safe zone overlay"></canvas>
+          </div>
+          <p class="zone-info" id="zoneInfo"></p>
+          <div class="legend">
+            <span><i class="swatch" style="background:#22d3ee"></i>TikTok</span>
+            <span><i class="swatch" style="background:#f43f5e"></i>Shorts</span>
+            <span><i class="swatch" style="background:#a855f7"></i>Reels</span>
+            <span><i class="swatch" style="background:#22c55e"></i>All three</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="drop" id="drop" for="file">
+            <strong>Drop a frame here, or tap to choose</strong>
+            <p id="fileNote">A still (JPG, PNG, WebP) or a video (MP4, WebM, MOV). Videos are scrubbed in the browser — nothing is uploaded.</p>
+            <input type="file" id="file" accept="image/*,video/*">
+          </label>
+
+          <div class="vid-row" id="videoRow">
+            <div class="field" style="margin-top:14px">
+              <label for="seek">Frame</label>
+              <div class="range-row">
+                <input type="range" id="seek" min="0" max="1" step="0.01" value="0">
+                <output id="time" for="seek">0:00</output>
+              </div>
+              <p class="hint">Drag to pick the frame. The canvas follows the video, one frame at a time.</p>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:16px">
+            <label id="segLabel">Platform</label>
+            <div class="seg" role="group" aria-labelledby="segLabel">
+              <button type="button" data-mode="tiktok" aria-pressed="true">TikTok</button>
+              <button type="button" data-mode="shorts" aria-pressed="false">Shorts</button>
+              <button type="button" data-mode="reels" aria-pressed="false">Reels</button>
+              <button type="button" data-mode="all" aria-pressed="false">All 3</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="chips">
+              <button type="button" class="chip" id="tOverlay" aria-pressed="true">Overlay</button>
+              <button type="button" class="chip" id="tDim" aria-pressed="true">Shade covered area</button>
+              <button type="button" class="chip" id="tReset" aria-pressed="false">Reset position</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="zoom">Zoom</label>
+            <div class="range-row">
+              <input type="range" id="zoom" min="100" max="400" step="1" value="100">
+              <output id="zoomOut" for="zoom">100%</output>
+            </div>
+          </div>
+
+          <div class="btns">
+            <button type="button" class="btn primary" id="dlOverlay">Overlay PNG (1080 × 1920)</button>
+            <button type="button" class="btn" id="dlPreview">Preview PNG</button>
+          </div>
+          <p class="hint" id="hintOut">The overlay PNG is transparent, so you can lay it on the top track of your editor at 1080 × 1920 and hide it before exporting.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How to use it</h2>
+    <div class="steps">
+      <div class="step"><b>Step 1</b><h3>Bring a frame</h3><p>Take a screenshot from your video, drop the clip itself, or just leave the sample frame in place to try the tool.</p></div>
+      <div class="step"><b>Step 2</b><h3>Pick the app</h3><p>Each app covers different edges. TikTok's right side is much wider than Shorts'. Check the one you are posting to, or "All 3" for a single video.</p></div>
+      <div class="step"><b>Step 3</b><h3>Read the box</h3><p>Anything in the shaded strip may be hidden: captions, the like and share column, the profile row, the search bar.</p></div>
+      <div class="step"><b>Step 4</b><h3>Export the guide</h3><p>Download the transparent overlay PNG and put it on the top layer of your timeline at 1080 × 1920, or save the preview to compare later.</p></div>
+    </div>
+  </section>
+
+  <section id="specs">
+    <h2>Safe zone numbers</h2>
+    <p class="sub">Pixels to keep clear on a 1080 × 1920 frame, measured from each edge.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>App</th><th>Top</th><th>Bottom</th><th>Left</th><th>Right</th><th>Safe box</th><th>Also covered</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>TikTok</strong> (in-feed)</td><td class="num">240</td><td class="num">660</td><td class="num">120</td><td class="num">120</td><td class="num">840 × 1020</td><td>300 px button column from y = 840 down</td></tr>
+          <tr><td><strong>YouTube Shorts</strong></td><td class="num">288</td><td class="num">672</td><td class="num">48</td><td class="num">192</td><td class="num">840 × 960</td><td>—</td></tr>
+          <tr><td><strong>Instagram Reels</strong></td><td class="num">269</td><td class="num">672</td><td class="num">65</td><td class="num">65</td><td class="num">950 × 979</td><td>Like, comment and share icons sit on the right edge</td></tr>
+          <tr><td><strong>All three at once</strong></td><td class="num">288</td><td class="num">672</td><td class="num">120</td><td class="num">300</td><td class="num">660 × 960</td><td>Includes TikTok's button column</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="scroll-hint">On a narrow screen, swipe the table sideways.</p>
+
+    <p>These are the figures the platforms publish for vertical video on a 1080 × 1920 canvas: TikTok's in-feed ad safe-zone template, Google Ads Help's vertical video safe-zone diagram for YouTube, and Meta's Ads Guide for Instagram Reels (published as 14% top, 35% bottom, 6% sides). They are written for ads, and an ordinary post covers a little less at the bottom, so the same margins are the safe choice for both.</p>
+
+    <div class="box warn">
+      <strong>Layouts change; the numbers are a margin, not a promise</strong>
+      <p>Every app has moved its buttons at least once. What is covered also depends on the length of your caption, the language's reading direction, the phone, and whether the post is an ad. Treat these boxes as a starting margin and check the finished post on a real phone before you schedule it.</p>
+    </div>
+
+    <h3>Why the box is not centred</h3>
+    <p>All three apps put their action buttons on the right: TikTok's rail takes 300 px of the right edge between roughly y = 840 and y = 1260, Shorts reserves 192 px on the right against only 48 px on the left. The usable area ends up about 90 px left of the frame's centre line — which is why centred captions look fine on the desktop timeline and are covered on the phone.</p>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <div class="faq">
+
+      <details>
+        <summary>What is a safe zone?</summary>
+        <div class="a"><p>The part of a vertical video the app does not draw its own interface over. On TikTok, Shorts and Reels that means the search and tab bar at the top, the profile, caption and audio rows at the bottom, and the column of like, comment and share buttons on the right. Text or logos placed outside the safe zone can be hidden completely.</p></div>
+      </details>
+
+      <details>
+        <summary>Are these numbers official?</summary>
+        <div class="a"><p>Yes — but they are published for ads, not for ordinary posts. TikTok publishes a safe-zone template with its in-feed ad specs, Google publishes pixel figures on its vertical video diagram for YouTube, and Meta publishes percentages (14% top, 35% bottom, 6% sides) in its Ads Guide for Reels. This page converts Meta's percentages to pixels on a 1080 × 1920 frame. All figures were read in December 2026.</p></div>
+      </details>
+
+      <details>
+        <summary>Is my photo or video uploaded anywhere?</summary>
+        <div class="a"><p>No. The file is read by your browser, drawn on a canvas, and never sent over the network. You can confirm it yourself: open your browser's developer tools, switch to the Network tab, and drop a file — no request leaves the page. Working offline after the page loads works too.</p></div>
+      </details>
+
+      <details>
+        <summary>What do I do with the overlay PNG?</summary>
+        <div class="a"><p>In CapCut, Premiere, Final Cut, DaVinci or Canva, import the PNG and place it on the top video track, stretched to fill the 1080 × 1920 frame. Keep your text and faces inside the dashed box while you edit, then hide or delete the overlay track before exporting. The file has transparency, so the parts outside the box are shaded rather than solid.</p></div>
+      </details>
+
+      <details>
+        <summary>Why does my overlay PNG look different from the preview?</summary>
+        <div class="a"><p>The preview shows your frame with the guides on top; the overlay export contains only the guides, on a transparent background, so it can sit over a moving video. Both are 1080 × 1920 and use the same numbers. Turn off "Shade covered area" if you want the overlay to be just a thin dashed line.</p></div>
+      </details>
+
+      <details>
+        <summary>My video is not 1080 × 1920 — is that a problem?</summary>
+        <div class="a"><p>The checker fits whatever you give it into a 9:16 frame the way the app would, cropping the excess. For the overlay to line up exactly, export at 1080 × 1920; if you shoot at 4K (2160 × 3840) the margins scale by exactly 2, so the percentages still hold.</p></div>
+      </details>
+
+      <details>
+        <summary>Why is my caption still cut off even inside the box?</summary>
+        <div class="a"><p>A long caption pushes the bottom band up. TikTok's own templates show the unsafe bottom growing from about 814 px for one line of caption to 1016 px for four. Keep text closer to the middle of the safe box than to its bottom edge, and shorten the caption when you can.</p></div>
+      </details>
+
+      <details>
+        <summary>Does this work for Stories, Facebook Reels or Snapchat?</summary>
+        <div class="a"><p>Instagram and Facebook Reels use the same figures (269 px top, 672 px bottom, 65 px sides). Instagram Stories use the same published percentages, so the Reels box is a reasonable check for them too. Snapchat and other apps publish no equivalent numbers, so this tool does not guess at them.</p></div>
+      </details>
+
+      <details>
+        <summary>Can I use it on my phone?</summary>
+        <div class="a"><p>Yes. The page fits a 360 px wide screen, the canvas is dragged with a finger, and the file picker opens your camera roll. The overlay PNG lands in your Downloads folder, so you can send it straight to CapCut on the same phone.</p></div>
+      </details>
+
+    </div>
+  </section>
+
+  <section id="related">
+    <h2>Related</h2>
+    <div class="grid">
+      <a class="card" href="./passport-photo-4x6.html">
+        <span class="tag">Print</span>
+        <h3>Passport &amp; Visa Photo — 4 × 6 Print Sheet</h3>
+        <p>2 × 2 in, 35 × 45 mm and 50 × 70 mm photos on one sheet at a true 300 DPI, ready for a CVS, Walgreens or Walmart kiosk.</p>
+        <div class="status live">Open tool</div>
+      </a>
+      <a class="card" href="./index.html">
+        <span class="tag">Hub</span>
+        <h3>All English tools</h3>
+        <p>The full list of the tools on this site that are written in English.</p>
+        <div class="status live">Open</div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> JY Web Tools · Operated by JYPLAYGAME</span>
+    <nav aria-label="Footer menu">
+      <a href="./index.html">Tools</a>
+      <a href="./shorts-safe-zone.html">Safe zones</a>
+      <a href="./passport-photo-4x6.html">Passport sheet</a>
+      <a href="../index.html" lang="ko" hreflang="ko">한국어</a>
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "TikTok, Shorts & Reels Safe Zone Checker",
+  "url": "https://tools.jyplaygame.com/en/shorts-safe-zone.html",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any browser",
+  "browserRequirements": "Requires JavaScript and HTML5 canvas",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Check a 1080 × 1920 vertical video frame against the TikTok, YouTube Shorts and Instagram Reels interface safe zones and export a transparent overlay PNG. Files are processed in the browser and never uploaded.",
+  "featureList": "Image or video frame import, video frame scrubbing, TikTok/Shorts/Reels/combined safe zones, 1080 × 1920 transparent overlay PNG export, preview PNG export"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is a safe zone?", "acceptedAnswer": { "@type": "Answer", "text": "The part of a vertical video the app does not draw its own interface over. On TikTok, Shorts and Reels that means the search and tab bar at the top, the profile, caption and audio rows at the bottom, and the column of like, comment and share buttons on the right. Text or logos placed outside the safe zone can be hidden completely." } },
+    { "@type": "Question", "name": "Are these numbers official?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, but they are published for ads rather than ordinary posts. TikTok publishes a safe-zone template with its in-feed ad specs, Google publishes pixel figures on its vertical video diagram for YouTube, and Meta publishes percentages (14% top, 35% bottom, 6% sides) in its Ads Guide for Reels. This page converts Meta's percentages to pixels on a 1080 × 1920 frame. All figures were read in December 2026." } },
+    { "@type": "Question", "name": "Is my photo or video uploaded anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. The file is read by your browser, drawn on a canvas and never sent over the network. Working offline after the page loads works too." } },
+    { "@type": "Question", "name": "What do I do with the overlay PNG?", "acceptedAnswer": { "@type": "Answer", "text": "Import the PNG into CapCut, Premiere, Final Cut, DaVinci or Canva, place it on the top video track and stretch it to fill the 1080 × 1920 frame. Keep text and faces inside the dashed box while editing, then hide or delete the overlay track before exporting." } },
+    { "@type": "Question", "name": "Why does my overlay PNG look different from the preview?", "acceptedAnswer": { "@type": "Answer", "text": "The preview shows your frame with the guides on top, while the overlay export contains only the guides on a transparent background so it can sit over a moving video. Both are 1080 × 1920 and use the same numbers." } },
+    { "@type": "Question", "name": "My video is not 1080 × 1920 — is that a problem?", "acceptedAnswer": { "@type": "Answer", "text": "The checker fits whatever you give it into a 9:16 frame the way the app would, cropping the excess. For the overlay to line up exactly, export at 1080 × 1920; at 4K (2160 × 3840) the margins scale by exactly 2, so the percentages still hold." } },
+    { "@type": "Question", "name": "Why is my caption still cut off even inside the box?", "acceptedAnswer": { "@type": "Answer", "text": "A long caption pushes the bottom band up. TikTok's own templates show the unsafe bottom growing from about 814 px for one caption line to 1016 px for four. Keep text closer to the middle of the safe box than to its bottom edge." } },
+    { "@type": "Question", "name": "Does this work for Stories, Facebook Reels or Snapchat?", "acceptedAnswer": { "@type": "Answer", "text": "Instagram and Facebook Reels use the same figures: 269 px top, 672 px bottom and 65 px sides. Instagram Stories use the same published percentages, so the Reels box is a reasonable check. Snapchat and other apps publish no equivalent numbers, so this tool does not guess at them." } },
+    { "@type": "Question", "name": "Can I use it on my phone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The page fits a 360 px wide screen, the canvas is dragged with a finger, and the file picker opens the camera roll. The overlay PNG is saved to the Downloads folder so it can go straight to CapCut on the same phone." } }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var W = 1080, H = 1920;
+  var $ = function(id){ return document.getElementById(id); };
+
+  var PLATFORMS = {
+    tiktok: { name:"TikTok", color:"#22d3ee", top:240, bottom:660, left:120, right:120,
+              col:{ w:300, y0:840, y1:1260 },
+              note:"240 px top · 660 px bottom · 120 px sides · 300 px button column from y 840" },
+    shorts: { name:"YouTube Shorts", color:"#f43f5e", top:288, bottom:672, left:48, right:192,
+              note:"288 px top · 672 px bottom · 48 px left · 192 px right" },
+    reels:  { name:"Instagram Reels", color:"#a855f7", top:269, bottom:672, left:65, right:65,
+              note:"269 px top · 672 px bottom · 65 px sides (Meta: 14% / 35% / 6%)" },
+    all:    { name:"All three at once", color:"#22c55e", top:288, bottom:672, left:120, right:300,
+              note:"288 px top · 672 px bottom · 120 px left · 300 px right — clears all three" }
+  };
+
+  var state = { mode:"tiktok", overlay:true, dim:true, loaded:false, fileInfo:"" };
+  var view = { zoom:1, ox:0, oy:0 };
+  var media = { kind:"sample", el:null, w:W, h:H };
+  var video = null;
+
+  var cv = $("cv");
+  var ctx = cv.getContext("2d");
+
+  /* ---------------- sample frame ---------------- */
+  function makeSample(){
+    var c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    var g = c.getContext("2d");
+
+    var sky = g.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, "#111a3a");
+    sky.addColorStop(0.45, "#3a2350");
+    sky.addColorStop(1, "#6d2b52");
+    g.fillStyle = sky; g.fillRect(0, 0, W, H);
+
+    var glow = g.createRadialGradient(540, 720, 40, 540, 720, 640);
+    glow.addColorStop(0, "rgba(255,214,170,.50)");
+    glow.addColorStop(1, "rgba(255,214,170,0)");
+    g.fillStyle = glow;
+    g.beginPath(); g.arc(540, 720, 640, 0, Math.PI*2); g.fill();
+
+    var seed = 7;
+    function rnd(){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+    for (var i = 0; i < 46; i++){
+      var x = rnd()*W, y = 220 + rnd()*880, r = 6 + rnd()*26;
+      g.fillStyle = "rgba(255,236,210," + (0.05 + rnd()*0.12).toFixed(3) + ")";
+      g.beginPath(); g.arc(x, y, r, 0, Math.PI*2); g.fill();
+    }
+
+    g.fillStyle = "#0d1120";
+    g.beginPath();
+    g.moveTo(120, H);
+    g.bezierCurveTo(170, 1300, 360, 1180, 540, 1180);
+    g.bezierCurveTo(720, 1180, 910, 1300, 960, H);
+    g.closePath(); g.fill();
+    g.fillRect(468, 1010, 144, 200);
+    g.beginPath(); g.ellipse(540, 892, 152, 198, 0, 0, Math.PI*2); g.fill();
+
+    g.fillStyle = "rgba(255,255,255,.055)";
+    g.beginPath(); g.ellipse(540, 850, 150, 118, 0, Math.PI, Math.PI*2); g.fill();
+
+    g.textAlign = "center";
+    g.fillStyle = "rgba(255,255,255,.92)";
+    g.font = "700 46px system-ui,-apple-system,Segoe UI,sans-serif";
+    g.fillText("This caption sits too low", 540, 1655);
+    g.fillStyle = "rgba(255,255,255,.70)";
+    g.font = "400 34px system-ui,-apple-system,Segoe UI,sans-serif";
+    g.fillText("Sample frame — no upload needed", 540, 1715);
+
+    g.fillStyle = "rgba(255,255,255,.55)";
+    g.font = "700 30px system-ui,-apple-system,Segoe UI,sans-serif";
+    g.fillText("SAMPLE FRAME", 540, 120);
+    g.textAlign = "left";
+    return c;
+  }
+
+  /* ---------------- geometry ---------------- */
+  function srcRect(){
+    var iw = media.w, ih = media.h, fr = W / H;
+    var cw = Math.min(iw, ih * fr) / view.zoom;
+    var ch = cw / fr;
+    if (ch > ih){ ch = ih / view.zoom; cw = ch * fr; }
+    var sx = (iw - cw) / 2 + view.ox;
+    var sy = (ih - ch) / 2 + view.oy;
+    sx = Math.max(0, Math.min(iw - cw, sx));
+    sy = Math.max(0, Math.min(ih - ch, sy));
+    return { sx:sx, sy:sy, sw:cw, sh:ch };
+  }
+
+  function zoneRects(p){
+    var R = [], midH = H - p.top - p.bottom;
+    if (p.top > 0)    R.push([0, 0, W, p.top]);
+    if (p.bottom > 0) R.push([0, H - p.bottom, W, p.bottom]);
+    if (p.left > 0)   R.push([0, p.top, p.left, midH]);
+    if (p.right > 0)  R.push([W - p.right, p.top, p.right, midH]);
+    if (p.col)        R.push([W - p.col.w, p.col.y0, p.col.w - p.right, p.col.y1 - p.col.y0]);
+    return R;
+  }
+
+  function label(g, text, x, y, size, align){
+    g.font = "700 " + size + "px system-ui,-apple-system,Segoe UI,sans-serif";
+    g.textAlign = align || "left";
+    g.lineJoin = "round";
+    g.lineWidth = Math.max(2, size / 7);
+    g.strokeStyle = "rgba(0,0,0,.55)";
+    g.strokeText(text, x, y);
+    g.fillStyle = "#ffffff";
+    g.fillText(text, x, y);
+  }
+
+  function drawOverlay(g, p, opts){
+    var boxes = zoneRects(p);
+
+    if (opts.dim){
+      g.fillStyle = "rgba(6,10,22,.62)";
+      for (var i = 0; i < boxes.length; i++){
+        var b = boxes[i];
+        g.fillRect(b[0], b[1], b[2], b[3]);
+      }
+    }
+
+    var x = p.left, y = p.top, w = W - p.left - p.right, h = H - p.top - p.bottom;
+    if (opts.labels){
+      label(g, p.name, x + 26, y + 62, 44);
+      label(g, "safe box " + w + " × " + h + " px", x + 26, y + 116, 32);
+    }
+
+    g.save();
+    g.setLineDash([26, 18]);
+    g.lineWidth = 8;
+    g.strokeStyle = p.color;
+    g.strokeRect(x, y, w, h);
+    g.lineWidth = 2.5;
+    g.strokeStyle = "rgba(255,255,255,.9)";
+    g.strokeRect(x, y, w, h);
+    g.restore();
+
+    if (p.col){
+      g.save();
+      g.setLineDash([14, 12]);
+      g.lineWidth = 4;
+      g.strokeStyle = "rgba(255,255,255,.65)";
+      g.strokeRect(W - p.col.w, p.col.y0, p.col.w - p.right, p.col.y1 - p.col.y0);
+      g.restore();
+      if (opts.labels) label(g, "buttons", W - p.col.w - 16, (p.col.y0 + p.col.y1) / 2, 30, "right");
+    }
+
+    if (opts.labels){
+      label(g, "1080 × 1920", 26, H - 34, 30);
+    }
+  }
+
+  function drawScene(g, cw, ch, withOverlay){
+    var s = cw / W;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, cw, ch);
+    g.setTransform(s, 0, 0, s, 0, 0);
+    g.fillStyle = "#111827";
+    g.fillRect(0, 0, W, H);
+    var r = srcRect();
+    g.imageSmoothingEnabled = true;
+    g.imageSmoothingQuality = "high";
+    try { g.drawImage(media.el, r.sx, r.sy, r.sw, r.sh, 0, 0, W, H); } catch (e) { /* frame not ready */ }
+    if (withOverlay) drawOverlay(g, PLATFORMS[state.mode], { dim:state.dim, labels:true });
+    g.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
+  function render(){
+    drawScene(ctx, cv.width, cv.height, state.overlay);
+  }
+
+  function updateInfo(){
+    var p = PLATFORMS[state.mode];
+    var bw = W - p.left - p.right, bh = H - p.top - p.bottom;
+    var txt = "<strong>" + p.name + "</strong> — " + p.note + ".<br>Safe box <strong>" +
+              bw + " × " + bh + " px</strong> on a 1080 × 1920 frame (edges: " +
+              p.left + " left, " + p.right + " right, " + p.top + " top, " + p.bottom + " bottom).";
+    if (state.fileInfo) txt += "<br>" + state.fileInfo;
+    $("zoneInfo").innerHTML = txt;
+  }
+
+  /* ---------------- media loading ---------------- */
+  function resetView(){
+    view.zoom = 1; view.ox = 0; view.oy = 0;
+    $("zoom").value = 100;
+    $("zoomOut").textContent = "100%";
+  }
+
+  function useMedia(kind, el, w, h, info){
+    media = { kind:kind, el:el, w:w, h:h };
+    state.loaded = true;
+    state.fileInfo = info || "";
+    resetView();
+    render();
+    updateInfo();
+  }
+
+  function loadImageFile(file){
+    var url = URL.createObjectURL(file);
+    if (window.createImageBitmap){
+      window.createImageBitmap(file, { imageOrientation: "from-image" }).then(function(bmp){
+        useMedia("image", bmp, bmp.width, bmp.height,
+                 "Source: " + bmp.width + " × " + bmp.height + " px");
+        URL.revokeObjectURL(url);
+      })["catch"](function(){
+        var im = new Image();
+        im.onload = function(){
+          useMedia("image", im, im.naturalWidth, im.naturalHeight,
+                   "Source: " + im.naturalWidth + " × " + im.naturalHeight + " px");
+        };
+        im.src = url;
+      });
+    } else {
+      var img = new Image();
+      img.onload = function(){
+        useMedia("image", img, img.naturalWidth, img.naturalHeight,
+                 "Source: " + img.naturalWidth + " × " + img.naturalHeight + " px");
+      };
+      img.src = url;
+    }
+  }
+
+  function loadVideoFile(file){
+    if (video){ video.pause(); video.removeAttribute("src"); video.load(); }
+    video = document.createElement("video");
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    video.setAttribute("playsinline", "");
+
+    video.addEventListener("loadedmetadata", function(){
+      var d = video.duration || 0;
+      var seek = $("seek");
+      seek.max = d ? d.toFixed(2) : 1;
+      seek.value = Math.min(0.1, d / 2);
+      $("videoRow").classList.add("on");
+      useMedia("video", video, video.videoWidth, video.videoHeight,
+               "Source: " + video.videoWidth + " × " + video.videoHeight + " px · " +
+               fmtTime(d) + " clip");
+      video.currentTime = Number(seek.value);
+      syncTime();
+    });
+
+    video.addEventListener("seeked", function(){ render(); syncTime(); });
+
+    video.addEventListener("error", function(){
+      $("fileNote").textContent = "This video could not be decoded here. Try MP4 (H.264) or WebM, or drop a screenshot instead.";
+      $("videoRow").classList.remove("on");
+    });
+
+    video.src = URL.createObjectURL(file);
+  }
+
+  function fmtTime(t){
+    if (!isFinite(t)) return "0:00";
+    var m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function syncTime(){
+    if (!video) return;
+    $("time").textContent = fmtTime(video.currentTime);
+  }
+
+  /* ---------------- controls ---------------- */
+  $("file").addEventListener("change", function(e){
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    var isVideo = /^video\//.test(f.type) || /\.(mp4|webm|mov|m4v|ogv)$/i.test(f.name);
+    if (!isVideo) $("videoRow").classList.remove("on");
+    $("fileNote").textContent = f.name + " · " + Math.round(f.size / 1024) + " KB";
+    if (isVideo) loadVideoFile(f); else loadImageFile(f);
+  });
+
+  var drop = $("drop");
+  ["dragenter", "dragover"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave", "dragend"].forEach(function(ev){
+    drop.addEventListener(ev, function(){ drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function(e){
+    e.preventDefault();
+    drop.classList.remove("over");
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (!f) return;
+    var isVideo = /^video\//.test(f.type) || /\.(mp4|webm|mov|m4v|ogv)$/i.test(f.name);
+    if (!isVideo) $("videoRow").classList.remove("on");
+    $("fileNote").textContent = f.name + " · " + Math.round(f.size / 1024) + " KB";
+    if (isVideo) loadVideoFile(f); else loadImageFile(f);
+  });
+
+  $("seek").addEventListener("input", function(e){
+    if (!video || !video.duration) return;
+    video.currentTime = Number(e.target.value);
+    syncTime();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(btn){
+    btn.addEventListener("click", function(){
+      state.mode = btn.getAttribute("data-mode");
+      Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      render();
+      updateInfo();
+    });
+  });
+
+  $("tOverlay").addEventListener("click", function(){
+    state.overlay = !state.overlay;
+    this.setAttribute("aria-pressed", state.overlay ? "true" : "false");
+    render();
+  });
+
+  $("tDim").addEventListener("click", function(){
+    state.dim = !state.dim;
+    this.setAttribute("aria-pressed", state.dim ? "true" : "false");
+    render();
+  });
+
+  $("tReset").addEventListener("click", function(){
+    resetView();
+    render();
+  });
+
+  $("zoom").addEventListener("input", function(e){
+    view.zoom = Number(e.target.value) / 100;
+    $("zoomOut").textContent = e.target.value + "%";
+    render();
+  });
+
+  /* drag to pan */
+  var drag = null;
+  cv.addEventListener("pointerdown", function(e){
+    if (!state.loaded) return;
+    var r = srcRect(), box = cv.getBoundingClientRect();
+    drag = { x:e.clientX, y:e.clientY, ox:view.ox, oy:view.oy,
+             kx:r.sw / box.width, ky:r.sh / box.height };
+    cv.classList.add("dragging");
+    if (cv.setPointerCapture) cv.setPointerCapture(e.pointerId);
+  });
+  cv.addEventListener("pointermove", function(e){
+    if (!drag) return;
+    view.ox = drag.ox - (e.clientX - drag.x) * drag.kx;
+    view.oy = drag.oy - (e.clientY - drag.y) * drag.ky;
+    render();
+  });
+  function endDrag(){ drag = null; cv.classList.remove("dragging"); }
+  cv.addEventListener("pointerup", endDrag);
+  cv.addEventListener("pointercancel", endDrag);
+  cv.addEventListener("pointerleave", function(){ if (drag) endDrag(); });
+
+  cv.addEventListener("wheel", function(e){
+    if (!state.loaded) return;
+    e.preventDefault();
+    view.zoom = Math.max(1, Math.min(4, view.zoom * (1 - e.deltaY * 0.0015)));
+    $("zoom").value = Math.round(view.zoom * 100);
+    $("zoomOut").textContent = Math.round(view.zoom * 100) + "%";
+    render();
+  }, { passive:false });
+
+  /* ---------------- export ---------------- */
+  function makeCanvas(withMedia, withOverlay){
+    var c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    var g = c.getContext("2d");
+    if (withMedia){
+      drawScene(g, W, H, withOverlay);
+    } else {
+      g.clearRect(0, 0, W, H);
+      drawOverlay(g, PLATFORMS[state.mode], { dim:state.dim, labels:true });
+    }
+    return c;
+  }
+
+  function save(c, name, cb){
+    if (c.toBlob){
+      c.toBlob(function(blob){
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+        if (cb) cb();
+      }, "image/png");
+    }
+  }
+
+  $("dlOverlay").addEventListener("click", function(){
+    save(makeCanvas(false, true), "safe-zone-overlay-1080x1920-" + state.mode + ".png");
+  });
+
+  $("dlPreview").addEventListener("click", function(){
+    save(makeCanvas(true, state.overlay), "safe-zone-preview-1080x1920.png");
+  });
+
+  /* ---------------- boot ---------------- */
+  var sample = makeSample();
+  media = { kind:"sample", el:sample, w:W, h:H };
+  state.loaded = true;
+  state.fileInfo = "Using the built-in sample frame.";
+  render();
+  updateInfo();
+  $("seek").addEventListener("change", syncTime);
+
+  // expose a tiny hook so the page can be checked from an automated test
+  window.__safeZone = {
+    mode:function(){ return state.mode; },
+    rect:function(){
+      var p = PLATFORMS[state.mode];
+      return { left:p.left, right:p.right, top:p.top, bottom:p.bottom,
+               w:W - p.left - p.right, h:H - p.top - p.bottom };
+    },
+    exportOverlayPixels:function(){
+      var c = makeCanvas(false, true);
+      var g = c.getContext("2d");
+      var r = srcRect();
+      return { w:c.width, h:c.height, corner:Array.from(g.getImageData(10, 10, 1, 1).data),
+               inside:Array.from(g.getImageData(540, 960, 1, 1).data), src:r };
+    }
+  };
+})();
+</script>
+</body>
+</html>
