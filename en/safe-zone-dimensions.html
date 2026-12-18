@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TikTok, Reels &amp; Shorts Safe Zone Dimensions (2026): Exact Pixels + Checklist | JY Web Tools</title>
+<meta name="description" content="Safe zone dimensions for TikTok, YouTube Shorts and Instagram Reels on 1080 × 1920 video: the exact top, bottom and side pixels, one box that clears all three, a margin scaler for 720p and 4K, and a 12-point pre-post checklist.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://tools.jyplaygame.com/en/safe-zone-dimensions.html">
+<link rel="alternate" hreflang="en" href="https://tools.jyplaygame.com/en/safe-zone-dimensions.html">
+<link rel="alternate" hreflang="x-default" href="https://tools.jyplaygame.com/en/safe-zone-dimensions.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JY Web Tools">
+<meta property="og:title" content="TikTok, Reels &amp; Shorts Safe Zone Dimensions (2026)">
+<meta property="og:description" content="The exact safe zone pixels for TikTok, Shorts and Reels on 1080 × 1920, one box that clears all three, a margin scaler and a pre-post checklist.">
+<meta property="og:url" content="https://tools.jyplaygame.com/en/safe-zone-dimensions.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fff'%3EJY%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  /* page-specific: guide · margin scaler · checklist */
+  [hidden]{display:none !important}
+  .toc{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px; padding:0; list-style:none}
+  .toc a{display:inline-block; font-size:13px; font-weight:600; color:var(--muted);
+         background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:7px 13px}
+  .toc a:hover{color:var(--accent-ink); border-color:var(--accent); text-decoration:none}
+
+  .seg button[aria-pressed="true"]{background:var(--surface); color:var(--text); box-shadow:0 1px 3px rgba(0,0,0,.10)}
+  @media (prefers-color-scheme: dark){ .seg button[aria-pressed="true"]{background:var(--accent-soft); color:var(--text)} }
+
+  .diagram{margin:16px auto 22px; max-width:320px}
+  .diagram svg{display:block; width:100%; height:auto; border-radius:16px; border:1px solid var(--line)}
+  .diagram figcaption{margin-top:8px; text-align:center}
+
+  .clist{display:grid; gap:9px; margin:14px 0 16px}
+  .clist .check{cursor:pointer}
+  .clist .check.done{background:var(--ok-soft)}
+  .clist .check.done span{color:var(--muted); text-decoration:line-through}
+  .clprog{display:flex; align-items:center; gap:12px; font-size:13.5px; font-weight:700; color:var(--muted)}
+  .clbar{flex:1 1 auto; height:9px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); overflow:hidden}
+  .clbar > i{display:block; height:100%; width:0; background:var(--ok); transition:width .2s}
+  .cltools{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px}
+  .btn{appearance:none; font:inherit; font-size:13.5px; font-weight:700; cursor:pointer;
+       background:var(--surface); color:var(--muted); border:1px solid var(--line);
+       border-radius:999px; padding:9px 15px; min-height:40px}
+  .btn:hover{border-color:var(--accent); color:var(--accent-ink)}
+</style>
+<meta name="google-adsense-account" content="ca-pub-4484121394056624">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4484121394056624" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<a class="skip" href="#numbers">Skip to the safe zone numbers</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="./index.html" aria-label="JY Web Tools — English home">
+      <span class="logo" aria-hidden="true">JY</span>
+      <span class="name">JY Web Tools</span>
+    </a>
+    <nav class="site" aria-label="Main menu">
+      <a href="./index.html">Tools</a>
+      <a href="./safe-zone-dimensions.html" aria-current="page" class="hide-sm">Guide</a>
+      <a href="./shorts-safe-zone.html" class="hide-sm">Safe zones</a>
+      <a href="./passport-photo-4x6.html" class="hide-sm">Passport sheet</a>
+      <a href="../index.html" lang="ko" hreflang="ko">한국어</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="pill new">Reference guide · figures read December 2026</span>
+    <h1>TikTok, Reels &amp; Shorts<br>safe zone dimensions</h1>
+    <p class="lead">On a 1080 × 1920 vertical video, each app draws its own interface over the top, the bottom and the right edge. These are the <strong>exact pixel margins</strong> for TikTok, YouTube Shorts and Instagram Reels, the single box that clears all three, a scaler for 720p and 4K exports, and a checklist to run before you post.</p>
+  </div>
+
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#numbers">① The numbers</a></li>
+    <li><a href="#all-three">② One box for all three</a></li>
+    <li><a href="#scaler">③ Margin scaler</a></li>
+    <li><a href="#checklist">④ Pre-post checklist</a></li>
+    <li><a href="#sources">⑤ How they were checked</a></li>
+    <li><a href="#faq">⑥ Questions</a></li>
+  </ul>
+
+  <!-- ================= 1. NUMBERS ================= -->
+  <section id="numbers" aria-labelledby="numbers-h">
+    <h2 id="numbers-h">① Safe zone dimensions at a glance</h2>
+    <p class="sub">Pixels to keep clear on a 1080 × 1920 canvas, measured inward from each edge.</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption class="skip">Safe zone margins in pixels for TikTok, YouTube Shorts, Instagram Reels and all three combined on a 1080 × 1920 vertical frame</caption>
+        <thead>
+          <tr><th>App</th><th>Top</th><th>Bottom</th><th>Left</th><th>Right</th><th>Safe box</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>TikTok</strong> (in-feed)</td><td class="num">240</td><td class="num">660</td><td class="num">120</td><td class="num">120</td><td class="num">840 × 1020</td></tr>
+          <tr><td><strong>YouTube Shorts</strong></td><td class="num">288</td><td class="num">672</td><td class="num">48</td><td class="num">192</td><td class="num">840 × 960</td></tr>
+          <tr><td><strong>Instagram Reels</strong></td><td class="num">269</td><td class="num">672</td><td class="num">65</td><td class="num">65</td><td class="num">950 × 979</td></tr>
+          <tr><td><strong>All three at once</strong></td><td class="num">288</td><td class="num">672</td><td class="num">120</td><td class="num">300</td><td class="num">660 × 960</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="scroll-hint">On a narrow screen, swipe the table sideways.</p>
+
+    <p>Each app also covers a little more on top of those margins. TikTok draws a <strong>300 px button column</strong> on the right between roughly y = 840 and y = 1260. Instagram Reels puts its like, comment and share icons along the right edge. The combined row already includes TikTok's column, so a title kept inside the 660 × 960 box is clear on every platform.</p>
+
+    <h3>The same margins as a share of the frame</h3>
+    <p>Useful when you export at a size other than 1080 × 1920: top and bottom are shares of the height, left and right are shares of the width.</p>
+    <div class="table-wrap">
+      <table>
+        <caption class="skip">Safe zone margins as a percentage of the frame height and width</caption>
+        <thead>
+          <tr><th>App</th><th>Top</th><th>Bottom</th><th>Left</th><th>Right</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>TikTok</strong></td><td class="num">12.5%</td><td class="num">34.4%</td><td class="num">11.1%</td><td class="num">11.1%</td></tr>
+          <tr><td><strong>YouTube Shorts</strong></td><td class="num">15%</td><td class="num">35%</td><td class="num">4.4%</td><td class="num">17.8%</td></tr>
+          <tr><td><strong>Instagram Reels</strong></td><td class="num">14%</td><td class="num">35%</td><td class="num">6%</td><td class="num">6%</td></tr>
+          <tr><td><strong>All three at once</strong></td><td class="num">15%</td><td class="num">35%</td><td class="num">11.1%</td><td class="num">27.8%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box warn">
+      <strong>Layouts change; the numbers are a margin, not a promise</strong>
+      <p>Every app has moved its buttons at least once. What is covered also depends on the length of your caption, the reading direction of your language, the phone, and whether the post is an ad. Treat these boxes as a starting margin and check the finished post on a real phone before you schedule it.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. ALL THREE ================= -->
+  <section id="all-three" aria-labelledby="all-h">
+    <h2 id="all-h">② One safe box that clears all three apps</h2>
+    <p class="sub">For a single export you post to TikTok, YouTube Shorts and Instagram Reels.</p>
+
+    <div class="box ok">
+      <strong>288 px top · 672 px bottom · 120 px left · 300 px right</strong>
+      <p>That leaves a <strong>660 × 960 px</strong> box running from x = 120 to x = 780 and from y = 288 to y = 1248 on a 1080 × 1920 canvas. If you post to one app only, use that app's row in the first table instead.</p>
+    </div>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 540 960" role="img" aria-labelledby="dz-title dz-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="dz-title">All-three safe zone diagram on a 1080 × 1920 vertical frame</title>
+        <desc id="dz-desc">A 9:16 frame showing the covered bands: 288 pixels at the top, 672 at the bottom, 120 on the left and 300 on the right. The remaining safe box is 660 by 960 pixels, with its centre 90 pixels left of the frame centre.</desc>
+        <defs>
+          <linearGradient id="dz-bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1e293b"/>
+            <stop offset="1" stop-color="#334155"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="540" height="960" rx="18" fill="url(#dz-bg)"/>
+        <g fill="#060a16" fill-opacity="0.62">
+          <rect x="0" y="0" width="540" height="144"/>
+          <rect x="0" y="624" width="540" height="336"/>
+          <rect x="0" y="144" width="60" height="480"/>
+          <rect x="390" y="144" width="150" height="480"/>
+        </g>
+        <rect x="60" y="144" width="330" height="480" rx="4" fill="none" stroke="#22c55e" stroke-width="5" stroke-dasharray="16 11"/>
+        <line x1="270" y1="118" x2="270" y2="900" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 8" opacity="0.75"/>
+        <g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" text-anchor="middle">
+          <text x="270" y="82" fill="#ffffff" font-size="26" font-weight="700">288 px top</text>
+          <text x="270" y="792" fill="#ffffff" font-size="26" font-weight="700">672 px bottom</text>
+          <text x="270" y="836" fill="#cbd5e1" font-size="19">safe area ends at y = 1248</text>
+          <text x="30" y="384" fill="#ffffff" font-size="20" font-weight="700" transform="rotate(-90 30 384)">120 px</text>
+          <text x="466" y="384" fill="#ffffff" font-size="20" font-weight="700" transform="rotate(90 466 384)">300 px</text>
+          <text x="225" y="350" fill="#e2e8f0" font-size="19" font-weight="700" letter-spacing="1.2">ALL-THREE SAFE BOX</text>
+          <text x="225" y="398" fill="#ffffff" font-size="34" font-weight="800">660 × 960 px</text>
+          <text x="225" y="436" fill="#cbd5e1" font-size="17">x 120–780 · y 288–1248</text>
+          <text x="225" y="468" fill="#86efac" font-size="16">centre x = 450 (90 px left of 540)</text>
+        </g>
+      </svg>
+      <figcaption class="small">The combined safe box on a 1080 × 1920 frame. The thin dashed line is the frame's centre; the box sits 90 px to its left.</figcaption>
+    </figure>
+
+    <h3>Why the box is not centred</h3>
+    <p>All three apps put their action buttons on the right: TikTok's rail takes 300 px of the right edge between roughly y = 840 and y = 1260, Shorts reserves 192 px on the right against only 48 px on the left, and Reels reserves 65 px on each side. The combined box therefore has its centre at <strong>x = 450</strong>, which is <strong>90 px left of the canvas centre (540)</strong>. A caption centred on the desktop timeline looks fine there and lands under the buttons on the phone. Centre your text on the safe box, not on the frame.</p>
+  </section>
+
+  <!-- ================= 3. SCALER ================= -->
+  <section id="scaler" aria-labelledby="scaler-h">
+    <h2 id="scaler-h">③ Scale the margins to your export size</h2>
+    <p class="sub">Enter the size you export at. Top and bottom scale with the height; left and right scale with the width. The presets cover the common 9:16 sizes.</p>
+
+    <div class="panel">
+      <div class="tool">
+        <div>
+          <div class="field">
+            <label for="w">Frame width (px)</label>
+            <input type="number" id="w" inputmode="numeric" min="100" max="20000" step="1" value="1080">
+          </div>
+          <div class="field">
+            <label for="h">Frame height (px)</label>
+            <input type="number" id="h" inputmode="numeric" min="100" max="20000" step="1" value="1920">
+          </div>
+          <div class="field">
+            <label id="presetLabel">Presets</label>
+            <div class="chips" role="group" aria-labelledby="presetLabel">
+              <button type="button" class="chip" data-w="1080" data-h="1920" aria-pressed="true">1080 × 1920</button>
+              <button type="button" class="chip" data-w="720" data-h="1280" aria-pressed="false">720 × 1280</button>
+              <button type="button" class="chip" data-w="540" data-h="960" aria-pressed="false">540 × 960</button>
+              <button type="button" class="chip" data-w="1440" data-h="2560" aria-pressed="false">1440 × 2560</button>
+              <button type="button" class="chip" data-w="2160" data-h="3840" aria-pressed="false">2160 × 3840 (4K)</button>
+            </div>
+          </div>
+          <div class="field">
+            <label id="segLabel">Platform</label>
+            <div class="seg" role="group" aria-labelledby="segLabel">
+              <button type="button" data-mode="tiktok" aria-pressed="false">TikTok</button>
+              <button type="button" data-mode="shorts" aria-pressed="false">Shorts</button>
+              <button type="button" data-mode="reels" aria-pressed="false">Reels</button>
+              <button type="button" data-mode="all" aria-pressed="true">All 3</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <p class="label" id="calcLabel">All 3 safe box · 1080 × 1920 canvas</p>
+          <p class="big" id="calcBig">660 × 960<small>px</small></p>
+          <ul class="rows">
+            <li><span class="k">Top</span><span class="v" id="rTop">288 px</span></li>
+            <li><span class="k">Bottom</span><span class="v" id="rBottom">672 px</span></li>
+            <li><span class="k">Left</span><span class="v" id="rLeft">120 px</span></li>
+            <li><span class="k">Right</span><span class="v" id="rRight">300 px</span></li>
+            <li id="rowCol" hidden><span class="k">Button column (right rail)</span><span class="v" id="rCol"></span></li>
+            <li><span class="k">Safe box centre</span><span class="v" id="rCx">x = 450 px</span></li>
+            <li><span class="k">vs. frame centre</span><span class="v" id="rOff">90 px left</span></li>
+          </ul>
+          <p class="small" id="ratioNote" hidden style="margin:12px 0 0"></p>
+        </div>
+      </div>
+    </div>
+
+    <p class="small" style="margin-top:12px">At <strong>2160 × 3840</strong> (4K) every figure doubles; at <strong>720 × 1280</strong> it is two-thirds; at <strong>540 × 960</strong> it halves. Want to see the boxes over your own frame? Use the <a href="./shorts-safe-zone.html">Safe Zone Checker</a> — it runs in your browser and never uploads the file.</p>
+  </section>
+
+  <!-- ================= 4. CHECKLIST ================= -->
+  <section id="checklist" aria-labelledby="cl-h">
+    <h2 id="cl-h">④ Before you post: 12-point safe zone checklist</h2>
+    <p class="sub">Tick items as you check them. Your progress is stored only in this browser — nothing is sent to a server.</p>
+
+    <div class="clprog">
+      <span id="cl-count">0 / 12 done</span>
+      <span class="clbar"><i id="cl-fill"></i></span>
+    </div>
+
+    <div class="clist">
+      <label class="check"><input type="checkbox" data-cl="1"><span><strong>Exported at 9:16.</strong> 1080 × 1920 for a full-HD master, or a size that scales from it — the figures on this page assume a 9:16 canvas.</span></label>
+      <label class="check"><input type="checkbox" data-cl="2"><span><strong>Picked the right box.</strong> The app's own row for a single platform, or the 660 × 960 box if the same export goes to TikTok, Shorts and Reels.</span></label>
+      <label class="check"><input type="checkbox" data-cl="3"><span><strong>Headlines, faces and on-screen text sit inside the safe box</strong> — at least 120 px from the left edge and 300 px from the right edge in the all-three box.</span></label>
+      <label class="check"><input type="checkbox" data-cl="4"><span><strong>On-screen text ends above y = 1248</strong> (1920 − 672). On TikTok alone the limit is y = 1260 (1920 − 660).</span></label>
+      <label class="check"><input type="checkbox" data-cl="5"><span><strong>Nothing important sits in the top 288 px</strong> (240 px on TikTok), where the search bar, tabs and status area are drawn.</span></label>
+      <label class="check"><input type="checkbox" data-cl="6"><span><strong>Nothing important sits in TikTok's button column</strong> — the right 300 px between y = 840 and y = 1260.</span></label>
+      <label class="check"><input type="checkbox" data-cl="7"><span><strong>Caption is short if the design uses the bottom.</strong> TikTok's own templates show the covered band growing from about 814 px for one line of caption to about 1016 px for four.</span></label>
+      <label class="check"><input type="checkbox" data-cl="8"><span><strong>Text is centred on the safe box, not the canvas.</strong> The all-three box sits 90 px left of the frame's centre line.</span></label>
+      <label class="check"><input type="checkbox" data-cl="9"><span><strong>Checked with the transparent 1080 × 1920 overlay</strong> in CapCut, Premiere, Final Cut, DaVinci or Canva — and hid the overlay track before exporting.</span></label>
+      <label class="check"><input type="checkbox" data-cl="10"><span><strong>Previewed the finished post on a real phone</strong> in the app, with the caption typed in.</span></label>
+      <label class="check"><input type="checkbox" data-cl="11"><span><strong>Translations and right-to-left text still fit</strong> — longer lines can run into the buttons on the right.</span></label>
+      <label class="check"><input type="checkbox" data-cl="12"><span><strong>Re-checked after the latest app update.</strong> These numbers were read in December 2026, and layouts do change.</span></label>
+    </div>
+
+    <div class="cltools">
+      <button type="button" class="btn" id="cl-reset">Clear all checks</button>
+      <span class="small" id="cl-note"></span>
+    </div>
+
+    <p class="small">If an item is still unchecked, fix it before you schedule the post — a cropped logo or a hidden price is much harder to undo after publishing.</p>
+  </section>
+
+  <!-- ================= 5. SOURCES ================= -->
+  <section id="sources" aria-labelledby="src-h">
+    <h2 id="src-h">⑤ How these numbers were checked</h2>
+    <p class="sub">Every figure on this page comes from the platform's own documentation for vertical video ads.</p>
+    <ul class="src">
+      <li><strong>TikTok</strong> — in-feed ad safe-zone template: 240 px top, 660 px bottom, 120 px on each side, and a 300 px button column from y = 840 to y = 1260.</li>
+      <li><strong>YouTube</strong> — Google Ads Help's vertical video safe-zone diagram: 288 px top, 672 px bottom, 48 px left, 192 px right.</li>
+      <li><strong>Instagram Reels</strong> — Meta's Ads Guide, published as percentages: 14% top, 35% bottom, 6% on each side. On a 1080 × 1920 frame that is 269 px top, 672 px bottom and 65 px on each side.</li>
+    </ul>
+    <p>These templates are written for ads, and an ordinary post usually covers a little less at the bottom, so the same margins are the safe choice for both. All figures were read in <strong>December 2026</strong>. Snapchat and other apps publish no equivalent numbers, so this page does not estimate them.</p>
+
+    <div class="box soft">
+      <strong>Check a frame instead of measuring it by hand</strong>
+      <p>The <a href="./shorts-safe-zone.html">Safe Zone Checker</a> draws these boxes over a still image or a video frame, lets you switch between TikTok, Shorts, Reels and the combined box, and exports a transparent 1080 × 1920 overlay PNG for your editor. The file is read in your browser and never uploaded.</p>
+    </div>
+  </section>
+
+  <!-- ================= 6. FAQ ================= -->
+  <section id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">⑥ Questions</h2>
+    <div class="faq">
+
+      <details>
+        <summary>What is a safe zone on TikTok, Shorts and Reels?</summary>
+        <div class="a"><p>The part of a vertical video the app does not draw its own interface over. On all three that means the search and tab bar at the top, the profile, caption and audio rows at the bottom, and the column of like, comment and share buttons on the right. Text or logos placed outside the safe zone can be hidden completely.</p></div>
+      </details>
+
+      <details>
+        <summary>Are these safe zone numbers official?</summary>
+        <div class="a"><p>Yes, but they are published for ads rather than ordinary posts. TikTok publishes a safe-zone template with its in-feed ad specs, Google publishes pixel figures on its vertical video diagram for YouTube, and Meta publishes percentages (14% top, 35% bottom, 6% sides) in its Ads Guide for Reels. This page converts Meta's percentages to pixels on a 1080 × 1920 frame. All figures were read in December 2026.</p></div>
+      </details>
+
+      <details>
+        <summary>Do TikTok, Shorts and Reels use the same safe zone?</summary>
+        <div class="a"><p>No. On 1080 × 1920, TikTok reserves 240 px at the top, 660 px at the bottom and 120 px on each side. YouTube Shorts reserves 288 px top, 672 px bottom, 48 px left and 192 px right. Instagram Reels reserves 269 px top, 672 px bottom and 65 px on each side. If you post the same export to all three, use the combined box: 288 px top, 672 px bottom, 120 px left and 300 px right, which leaves 660 × 960 px.</p></div>
+      </details>
+
+      <details>
+        <summary>What is the safe zone for 720p or 4K vertical video?</summary>
+        <div class="a"><p>Scale each margin by the same factor as the frame. At 720 × 1280 the all-three box is 192 px top, 448 px bottom, 80 px left and 200 px right, leaving 440 × 640 px. At 2160 × 3840 (4K) every figure doubles: 576 px top, 1344 px bottom, 240 px left and 600 px right, leaving 1320 × 1920 px. At 540 × 960 each margin halves: 144 px top, 336 px bottom, 60 px left and 150 px right.</p></div>
+      </details>
+
+      <details>
+        <summary>Why does my centred caption get cut off?</summary>
+        <div class="a"><p>Two reasons. First, the safe box is not centred: the all-three box runs from x = 120 to x = 780, so its centre is x = 450 — 90 px left of the canvas centre at 540. A caption centred on the timeline therefore sits 90 px too far right. Second, a long caption pushes the bottom band upward: TikTok's own templates show the covered bottom growing from about 814 px for one line of caption to about 1016 px for four. Centre text on the safe box and keep it closer to the middle than to the bottom edge.</p></div>
+      </details>
+
+      <details>
+        <summary>Does the safe zone change with the length of my caption?</summary>
+        <div class="a"><p>On TikTok the caption sits over the video, and its own templates show the covered bottom growing from about 814 px with a one-line caption to about 1016 px with four lines. Shorts and Reels draw the caption title near the bottom too, so keep on-screen text well inside the bottom margin and shorten the caption when you need every pixel at the bottom.</p></div>
+      </details>
+
+      <details>
+        <summary>Does this work for Instagram Stories, Facebook Reels or Snapchat?</summary>
+        <div class="a"><p>Instagram and Facebook Reels use the same figures: 269 px top, 672 px bottom and 65 px on each side. Instagram Stories use the same published percentages, so the Reels box is a reasonable check. Snapchat and other apps publish no equivalent numbers, so this page does not guess at them.</p></div>
+      </details>
+
+      <details>
+        <summary>Where can I check a frame against these zones for free?</summary>
+        <div class="a"><p>Use the free Safe Zone Checker on this site. Drop a still image or a video frame, switch between TikTok, Shorts, Reels and the combined box, and download a transparent 1080 × 1920 overlay PNG for CapCut, Premiere or Canva. The file is read in your browser and never uploaded.</p></div>
+      </details>
+
+    </div>
+  </section>
+
+  <section id="related" aria-labelledby="rel-h">
+    <h2 id="rel-h">Related Tools</h2>
+    <div class="grid">
+      <a class="card" href="./shorts-safe-zone.html">
+        <span class="tag">Video</span>
+        <h3>TikTok, Shorts &amp; Reels Safe Zone Checker</h3>
+        <p>Drop a frame or a video, see these boxes over your own footage, and export a transparent 1080 × 1920 overlay PNG for your editor.</p>
+        <div class="status live">Open tool</div>
+      </a>
+      <a class="card" href="./passport-photo-4x6.html">
+        <span class="tag">Print</span>
+        <h3>Passport &amp; Visa Photo — 4 × 6 Print Sheet</h3>
+        <p>2 × 2 in, 35 × 45 mm and 50 × 70 mm photos on one sheet at a true 300 DPI, ready for a CVS, Walgreens or Walmart kiosk.</p>
+        <div class="status live">Open tool</div>
+      </a>
+      <a class="card" href="./index.html">
+        <span class="tag">Hub</span>
+        <h3>All English tools</h3>
+        <p>The full list of the tools on this site that are written in English.</p>
+        <div class="status live">Open</div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> JY Web Tools · Operated by JYPLAYGAME</span>
+    <nav aria-label="Footer menu">
+      <a href="./index.html">Tools</a>
+      <a href="./safe-zone-dimensions.html">Safe zone guide</a>
+      <a href="./shorts-safe-zone.html">Safe zones</a>
+      <a href="./passport-photo-4x6.html">Passport sheet</a>
+      <a href="../index.html" lang="ko" hreflang="ko">한국어</a>
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "TikTok, Reels & Shorts Safe Zone Dimensions (2026): Exact Pixels & Checklist",
+  "description": "Safe zone dimensions for TikTok, YouTube Shorts and Instagram Reels on 1080 × 1920 video: exact pixel margins, a combined box for all three, a margin scaler for 720p and 4K, and a 12-point pre-post checklist.",
+  "url": "https://tools.jyplaygame.com/en/safe-zone-dimensions.html",
+  "mainEntityOfPage": "https://tools.jyplaygame.com/en/safe-zone-dimensions.html",
+  "inLanguage": "en",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": { "@type": "Organization", "name": "JYPLAYGAME", "url": "https://tools.jyplaygame.com/" },
+  "publisher": { "@type": "Organization", "name": "JYPLAYGAME", "url": "https://tools.jyplaygame.com/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "JY Web Tools — English", "item": "https://tools.jyplaygame.com/en/" },
+    { "@type": "ListItem", "position": 2, "name": "TikTok, Reels & Shorts Safe Zone Dimensions (2026)", "item": "https://tools.jyplaygame.com/en/safe-zone-dimensions.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is a safe zone on TikTok, Shorts and Reels?", "acceptedAnswer": { "@type": "Answer", "text": "The part of a vertical video the app does not draw its own interface over. On all three that means the search and tab bar at the top, the profile, caption and audio rows at the bottom, and the column of like, comment and share buttons on the right. Text or logos placed outside the safe zone can be hidden completely." } },
+    { "@type": "Question", "name": "Are these safe zone numbers official?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, but they are published for ads rather than ordinary posts. TikTok publishes a safe-zone template with its in-feed ad specs, Google publishes pixel figures on its vertical video diagram for YouTube, and Meta publishes percentages (14% top, 35% bottom, 6% sides) in its Ads Guide for Reels. This page converts Meta's percentages to pixels on a 1080 × 1920 frame. All figures were read in December 2026." } },
+    { "@type": "Question", "name": "Do TikTok, Shorts and Reels use the same safe zone?", "acceptedAnswer": { "@type": "Answer", "text": "No. On 1080 × 1920, TikTok reserves 240 px at the top, 660 px at the bottom and 120 px on each side. YouTube Shorts reserves 288 px top, 672 px bottom, 48 px left and 192 px right. Instagram Reels reserves 269 px top, 672 px bottom and 65 px on each side. If you post the same export to all three, use the combined box: 288 px top, 672 px bottom, 120 px left and 300 px right, which leaves 660 × 960 px." } },
+    { "@type": "Question", "name": "What is the safe zone for 720p or 4K vertical video?", "acceptedAnswer": { "@type": "Answer", "text": "Scale each margin by the same factor as the frame. At 720 × 1280 the all-three box is 192 px top, 448 px bottom, 80 px left and 200 px right, leaving 440 × 640 px. At 2160 × 3840 (4K) every figure doubles: 576 px top, 1344 px bottom, 240 px left and 600 px right, leaving 1320 × 1920 px. At 540 × 960 each margin halves: 144 px top, 336 px bottom, 60 px left and 150 px right." } },
+    { "@type": "Question", "name": "Why does my centred caption get cut off?", "acceptedAnswer": { "@type": "Answer", "text": "Two reasons. First, the safe box is not centred: the all-three box runs from x = 120 to x = 780, so its centre is x = 450 — 90 px left of the canvas centre at 540. A caption centred on the timeline therefore sits 90 px too far right. Second, a long caption pushes the bottom band upward: TikTok's own templates show the covered bottom growing from about 814 px for one line of caption to about 1016 px for four. Centre text on the safe box and keep it closer to the middle than to the bottom edge." } },
+    { "@type": "Question", "name": "Does the safe zone change with the length of my caption?", "acceptedAnswer": { "@type": "Answer", "text": "On TikTok the caption sits over the video, and its own templates show the covered bottom growing from about 814 px with a one-line caption to about 1016 px with four lines. Shorts and Reels draw the caption title near the bottom too, so keep on-screen text well inside the bottom margin and shorten the caption when you need every pixel at the bottom." } },
+    { "@type": "Question", "name": "Does this work for Instagram Stories, Facebook Reels or Snapchat?", "acceptedAnswer": { "@type": "Answer", "text": "Instagram and Facebook Reels use the same figures: 269 px top, 672 px bottom and 65 px on each side. Instagram Stories use the same published percentages, so the Reels box is a reasonable check. Snapchat and other apps publish no equivalent numbers, so this page does not guess at them." } },
+    { "@type": "Question", "name": "Where can I check a frame against these zones for free?", "acceptedAnswer": { "@type": "Answer", "text": "Use the free Safe Zone Checker on this site. Drop a still image or a video frame, switch between TikTok, Shorts, Reels and the combined box, and download a transparent 1080 × 1920 overlay PNG for CapCut, Premiere or Canva. The file is read in your browser and never uploaded." } }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- margin scaler ---------- */
+  var W0 = 1080, H0 = 1920;
+  var ZONES = {
+    tiktok: { label: "TikTok", top: 240, bottom: 660, left: 120, right: 120, col: { w: 300, y0: 840, y1: 1260 } },
+    shorts: { label: "YouTube Shorts", top: 288, bottom: 672, left: 48, right: 192 },
+    reels:  { label: "Instagram Reels", top: 269, bottom: 672, left: 65, right: 65 },
+    all:    { label: "All 3", top: 288, bottom: 672, left: 120, right: 300 }
+  };
+  var mode = "all";
+
+  var wEl = document.getElementById("w");
+  var hEl = document.getElementById("h");
+  var calcLabel = document.getElementById("calcLabel");
+  var calcBig = document.getElementById("calcBig");
+  var rTop = document.getElementById("rTop");
+  var rBottom = document.getElementById("rBottom");
+  var rLeft = document.getElementById("rLeft");
+  var rRight = document.getElementById("rRight");
+  var rowCol = document.getElementById("rowCol");
+  var rCol = document.getElementById("rCol");
+  var rCx = document.getElementById("rCx");
+  var rOff = document.getElementById("rOff");
+  var ratioNote = document.getElementById("ratioNote");
+
+  function fx(n){ return Math.round(n).toLocaleString("en-US"); }
+  function f1(n){
+    var r = Math.round(n * 10) / 10;
+    return (r % 1 === 0 ? r.toLocaleString("en-US") : r.toFixed(1));
+  }
+
+  var presets = Array.prototype.slice.call(document.querySelectorAll(".chips .chip[data-w]"));
+  var modeBtns = Array.prototype.slice.call(document.querySelectorAll(".seg button[data-mode]"));
+
+  function syncPresets(){
+    var W = Number(wEl.value), H = Number(hEl.value);
+    presets.forEach(function(b){
+      var match = W === Number(b.getAttribute("data-w")) && H === Number(b.getAttribute("data-h"));
+      b.setAttribute("aria-pressed", match ? "true" : "false");
+    });
+  }
+
+  function upd(){
+    var W = Number(wEl.value), H = Number(hEl.value);
+    if (!isFinite(W) || !isFinite(H) || W < 100 || H < 100 || W > 20000 || H > 20000){
+      ratioNote.hidden = false;
+      ratioNote.textContent = "Enter a width and height between 100 and 20000 pixels.";
+      return;
+    }
+    var z = ZONES[mode];
+    var top = Math.round(z.top * H / H0);
+    var bottom = Math.round(z.bottom * H / H0);
+    var left = Math.round(z.left * W / W0);
+    var right = Math.round(z.right * W / W0);
+    var sw = W - left - right;
+    var sh = H - top - bottom;
+    var cx = left + sw / 2;
+    var off = W / 2 - cx;
+
+    calcLabel.textContent = z.label + " safe box · " + W + " × " + H + " canvas";
+    calcBig.innerHTML = fx(sw) + " × " + fx(sh) + "<small>px</small>";
+    rTop.textContent = fx(top) + " px";
+    rBottom.textContent = fx(bottom) + " px";
+    rLeft.textContent = fx(left) + " px";
+    rRight.textContent = fx(right) + " px";
+    rCx.textContent = "x = " + f1(cx) + " px";
+
+    if (Math.abs(off) < 0.05){
+      rOff.textContent = "centred";
+    } else {
+      rOff.textContent = f1(Math.abs(off)) + " px " + (off > 0 ? "left" : "right");
+    }
+
+    if (z.col){
+      var cw = z.col.w * W / W0;
+      var cy0 = Math.round(z.col.y0 * H / H0);
+      var cy1 = Math.round(z.col.y1 * H / H0);
+      rowCol.hidden = false;
+      rCol.textContent = "x " + fx(W - cw) + "–" + fx(W) + " · y " + cy0.toLocaleString("en-US") + "–" + cy1.toLocaleString("en-US");
+    } else {
+      rowCol.hidden = true;
+    }
+
+    var is916 = Math.abs(W / H - W0 / H0) < 0.002;
+    if (is916){
+      ratioNote.hidden = true;
+      ratioNote.textContent = "";
+    } else {
+      ratioNote.hidden = false;
+      ratioNote.textContent = "This canvas is not 9:16. The margins still scale per axis, but TikTok, Shorts and Reels crop other ratios to 9:16 — export a 9:16 master or check the crop in the Safe Zone Checker.";
+    }
+  }
+
+  presets.forEach(function(b){
+    b.addEventListener("click", function(){
+      wEl.value = b.getAttribute("data-w");
+      hEl.value = b.getAttribute("data-h");
+      syncPresets();
+      upd();
+    });
+  });
+
+  modeBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      mode = b.getAttribute("data-mode");
+      modeBtns.forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      upd();
+    });
+  });
+
+  wEl.addEventListener("input", function(){ syncPresets(); upd(); });
+  hEl.addEventListener("input", function(){ syncPresets(); upd(); });
+
+  syncPresets();
+  upd();
+
+  /* ---------- checklist (stored in this browser only) ---------- */
+  var KEY = "jy-en-safe-zone-checklist";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".clist input[type=checkbox]"));
+  var countEl = document.getElementById("cl-count");
+  var fillEl = document.getElementById("cl-fill");
+  var noteEl = document.getElementById("cl-note");
+
+  function load(){
+    try {
+      var saved = JSON.parse(localStorage.getItem(KEY) || "[]");
+      if (Array.isArray(saved)){
+        boxes.forEach(function(b){
+          if (saved.indexOf(b.getAttribute("data-cl")) !== -1) b.checked = true;
+        });
+      }
+    } catch(e){ noteEl.textContent = "Your browser is blocking local storage, so checks will reset when you reload."; }
+  }
+
+  function save(){
+    try {
+      var ids = boxes.filter(function(b){ return b.checked; })
+                     .map(function(b){ return b.getAttribute("data-cl"); });
+      localStorage.setItem(KEY, JSON.stringify(ids));
+    } catch(e){ noteEl.textContent = "Your browser is blocking local storage, so checks will not be saved."; }
+  }
+
+  function update(){
+    var done = 0;
+    boxes.forEach(function(b){
+      if (b.checked) done++;
+      var wrap = b.closest ? b.closest(".check") : b.parentNode;
+      if (wrap && wrap.classList) wrap.classList.toggle("done", b.checked);
+    });
+    countEl.textContent = done + " / " + boxes.length + " done";
+    fillEl.style.width = (boxes.length ? (done / boxes.length * 100) : 0) + "%";
+  }
+
+  boxes.forEach(function(b){
+    b.addEventListener("change", function(){ update(); save(); });
+  });
+
+  document.getElementById("cl-reset").addEventListener("click", function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    update(); save();
+  });
+
+  load(); update();
+})();
+</script>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

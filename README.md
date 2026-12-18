@@ -40,6 +40,10 @@
 ├─ privacy.html        # 개인정보처리방침 (AdSense 심사용)
 ├─ 404.html            # 없는 주소 안내
 ├─ assets/style.css    # 공용 스타일 (모바일 우선 · 다크 모드)
+├─ en/index.html       # 영문 허브 (/en/)
+├─ en/shorts-safe-zone.html # TikTok·Shorts·Reels 세이프존 체커 + 1080×1920 오버레이 PNG
+├─ en/passport-photo-4x6.html # 4×6 여권·비자 사진 인화 시트 (300 DPI)
+├─ en/safe-zone-dimensions.html # 영문 가이드: 세이프존 치수 2026 · 배율 계산기 · 12단계 체크리스트
 ├─ robots.txt
 └─ sitemap.xml
 ```
@@ -94,11 +98,15 @@ GitHub Pages 프로젝트 사이트는 `/jy-web-tools/` 하위 경로에서 열�
 | 8 | unemployment-benefit.html | 실업급여 예상 수령액·수급기간 | 고용보험법 §45·§46·§50·별표1, 시행령 §68 (2026년 상한 68,100원·하한 66,048원) |
 | 9 | loan-interest.html | 대출 이자·상환방식·중도상환수수료 | 금소법 §20, 2026년 5대 은행 수수료율 공시 |
 | 10 | image-compressor.html | 이미지 압축·WebP 변환·EXIF 제거 | Canvas 재인코딩 (법령 기준 없음) |
-| G1 | guide-freelancer-2027.html | 실전 가이드: 2027 원천징수 지급일 판정·예외 직종·5월 환급 체크리스트 | 의안 2223414, 2026-12-18 확인(공포 전) |
+| G1 | guide-freelancer-2027.html | 실전 가이드: 2027 원천징수 지급일 판정·예외 직종·5월 환급 체크리스트 | 의안 2223414, 2026-12-19 확인(공포 전) |
+| E1 | en/index.html | 영문 /en/ 허브 (영상·인쇄·가이드) | 2026-12-18 배포 |
+| E2 | en/shorts-safe-zone.html | TikTok·Shorts·Reels 세이프존 체커 + 투명 1080×1920 오버레이 PNG | TikTok·Google Ads Help·Meta Ads Guide, 2026-12 확인 |
+| E3 | en/passport-photo-4x6.html | US 2×2 in·35×45 mm·캐나다 50×70 mm 4×6 인화 시트 (300 DPI) | 각국 공식 여권 사진 규격 |
+| E4 | en/safe-zone-dimensions.html | 영문 가이드: 세이프존 치수 2026 · 배율 계산기 · 12단계 체크리스트 | TikTok·Google Ads Help·Meta Ads Guide, 2026-12 읽음 |
 
 ## 참고: 1호 툴의 법령 상태
 
-원천징수 3.3% → 2.2% 개정(소득세법 제129조 제1항 제3호, 의안번호 2223414)은 2026-12-02 국회 의결, 12-11 정부 이송, 12-15 국무회의 공포안 의결(보도), **2026-12-18 확인 기준 관보 공포 전**입니다(국가법령정보센터 소득세법은 시행 2026-07-01 법률 제21221호). 공포되면 2027-01-01 시행. 공포가 확인되면 `freelancer-tax.html`·`guide-freelancer-2027.html`의 경고 박스와 "최종 확인일"을 갱신하세요.
+원천징수 3.3% → 2.2% 개정(소득세법 제129조 제1항 제3호, 의안번호 2223414)은 2026-12-02 국회 의결, 12-11 정부 이송, 12-15 국무회의 공포안 의결(보도), **2026-12-19 확인 기준 관보 공포 전**입니다(국가법령정보센터 소득세법은 시행 2026-07-01 법률 제21221호). 공포되면 2027-01-01 시행. 공포가 확인되면 `freelancer-tax.html`·`guide-freelancer-2027.html`의 경고 박스와 "최종 확인일"을 갱신하세요.
 
 ## 문의
 
