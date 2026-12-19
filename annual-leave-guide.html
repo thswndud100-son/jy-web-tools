@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>연말 연차 소멸·연차수당 정산 가이드 &amp; 체크리스트 (2026년 12월) | JY Web Tools</title>
+<meta name="description" content="12월 31일까지 못 쓴 연차는 소멸하고 연차수당을 청구할 수 있습니다. 회계연도·입사일 소멸일, 1일 통상임금(월급÷209×8), 제61조 사용촉진, 12단계 체크리스트. 확인일 2026년 12월 20일.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://tools.jyplaygame.com/annual-leave-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JY Web Tools">
+<meta property="og:title" content="연말 연차 소멸·연차수당 정산 가이드 &amp; 체크리스트 (2026년 12월)">
+<meta property="og:description" content="연차 소멸일 계산, 1일 통상임금으로 연차수당 계산, 근로기준법 제61조 사용촉진 요건, 12단계 체크리스트.">
+<meta property="og:url" content="https://tools.jyplaygame.com/annual-leave-guide.html">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fff'%3EJY%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/style.css">
+<style>
+  /* 이 페이지 전용: 목차 · 미니 도구 · 체크리스트 */
+  .toc{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px; padding:0; list-style:none}
+  .toc a{display:inline-block; font-size:13px; font-weight:600; color:var(--muted);
+         background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:7px 13px}
+  .toc a:hover{color:var(--accent-ink); border-color:var(--accent); text-decoration:none}
+
+  .clist{display:grid; gap:9px; margin:14px 0 16px}
+  .clist .check{cursor:pointer}
+  .clist .check.done{background:var(--ok-soft)}
+  .clist .check.done span{color:var(--muted); text-decoration:line-through}
+  .clprog{display:flex; align-items:center; gap:12px; font-size:13.5px; font-weight:700; color:var(--muted)}
+  .clbar{flex:1 1 auto; height:9px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); overflow:hidden}
+  .clbar > i{display:block; height:100%; width:0; background:var(--ok); transition:width .2s}
+  .cltools{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px}
+  .btn{appearance:none; font:inherit; font-size:13.5px; font-weight:700; cursor:pointer;
+       background:var(--surface); color:var(--muted); border:1px solid var(--line);
+       border-radius:999px; padding:9px 15px; min-height:40px}
+  .btn:hover{border-color:var(--accent); color:var(--accent-ink)}
+
+  .mini{margin-top:6px}
+  .mini .out{margin:12px 0 0; padding:14px 15px; border-radius:var(--radius-sm); background:var(--ok-soft); color:var(--ok)}
+  .mini .out p{margin:0 0 4px; font-size:13.5px; font-weight:600}
+  .mini .out p:last-child{margin-bottom:0}
+  .mini .out .n{font-size:19px; font-weight:800; font-variant-numeric:tabular-nums}
+  .mini .out.plain{background:var(--surface-2); color:var(--text)}
+  .mini .out .big{font-size:22px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--text)}
+  [hidden]{display:none !important}
+</style>
+  <meta name="google-adsense-account" content="ca-pub-4484121394056624">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4484121394056624" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<a class="skip" href="#when">소멸일 바로 확인하기</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="./index.html" aria-label="JY Web Tools 홈">
+      <span class="logo" aria-hidden="true">JY</span>
+      <span class="name">JY Web Tools</span>
+    </a>
+    <nav class="site" aria-label="주요 메뉴">
+      <a href="./index.html">툴 목록</a>
+      <a href="./index.html#guides" class="hide-sm">실전 가이드</a>
+      <a href="./about.html" class="hide-sm">소개</a>
+      <a href="./contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="pill new">실전 가이드 · 2026년 12월 20일 확인</span>
+    <h1>연말에 남은 연차,<br>소멸 전에 연차수당으로 정산받는 방법</h1>
+    <p class="lead">회계연도 기준 회사라면 <strong>12월 31일까지 쓰지 못한 연차는 1월 1일 소멸</strong>하고, 못 쓴 일수만큼 <strong>연차수당을 청구할 권리</strong>가 생깁니다(근로기준법 제60조 제7항). 다만 회사가 제61조의 <strong>사용촉진</strong>을 서면으로 적법하게 마쳤다면 수당 지급 의무가 없습니다. 내 소멸일과 예상 수당을 이 페이지에서 바로 확인하세요.</p>
+  </div>
+
+  <ul class="toc" aria-label="이 페이지의 목차">
+    <li><a href="#when">① 소멸일 계산</a></li>
+    <li><a href="#days">② 연차 일수</a></li>
+    <li><a href="#pay">③ 연차수당 계산</a></li>
+    <li><a href="#promotion">④ 사용촉진(제61조)</a></li>
+    <li><a href="#checklist">⑤ 12단계 체크리스트</a></li>
+    <li><a href="#faq">⑥ 자주 묻는 질문</a></li>
+  </ul>
+
+  <!-- ================= 1. WHEN ================= -->
+  <section id="when" aria-labelledby="when-h">
+    <h2 id="when-h">① 언제 소멸하나 — 12월 31일인지, 내 입사일인지</h2>
+    <div class="box ok">
+      <strong>근로기준법 제60조 제7항: 연차는 1년간 행사하지 않으면 소멸합니다.</strong>
+      <p>법 원칙은 <strong>입사일 기준</strong>입니다. 입사 기념일 전날까지 쓰고, 기념일에 소멸합니다. 회사가 취업규칙으로 <strong>회계연도(1월 1일~12월 31일)</strong> 기준을 택했다면 12월 31일까지 써야 하고 <strong>다음 해 1월 1일</strong>에 소멸합니다. 단, 사용자의 귀책사유로 못 쓴 경우에는 소멸하지 않습니다.</p>
+    </div>
+
+    <h3>내 연차 소멸일 확인</h3>
+    <div class="panel mini">
+      <div class="field">
+        <label for="dd-mode">회사의 연차 기준</label>
+        <select id="dd-mode">
+          <option value="fiscal" selected>회계연도 기준 (1월 1일 ~ 12월 31일)</option>
+          <option value="anniversary">입사일 기준 (입사 기념일)</option>
+        </select>
+        <p class="hint">취업규칙·인사 시스템에서 확인하세요. 회계연도 시작일이 1월 1일이 아닌 회사라면 소멸일을 따로 확인해야 합니다.</p>
+      </div>
+      <div class="field" id="dd-join-field" hidden>
+        <label for="dd-join">입사일</label>
+        <input type="date" id="dd-join" value="2024-03-02">
+        <p class="hint">입사일 기준은 입사 기념일에 그 전년도 연차가 소멸합니다.</p>
+      </div>
+      <div class="out plain" id="dd-out" aria-live="polite"></div>
+    </div>
+
+    <h3>같은 사람, 기준에 따라 소멸일이 이렇게 달라집니다</h3>
+    <p class="sub">예시: 2024년 3월 2일 입사 · 오늘 2026년 12월 20일 기준</p>
+    <div class="table-wrap">
+      <table>
+        <caption class="skip">회계연도 기준과 입사일 기준의 연차 사용기간과 소멸일 비교</caption>
+        <thead>
+          <tr><th>기준</th><th>이번 연차 사용기간</th><th>소멸일</th><th>남은 기간</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>회계연도 기준</strong></td><td>2026. 1. 1. ~ 2026. 12. 31.</td><td class="num">2027. 1. 1.</td><td class="num">12일</td></tr>
+          <tr><td><strong>입사일 기준</strong></td><td>2026. 3. 2. ~ 2027. 3. 1.</td><td class="num">2027. 3. 2.</td><td class="num">72일</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="scroll-hint">표가 넓으면 좌우로 넘겨서 보세요.</p>
+
+    <div class="box soft">
+      <strong>회계연도 기준도 “불리하지 않게”</strong>
+      <p>회계연도 기준은 노무 관리의 편의를 위해 취업규칙·단체협약으로 정할 수 있지만, 근로자에게 불리해서는 안 됩니다(고용노동부 행정해석). 연도 중 입사자는 입사 연도 근속기간에 비례해 부여하고, 퇴직 시점에 입사일 기준으로 계산한 일수보다 적으면 그 차이를 연차수당으로 정산해야 합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. DAYS ================= -->
+  <section id="days" aria-labelledby="days-h">
+    <h2 id="days-h">② 연차는 며칠 생기나 — 근로기준법 제60조</h2>
+    <div class="table-wrap">
+      <table>
+        <caption class="skip">근속연수별 연차 유급휴가 일수</caption>
+        <thead>
+          <tr><th>근속</th><th>연차 일수</th><th>근거</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1년 미만</td><td class="num">1개월 개근 시 1일 (최대 11일)</td><td>제60조 ②</td></tr>
+          <tr><td>1년</td><td class="num">15일</td><td>제60조 ①</td></tr>
+          <tr><td>2년</td><td class="num">15일</td><td>제60조 ①</td></tr>
+          <tr><td>3년</td><td class="num">16일</td><td>제60조 ④</td></tr>
+          <tr><td>5년</td><td class="num">17일</td><td>제60조 ④</td></tr>
+          <tr><td>10년</td><td class="num">19일</td><td>제60조 ④</td></tr>
+          <tr><td>20년</td><td class="num">24일</td><td>제60조 ④</td></tr>
+          <tr><td>21년 이상</td><td class="num">25일 (한도)</td><td>제60조 ④</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="scroll-hint">표가 넓으면 좌우로 넘겨서 보세요.</p>
+    <ul>
+      <li><strong>1년간 80% 이상 출근</strong>하면 15일이 생깁니다. 1년 미만이거나 80% 미만이면 <strong>1개월 개근마다 1일</strong>이고, 최초 1년 동안 최대 11일입니다.</li>
+      <li>3년 이상은 최초 1년을 초과하는 계속 근로 연수 <strong>매 2년마다 1일 가산</strong>, 총 25일 한도입니다.</li>
+      <li>업무상 부상·질병 휴업, 출산전후휴가, 육아휴직, 육아기·임신기 근로시간 단축 기간은 <strong>출근한 것으로 봅니다</strong>(제60조 ⑥).</li>
+      <li>상시 5명 이상 사업장이면서 4주 평균 주 소정근로시간이 15시간 이상인 근로자에게 적용됩니다(제11조, 제18조 ③).</li>
+    </ul>
+    <div class="box warn">
+      <strong>1년 미만 연차와 1년 차 연차는 사용기한이 다릅니다</strong>
+      <p>1년 미만의 월차는 <strong>최초 1년의 근로가 끝날 때까지</strong> 써야 하고, 그 뒤에는 소멸합니다(제60조 ⑦). 1년을 채운 다음 날부터 새로 생기는 15일은 그때부터 1년간 쓸 수 있습니다. 그래서 입사 1년을 갓 넘긴 시점에는 두 발생분이 겹쳐 남은 연차가 많아 보일 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. PAY ================= -->
+  <section id="pay" aria-labelledby="pay-h">
+    <h2 id="pay-h">③ 연차수당은 얼마인가 — 1일 통상임금 × 미사용 일수</h2>
+    <div class="box ok">
+      <strong>연차수당 = 미사용 연차 일수 × 1일 통상임금</strong>
+      <p>1일 통상임금 = <strong>월 통상임금 ÷ 209시간 × 1일 소정근로시간(8시간)</strong>이 일반적입니다. 취업규칙에 평균임금으로 정했으면 그 기준을 따르고, 별도 정함이 없으면 통상임금으로 계산해 <strong>휴가청구권이 있는 마지막 달의 통상임금</strong>을 기준으로 합니다(고용노동부 근로개선정책과-4218).</p>
+    </div>
+
+    <h3>월 통상임금별 연차수당 (세전)</h3>
+    <p class="sub">주 40시간·하루 8시간 월급제, 209시간 기준 · 실제 지급액은 회사 규정과 통상임금 범위에 따라 달라집니다</p>
+    <div class="table-wrap">
+      <table>
+        <caption class="skip">월 통상임금과 미사용 연차 일수에 따른 연차수당 예시</caption>
+        <thead>
+          <tr><th>월 통상임금</th><th>1일 통상임금</th><th>3일</th><th>5일</th><th>10일</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>250만원</td><td class="num">95,694원</td><td class="num">287,081원</td><td class="num">478,469원</td><td class="num">956,938원</td></tr>
+          <tr><td>300만원</td><td class="num">114,833원</td><td class="num">344,498원</td><td class="num">574,163원</td><td class="num">1,148,325원</td></tr>
+          <tr><td>350만원</td><td class="num">133,971원</td><td class="num">401,914원</td><td class="num">669,856원</td><td class="num">1,339,713원</td></tr>
+          <tr><td>400만원</td><td class="num">153,110원</td><td class="num">459,330원</td><td class="num">765,550원</td><td class="num">1,531,100원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="scroll-hint">표가 넓으면 좌우로 넘겨서 보세요.</p>
+
+    <h3>내 금액으로 바로 계산</h3>
+    <div class="panel mini">
+      <div class="field">
+        <label for="pay-monthly">월 통상임금</label>
+        <input type="text" inputmode="numeric" id="pay-monthly" value="3,000,000" autocomplete="off">
+        <div class="chips" role="group" aria-label="월 통상임금 빠른 선택">
+          <button type="button" class="chip" data-pay-month="2500000">250만</button>
+          <button type="button" class="chip" data-pay-month="3000000">300만</button>
+          <button type="button" class="chip" data-pay-month="3500000">350만</button>
+          <button type="button" class="chip" data-pay-month="4000000">400만</button>
+        </div>
+        <p class="hint">기본급과 매달 정기적·일률적으로 나오는 수당을 더한 금액입니다. 연장·야간수당처럼 매달 달라지는 돈은 빼세요.</p>
+      </div>
+      <div class="field">
+        <label for="pay-unused">미사용 연차 일수</label>
+        <input type="number" id="pay-unused" value="5" min="0" max="60" step="0.5" inputmode="decimal">
+        <p class="hint">반차(0.5일)는 소수로 넣으세요.</p>
+      </div>
+      <div class="out" id="pay-out" aria-live="polite"></div>
+    </div>
+
+    <h3>통상임금에 무엇이 들어가나</h3>
+    <ul>
+      <li><strong>들어가는 돈</strong> — 기본급, 매달 정기적이고 일률적으로 지급하기로 정한 수당(직책·근속·식대 등 지급 조건에 따라).</li>
+      <li><strong>빠지는 돈</strong> — 연장·야간·휴일근로수당처럼 실제 근로에 따라 매달 달라지는 돈, 일회성·변동적 상여.</li>
+      <li><strong>2024년 12월 대법원 판결</strong>으로 통상임금 판단에서 종전의 ‘고정성’ 요건이 제외됐습니다. 정기상여금처럼 일정한 간격으로 계속 지급되는 금품도 조건을 갖추면 통상임금에 들어갈 수 있으므로, 회사가 계산에서 빠뜨렸다면 급여 담당자에게 기준을 확인하세요.</li>
+      <li>근무시간이 주 40시간·하루 8시간과 다르면 <strong>209시간</strong> 대신 그 근무형태에 맞는 월 통상임금 산정 기준시간 수로 나눠야 합니다.</li>
+    </ul>
+    <div class="box soft">
+      <strong>연차수당도 근로소득이라 세금이 붙습니다</strong>
+      <p>연차수당은 근로의 대가로 받는 수당이므로 근로소득으로 과세됩니다(소득세법 제20조 제1항 제1호). 지급하는 달의 급여에 합산해 근로소득 간이세액표로 원천징수하고, 다음 연도 연말정산에서 최종 세액을 정산합니다(소득세법 제134조 제1항). 위 표와 계산기의 금액은 모두 <strong>세전</strong> 금액입니다. 4대보험 보수 반영은 지급 시점·사업장에 따라 처리 방식이 다를 수 있어 급여 담당자에게 확인하는 편이 안전합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. PROMOTION ================= -->
+  <section id="promotion" aria-labelledby="promo-h">
+    <h2 id="promo-h">④ 회사가 사용촉진을 했다면 — 근로기준법 제61조</h2>
+    <p>사용자가 법이 정한 절차대로 연차 사용을 촉진했는데도 근로자가 쓰지 않았다면, 회사는 그 연차에 대한 <strong>보상 의무가 없습니다</strong>. 반대로 절차가 하나라도 빠지거나 기한을 넘기면 수당을 지급해야 합니다. 아래 요건을 내가 받은 문서와 대조해 보세요.</p>
+
+    <h3>1년 이상 계속 근로자 (회계연도 기준 12월 31일 소멸 사례)</h3>
+    <div class="table-wrap">
+      <table>
+        <caption class="skip">1년 이상 근로자의 연차 사용촉진 절차와 기한</caption>
+        <thead>
+          <tr><th>단계</th><th>기한</th><th>회사가 해야 하는 일</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1차 촉구</strong></td><td>소멸 6개월 전을 기준으로 10일 이내<br>(예: 6월 30일 기준 → 7월 10일까지)</td><td>근로자별로 <strong>쓰지 않은 휴가 일수</strong>를 알려주고, 사용자가 사용 시기를 정해 회사에 통보하도록 <strong>서면</strong>으로 촉구</td></tr>
+          <tr><td><strong>2차 통보</strong></td><td>촉구를 받은 뒤 10일 안에 통보가 없으면, 소멸 2개월 전까지<br>(예: 10월 31일까지)</td><td>회사가 사용하지 않은 휴가의 <strong>사용 시기를 정해 서면</strong>으로 통보</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="scroll-hint">표가 넓으면 좌우로 넘겨서 보세요.</p>
+
+    <h3>1년 미만 계속 근로자</h3>
+    <div class="table-wrap">
+      <table>
+        <caption class="skip">1년 미만 근로자의 연차 사용촉진 절차와 기한</caption>
+        <thead>
+          <tr><th>단계</th><th>기한</th><th>메모</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1차 촉구</strong></td><td>최초 1년 근로가 끝나기 3개월 전을 기준으로 10일 이내</td><td>그 뒤에 발생한 휴가는 1개월 전을 기준으로 5일 이내에 촉구</td></tr>
+          <tr><td><strong>2차 통보</strong></td><td>최초 1년 근로가 끝나기 1개월 전까지</td><td>그 뒤에 발생한 휴가는 근로 종료 10일 전까지 서면 통보</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="scroll-hint">표가 넓으면 좌우로 넘겨서 보세요.</p>
+
+    <div class="box warn">
+      <strong>이런 경우에는 보상 의무가 면제되지 않습니다</strong>
+      <ul>
+        <li>구두, 문자, 사내 공지, 이메일만으로 알렸다면 법에서 말하는 <strong>서면</strong>으로 보기 어렵습니다.</li>
+        <li>1차 촉구 없이 2차 통보만 했거나, 법이 정한 기한을 넘겨 촉구·통보했다면 효력이 없습니다.</li>
+        <li>회사가 지정한 휴가일에 출근했는데 회사가 묵인·수용했다면 <strong>휴가근로수당</strong>을 지급해야 합니다.</li>
+        <li>촉진 뒤 지정된 휴가일이 오기 전에 퇴직했다면, 사용촉진으로 보상 의무가 면제됐다고 보기 어렵습니다.</li>
+        <li>애초에 사용촉진은 회사의 <strong>선택</strong>입니다. 하지 않았다면 미사용 연차수당을 지급해야 합니다.</li>
+      </ul>
+    </div>
+    <p class="small">받은 서면(촉구서·통보서)의 날짜와 전달 방식을 사진이나 파일로 남겨 두세요. 나중에 회사와 계산이 어긋날 때 기준이 됩니다.</p>
+  </section>
+
+  <!-- ================= 5. CHECKLIST ================= -->
+  <section id="checklist" aria-labelledby="cl-h">
+    <h2 id="cl-h">⑤ 연말 연차 정산 체크리스트 (12단계)</h2>
+    <p class="sub">체크 상태는 이 브라우저에만 저장되며 서버로 전송되지 않습니다. 12월 20일부터 연말 정산이 끝날 때까지 순서대로 확인하세요.</p>
+
+    <div class="clprog">
+      <span id="cl-count">0 / 12 완료</span>
+      <span class="clbar"><i id="cl-fill"></i></span>
+    </div>
+
+    <div class="clist">
+      <label class="check"><input type="checkbox" data-cl="1"><span><strong>우리 회사 연차 기준일</strong>이 회계연도(1월 1일~12월 31일)인지 입사일 기준인지 취업규칙·인사 시스템에서 확인했습니다.</span></label>
+      <label class="check"><input type="checkbox" data-cl="2"><span><strong>내 연차 소멸일과 남은 일수</strong>를 확인했습니다 — 회계연도가 아니라면 입사 기념일이 소멸일입니다.</span></label>
+      <label class="check"><input type="checkbox" data-cl="3"><span><strong>남은 연차 잔여일수</strong>를 인사·급여 시스템에서 확인하고, 오늘 기준으로 쓸 수 있는 날짜를 정리했습니다.</span></label>
+      <label class="check"><input type="checkbox" data-cl="4"><span><strong>연차 사용 신청</strong>을 넣었거나 연말 전에 소진할 일정을 팀·상사와 맞췄습니다(반차·반반차 포함).</span></label>
+      <label class="check"><input type="checkbox" data-cl="5"><span>회사가 보낸 <strong>연차 사용 촉구서(1차)</strong>가 서면으로 왔는지, 받은 날짜가 소멸 6개월 전 기준 10일 이내였는지 확인했습니다.</span></label>
+      <label class="check"><input type="checkbox" data-cl="6"><span><strong>2차 사용 시기 통보서</strong>를 받았다면 소멸 2개월 전까지 서면으로 왔는지 확인했습니다. 구두·문자만 있었다면 수당을 청구할 근거가 됩니다.</span></label>
+      <label class="check"><input type="checkbox" data-cl="7"><span>1년 미만이라면 <strong>3개월 전 1차·1개월 전 2차</strong> 기준을 회사가 지켰는지 확인했습니다.</span></label>
+      <label class="check"><input type="checkbox" data-cl="8"><span><strong>미사용 연차 일수 × 1일 통상임금</strong>으로 예상 연차수당을 계산해 두었습니다(위 계산기 사용).</span></label>
+      <label class="check"><input type="checkbox" data-cl="9"><span><strong>통상임금에 들어가는 항목</strong>을 급여명세서와 대조했습니다 — 기본급, 정기적·일률적 수당, 회사가 빠뜨린 정기상여금이 없는지.</span></label>
+      <label class="check"><input type="checkbox" data-cl="10"><span>회사가 <strong>적법한 사용촉진</strong>을 마쳤다면 수당 지급 의무가 없다는 점을 알았고, 그 전에 쓸 수 있는 연차를 더 소진할 방법을 확인했습니다.</span></label>
+      <label class="check"><input type="checkbox" data-cl="11"><span><strong>지급일과 지급액</strong>을 확인했습니다 — 보통 소멸 후 첫 급여일에 지급되고, 연차수당은 근로소득으로 과세됩니다.</span></label>
+      <label class="check"><input type="checkbox" data-cl="12"><span>받지 못했다면 <strong>청구권 발생일(소멸 다음 날)부터 3년</strong> 안에 청구해야 한다는 점을 확인했습니다.</span></label>
+    </div>
+
+    <div class="cltools">
+      <button type="button" class="btn" id="cl-reset">체크 모두 지우기</button>
+      <span class="small" id="cl-note"></span>
+    </div>
+
+    <h3>회사(인사·급여 담당)라면</h3>
+    <ul>
+      <li>회계연도 기준 12월 31일 소멸이면 <strong>7월 초 1차 서면 촉구, 10월 말까지 2차 서면 통보</strong>를 마쳐야 합니다(소멸 6개월 전 10일 이내 → 소멸 2개월 전까지).</li>
+      <li>촉구서·통보서는 <strong>근로자별 잔여 일수</strong>를 적어 서면으로 보내고, 발송·수령 기록을 보관합니다.</li>
+      <li>1월에 지급하는 연차수당은 <strong>근로소득</strong>으로 원천징수하고 지급명세서에 반영합니다. 연차수당만 퇴직소득으로 처리하지 않습니다.</li>
+      <li>지정 휴가일에 출근하려는 근로자에게는 <strong>노무수령 거부 의사</strong>를 분명히 알립니다. 출근을 묵인하면 휴가근로수당이 발생합니다.</li>
+      <li>회계연도 기준 중도입사자·퇴직자는 입사일 기준 정산액과 비교해 부족분이 없도록 합니다.</li>
+    </ul>
+  </section>
+
+  <!-- ================= 6. FAQ ================= -->
+  <section id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">⑥ 자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>12월 31일까지 못 쓴 연차는 어떻게 되나요?</summary>
+        <div class="a"><p>근로기준법 제60조 제7항에 따라 연차는 1년간 행사하지 않으면 소멸합니다. 다만 회사가 같은 법 제61조의 사용촉진을 서면으로 적법하게 마쳤다면 수당을 줄 의무가 없고, 사용자의 귀책사유로 쓰지 못했다면 소멸하지 않습니다. 촉진을 하지 않았다면 못 쓴 일수만큼 연차수당을 청구할 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>회계연도 기준과 입사일 기준은 어떻게 다른가요?</summary>
+        <div class="a"><p>법 원칙은 입사일 기준입니다. 취업규칙으로 회계연도(1월 1일~12월 31일) 기준을 택할 수 있지만 근로자에게 불리하지 않아야 합니다. 회계연도 기준이면 12월 31일까지 쓴 연차가 1월 1일 소멸하고, 입사일 기준이면 입사 기념일 전날까지 사용하며 기념일에 소멸합니다.</p></div>
+      </details>
+      <details>
+        <summary>연차수당은 얼마인가요?</summary>
+        <div class="a"><p>미사용 연차 일수 × 1일 통상임금입니다. 1일 통상임금은 월 통상임금을 209시간으로 나눈 시급에 하루 소정근로시간 8시간을 곱해 구합니다. 월 통상임금이 300만원이면 1일 통상임금은 약 114,833원이고, 5일이면 약 574,163원입니다. 취업규칙에 평균임금으로 정했다면 달라질 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>연차수당도 세금을 떼나요?</summary>
+        <div class="a"><p>네. 연차수당은 근로를 제공한 대가로 받는 수당이어서 근로소득으로 과세됩니다(소득세법 제20조 제1항 제1호). 지급하는 달의 급여에 합산해 근로소득 간이세액표로 원천징수하고 다음 연도 연말정산에서 정산합니다. 위 계산기의 금액은 세전 금액입니다.</p></div>
+      </details>
+      <details>
+        <summary>회사가 연차 사용촉진을 했다는데 수당이 정말 없나요?</summary>
+        <div class="a"><p>근로기준법 제61조의 절차를 모두 지킨 경우에만 보상 의무가 면제됩니다. 소멸 6개월 전을 기준으로 10일 이내의 1차 서면 촉구와, 통보가 없을 때 소멸 2개월 전까지의 2차 서면 통보가 모두 있어야 합니다. 구두·문자·사내 공지로만 했거나 기한을 넘겼다면 수당을 지급해야 합니다.</p></div>
+      </details>
+      <details>
+        <summary>퇴사하면 남은 연차는 어떻게 되나요?</summary>
+        <div class="a"><p>퇴직으로 근로관계가 끝나면 남은 연차는 수당으로 정산됩니다. 퇴직연도에 발생한 연차의 청구권은 근로관계가 끝난 다음 날 생기고, 사용자는 퇴직일부터 14일 이내에 지급해야 합니다(근로기준법 제36조). 사용촉진 뒤 지정된 휴가일 전에 퇴직했다면 촉진으로 보상 의무가 면제되지 않습니다.</p></div>
+      </details>
+      <details>
+        <summary>1년 미만 근로자는 연차가 몇 개인가요?</summary>
+        <div class="a"><p>1개월 개근할 때마다 1일, 최대 11일입니다(근로기준법 제60조 제2항). 이 연차는 최초 1년의 근로가 끝날 때까지 써야 하고 그 뒤에는 소멸합니다(제7항). 1년을 채운 다음 날부터는 15일의 연차가 새로 생깁니다.</p></div>
+      </details>
+      <details>
+        <summary>5인 미만 사업장에서도 연차수당을 받나요?</summary>
+        <div class="a"><p>근로기준법 제60조는 상시 5명 이상 사업장(4주 평균 주 소정근로시간 15시간 이상)에 적용됩니다. 5인 미만 사업장은 법정 연차 의무가 없고 근로계약·취업규칙에 정한 대로 따릅니다. 법보다 많이 주는 것은 가능하므로 회사 규정을 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>연차는 다음 해로 이월할 수 있나요?</summary>
+        <div class="a"><p>노동관계법에 별도 규정은 없습니다. 취업규칙이나 노사 합의로 이월하기로 했다면 그 기한까지 사용할 수 있고, 합의한 기한이 지난 뒤에도 못 썼다면 연차수당을 청구할 수 있습니다. 회사가 일방적으로 이월 기한을 늘리거나 줄일 수는 없습니다.</p></div>
+      </details>
+      <details>
+        <summary>연차수당을 못 받으면 언제까지 청구할 수 있나요?</summary>
+        <div class="a"><p>임금채권 소멸시효는 3년입니다(근로기준법 제49조). 연차수당 청구권이 발생한 날, 즉 연차 청구권이 소멸한 다음 날부터 3년 안에 청구해야 합니다. 고용노동부 상담센터(1350)나 사업장을 관할하는 지방고용노동관서에 진정을 낼 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>2027년 6월부터 연차를 시간 단위로 쓸 수 있나요?</summary>
+        <div class="a"><p>2026년 6월 9일 개정된 근로기준법(법률 제21784호)이 대통령령으로 정하는 시간 단위와 일수 범위에서 연차를 나누어 청구할 수 있게 했고, 이 조항은 2027년 6월 10일부터 시행됩니다(제60조 제5항). 고용노동부는 시행령 입법예고에서 반일 단위·연 5일 한도를 제시했습니다. 시행 전에는 취업규칙에 정한 대로 씁니다.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= RELATED ================= -->
+  <section id="related" aria-labelledby="rel-h">
+    <h2 id="rel-h">이것도 같이 확인하세요</h2>
+    <div class="grid">
+
+      <a class="card" href="./annual-leave.html">
+        <span class="tag">Calculator</span>
+        <h3>연차 발생일수 · 연차수당 계산기</h3>
+        <p>입사일과 기준일을 넣으면 근로기준법 제60조대로 발생 연차(최대 25일)와 미사용 연차, 통상임금 기준 연차수당을 계산합니다. 반차·반반차도 소수로 넣을 수 있습니다.</p>
+        <div class="status live">바로 사용</div>
+      </a>
+
+      <a class="card" href="./severance-pay.html">
+        <span class="tag">Calculator</span>
+        <h3>퇴직금 · 퇴직소득세 계산기</h3>
+        <p>연말·연초 퇴사를 앞두고 있다면 퇴직금과 세후 실수령액을 함께 확인하세요. 연차수당은 퇴직금과 별도로 정산됩니다.</p>
+        <div class="status live">바로 사용</div>
+      </a>
+
+      <a class="card" href="./unemployment-benefit.html">
+        <span class="tag">Calculator</span>
+        <h3>실업급여 · 구직급여 계산기</h3>
+        <p>퇴사 후 받을 수 있는 1일 구직급여와 소정급여일수(120~270일), 조기재취업수당을 계산합니다.</p>
+        <div class="status live">바로 사용</div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section id="ref" aria-labelledby="ref-h">
+    <h2 id="ref-h">근거 자료와 확인 기준</h2>
+    <ul class="src">
+      <li>근로기준법(시행 2026. 12. 10., 법률 제21784호) 제60조 — ① 1년간 80% 이상 출근 시 15일, ② 1년 미만·80% 미만은 1개월 개근 시 1일, ④ 3년 이상 2년마다 1일 가산(최대 25일), ⑤ 통상임금 또는 평균임금, ⑥ 출근으로 보는 기간, ⑦ 1년간 행사하지 않으면 소멸(사용자 귀책사유 예외). <a href="https://www.law.go.kr/법령/근로기준법">https://www.law.go.kr/법령/근로기준법</a></li>
+      <li>근로기준법 제61조 — 연차 유급휴가의 사용 촉진(6개월 전 10일 이내 1차 서면 촉구 → 2개월 전까지 2차 서면 통보, 1년 미만은 3개월 전 1차 → 1개월 전 2차). 제49조(임금의 시효 3년), 제36조(퇴직 14일 이내 금품 청산), 제11조·제18조 제3항(적용 범위).</li>
+      <li>근로기준법 시행령(시행 2026. 12. 8., 대통령령 제36906호) 제6조 — 통상임금의 정의와 산정(월급 금액은 월 통상임금 산정 기준시간 수로 나눈 금액, 일급은 시간급 × 1일 소정근로시간). <a href="https://www.law.go.kr/법령/근로기준법시행령">https://www.law.go.kr/법령/근로기준법시행령</a></li>
+      <li>고용노동부 빠른인터넷상담 — 연차유급휴가 미사용수당은 연차휴가권이 소멸된 날의 다음 날 발생(대법원 1995. 6. 30. 선고 94다47155), 별도 정함이 없으면 통상임금, 휴가청구권이 있는 마지막 달의 통상임금 기준(근로개선정책과-4218, 2013. 7. 19.), 퇴직 시 퇴직일부터 14일 이내 지급, 소멸시효 3년. <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202409020515593100551">상담 1</a> · <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202411110906552120065">상담 2</a></li>
+      <li>고용노동부 1350 상담 — 사용촉진은 법에 정한 기간(소멸 6개월 전·2개월 전)에 서면으로 해야 효력이 있고, 절차를 지키지 않으면 보상 의무가 면제되지 않음. 지정 휴가일 전에 퇴직한 경우에도 보상 의무가 면제됐다고 보기 어려움(2026. 10. 8. 답변). <a href="https://1350.moel.go.kr/rtmview.do?id=1000269430">https://1350.moel.go.kr/rtmview.do?id=1000269430</a></li>
+      <li>고용노동부 「`25년 근로감독 주요 사례 해설」(2025. 11. 3.) — 회계연도 기준 사용촉진 예시(7. 5. 1차, 10. 30. 2차), 구두 1차 촉구 뒤 2차 서면 통보만으로는 보상 의무가 면제되지 않는 사례, 2024. 12. 19. 대법원 판결에 따른 통상임금 판단기준(고정성 제외).</li>
+      <li>고용노동부 카드뉴스 「사업주, 근로자 모두가 알아두면 좋을 연차유급휴가 사용촉진」(2024. 10. 25., 대한민국 정책브리핑) — 서면이 아니면 인정되지 않음, 1차 촉구 없이 2차만 하는 것은 불가, 지정 휴가일에 출근해 회사가 묵인하면 휴가근로수당 지급. <a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148935246">https://www.korea.kr/multi/visualNewsView.do?newsId=148935246</a></li>
+      <li>국가법령정보센터 중앙부처 1차 해석(고용노동부 근기 68207-620 등) — 회계연도 기준 연차 부여 시 입사 연도 근속기간 비례 부여, 퇴직 시 입사일 기준 산정액에 미달하면 차액 정산. <a href="https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=314792&mode=2&ofiClsCd=350101">해석 보기</a></li>
+      <li>2026년 6월 9일 개정 근로기준법(법률 제21784호, 2027년 6월 10일 시행) — 제60조 제5항 연차의 시간 단위 분할 청구 신설, 제9항 연차 청구·사용을 이유로 한 불이익 처우 금지.</li>
+      <li>소득세법 제20조 제1항 제1호(근로소득), 제134조 제1항(근로소득 간이세액표 원천징수). <a href="https://www.law.go.kr/법령/소득세법">https://www.law.go.kr/법령/소득세법</a></li>
+    </ul>
+    <p class="small">최종 확인일: 2026년 12월 20일.</p>
+
+    <div class="box soft">
+      <strong>면책</strong>
+      <p>이 페이지는 일반적인 정보 제공을 위한 정리이며 법률 자문이 아닙니다. 실제 연차 일수와 연차수당은 취업규칙·단체협약·근로계약, 출근율, 회계연도 운영 방식, 통상임금 범위, 사용촉진 여부에 따라 달라집니다. 지급 여부나 금액에 다툼이 있으면 고용노동부 상담센터(1350), 고용노동부 빠른인터넷상담, 사업장을 관할하는 지방고용노동관서 또는 공인노무사에게 확인하세요.</p>
+    </div>
+
+    <p class="small">같은 주제의 계산기: <a href="./annual-leave.html">연차 발생일수 · 연차수당 계산기</a> · <a href="./severance-pay.html">퇴직금 · 퇴직소득세 계산기</a> · <a href="./unemployment-benefit.html">실업급여 계산기</a><br>다른 가이드·툴: <a href="./guide-freelancer-2027.html">2027 프리랜서 원천징수 가이드</a> · <a href="./freelancer-tax.html">프리랜서 원천징수 계산기</a> · <a href="./vat-calculator.html">부가세 신고 도우미</a> · <a href="./seller-margin.html">셀러 마진 비교기</a> · <a href="./youtube-revenue.html">유튜브 수익 계산기</a> · <a href="./loan-interest.html">대출 이자 비교기</a> · <a href="./id-photo.html">증명사진 규격</a> · <a href="./image-compressor.html">이미지 압축</a> · <a href="./index.html">툴 목록</a> · <a href="./contact.html">문의·오류 제보</a></p>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> JY Web Tools · 운영 JYPLAYGAME</span>
+    <nav aria-label="하단 메뉴">
+      <a href="./index.html">툴 목록</a>
+      <a href="./freelancer-tax.html">원천징수</a>
+      <a href="./seller-margin.html">마진 비교</a>
+      <a href="./vat-calculator.html">부가세</a>
+      <a href="./guide-freelancer-2027.html">2027 가이드</a>
+      <a href="./youtube-revenue.html">유튜브 수익</a>
+      <a href="./id-photo.html">증명사진</a>
+      <a href="./severance-pay.html">퇴직금</a>
+      <a href="./annual-leave.html">연차수당</a>
+      <a href="./annual-leave-guide.html">연차 가이드</a>
+      <a href="./unemployment-benefit.html">실업급여</a>
+      <a href="./loan-interest.html">대출이자</a>
+      <a href="./image-compressor.html">이미지 압축</a>
+      <a href="./about.html">소개</a>
+      <a href="./terms.html">이용약관</a>
+      <a href="./privacy.html">개인정보</a>
+      <a href="./contact.html">문의</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "연말에 남은 연차, 소멸 전에 연차수당으로 정산받는 방법 — 연차 소멸·연차수당 정산 가이드 & 체크리스트 (2026년 12월 기준)",
+  "description": "12월 31일까지 쓰지 못한 연차의 소멸 시점과 연차수당 계산법, 회계연도·입사일 기준 소멸일, 근로기준법 제61조 사용촉진 요건, 12단계 체크리스트와 FAQ.",
+  "url": "https://tools.jyplaygame.com/annual-leave-guide.html",
+  "mainEntityOfPage": "https://tools.jyplaygame.com/annual-leave-guide.html",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "author": { "@type": "Organization", "name": "JYPLAYGAME", "url": "https://tools.jyplaygame.com/" },
+  "publisher": { "@type": "Organization", "name": "JYPLAYGAME", "url": "https://tools.jyplaygame.com/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "JY Web Tools", "item": "https://tools.jyplaygame.com/" },
+    { "@type": "ListItem", "position": 2, "name": "연차 소멸·연차수당 정산 가이드", "item": "https://tools.jyplaygame.com/annual-leave-guide.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "12월 31일까지 못 쓴 연차는 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "근로기준법 제60조 제7항에 따라 연차는 1년간 행사하지 않으면 소멸합니다. 다만 회사가 같은 법 제61조의 사용촉진을 서면으로 적법하게 마쳤다면 수당을 줄 의무가 없고, 사용자의 귀책사유로 쓰지 못했다면 소멸하지 않습니다. 촉진을 하지 않았다면 못 쓴 일수만큼 연차수당을 청구할 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "회계연도 기준과 입사일 기준은 어떻게 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "법 원칙은 입사일 기준입니다. 취업규칙으로 회계연도(1월 1일~12월 31일) 기준을 택할 수 있지만 근로자에게 불리하지 않아야 합니다. 회계연도 기준이면 12월 31일까지 쓴 연차가 1월 1일 소멸하고, 입사일 기준이면 입사 기념일 전날까지 사용하며 기념일에 소멸합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "연차수당은 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "미사용 연차 일수 × 1일 통상임금입니다. 1일 통상임금은 월 통상임금을 209시간으로 나눈 시급에 하루 소정근로시간 8시간을 곱해 구합니다. 월 통상임금이 300만원이면 1일 통상임금은 약 114,833원이고, 5일이면 약 574,163원입니다. 취업규칙에 평균임금으로 정했다면 달라질 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "연차수당도 세금을 떼나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 연차수당은 근로를 제공한 대가로 받는 수당이어서 근로소득으로 과세됩니다(소득세법 제20조 제1항 제1호). 지급하는 달의 급여에 합산해 근로소득 간이세액표로 원천징수하고 다음 연도 연말정산에서 정산합니다. 위 계산기의 금액은 세전 금액입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "회사가 연차 사용촉진을 했다는데 수당이 정말 없나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "근로기준법 제61조의 절차를 모두 지킨 경우에만 보상 의무가 면제됩니다. 소멸 6개월 전을 기준으로 10일 이내의 1차 서면 촉구와, 통보가 없을 때 소멸 2개월 전까지의 2차 서면 통보가 모두 있어야 합니다. 구두·문자·사내 공지로만 했거나 기한을 넘겼다면 수당을 지급해야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "퇴사하면 남은 연차는 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "퇴직으로 근로관계가 끝나면 남은 연차는 수당으로 정산됩니다. 퇴직연도에 발생한 연차의 청구권은 근로관계가 끝난 다음 날 생기고, 사용자는 퇴직일부터 14일 이내에 지급해야 합니다(근로기준법 제36조). 사용촉진 뒤 지정된 휴가일 전에 퇴직했다면 촉진으로 보상 의무가 면제되지 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "1년 미만 근로자는 연차가 몇 개인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "1개월 개근할 때마다 1일, 최대 11일입니다(근로기준법 제60조 제2항). 이 연차는 최초 1년의 근로가 끝날 때까지 써야 하고 그 뒤에는 소멸합니다(제7항). 1년을 채운 다음 날부터는 15일의 연차가 새로 생깁니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "5인 미만 사업장에서도 연차수당을 받나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "근로기준법 제60조는 상시 5명 이상 사업장(4주 평균 주 소정근로시간 15시간 이상)에 적용됩니다. 5인 미만 사업장은 법정 연차 의무가 없고 근로계약·취업규칙에 정한 대로 따릅니다. 법보다 많이 주는 것은 가능하므로 회사 규정을 확인하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "연차는 다음 해로 이월할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "노동관계법에 별도 규정은 없습니다. 취업규칙이나 노사 합의로 이월하기로 했다면 그 기한까지 사용할 수 있고, 합의한 기한이 지난 뒤에도 못 썼다면 연차수당을 청구할 수 있습니다. 회사가 일방적으로 이월 기한을 늘리거나 줄일 수는 없습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "연차수당을 못 받으면 언제까지 청구할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "임금채권 소멸시효는 3년입니다(근로기준법 제49조). 연차수당 청구권이 발생한 날, 즉 연차 청구권이 소멸한 다음 날부터 3년 안에 청구해야 합니다. 고용노동부 상담센터(1350)나 사업장을 관할하는 지방고용노동관서에 진정을 낼 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년 6월부터 연차를 시간 단위로 쓸 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 6월 9일 개정된 근로기준법(법률 제21784호)이 대통령령으로 정하는 시간 단위와 일수 범위에서 연차를 나누어 청구할 수 있게 했고, 이 조항은 2027년 6월 10일부터 시행됩니다(제60조 제5항). 고용노동부는 시행령 입법예고에서 반일 단위·연 5일 한도를 제시했습니다. 시행 전에는 취업규칙에 정한 대로 씁니다." }
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var nf = new Intl.NumberFormat("ko-KR");
+  var DAY = 86400000;
+  function digits(v){ return String(v).replace(/[^0-9]/g, ""); }
+  function num(v){ var n = Number(String(v).replace(/[^0-9.]/g, "")); return isFinite(n) ? n : 0; }
+  function won(n){ return nf.format(Math.round(n)) + "원"; }
+  function pad2(n){ return String(n).padStart(2, "0"); }
+  function isoDate(d){ return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  var WDAY = ["일", "월", "화", "수", "목", "금", "토"];
+  function fmtDate(d){ return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + WDAY[d.getDay()] + ")"; }
+  function startOfDay(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function parseDate(v){
+    if (!v) return null;
+    var p = v.split("-");
+    if (p.length !== 3) return null;
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function addDays(a, b){ return Math.round((b.getTime() - a.getTime()) / DAY); }
+
+  /* ---------- ① 소멸일 계산 ---------- */
+  var ddMode = document.getElementById("dd-mode");
+  var ddJoinField = document.getElementById("dd-join-field");
+  var ddJoin = document.getElementById("dd-join");
+  var ddOut = document.getElementById("dd-out");
+
+  function renderDD(){
+    var today = startOfDay(new Date());
+    var mode = ddMode.value;
+    ddJoinField.hidden = (mode !== "anniversary");
+
+    if (mode === "fiscal"){
+      var expiry = new Date(today.getFullYear() + 1, 0, 1);
+      var left = addDays(today, expiry);
+      ddOut.innerHTML =
+        '<p style="font-weight:600">오늘 ' + fmtDate(today) + ' · 회계연도 기준</p>' +
+        '<p>이번 연차 사용기간: ' + today.getFullYear() + '. 1. 1. ~ ' + today.getFullYear() + '. 12. 31.</p>' +
+        '<p>소멸일 <span class="big">' + fmtDate(expiry) + '</span></p>' +
+        '<p>' + (left === 0 ? '<span class="n">오늘이 소멸일</span>' : '소멸까지 <span class="n">D-' + left + '</span> (' + left + '일 남음)') + '</p>';
+      return;
+    }
+
+    var join = parseDate(ddJoin.value);
+    if (!join){
+      ddOut.innerHTML = '<p>입사일을 입력하면 소멸일을 계산합니다.</p>';
+      return;
+    }
+    if (join.getTime() > today.getTime()){
+      ddOut.innerHTML = '<p>입사일이 오늘보다 뒤입니다. 날짜를 확인하세요.</p>';
+      return;
+    }
+    var y = today.getFullYear();
+    function anniversary(year){
+      var last = new Date(year, join.getMonth() + 1, 0).getDate();
+      return new Date(year, join.getMonth(), Math.min(join.getDate(), last));
+    }
+    var expiry2 = anniversary(y);
+    if (expiry2.getTime() < today.getTime()) expiry2 = anniversary(y + 1);
+    var left2 = addDays(today, expiry2);
+    // 소멸일 하루 전날까지 사용 가능
+    var lastUse = new Date(expiry2.getTime() - DAY);
+    var months = (today.getFullYear() - join.getFullYear()) * 12 + (today.getMonth() - join.getMonth());
+    if (today.getDate() < join.getDate()) months -= 1;
+    var years = Math.floor(months / 12);
+    var restM = months % 12;
+    var tenure = years > 0 ? (years + "년 " + (restM > 0 ? restM + "개월" : "")) : (Math.max(0, months) + "개월");
+    ddOut.innerHTML =
+      '<p style="font-weight:600">오늘 ' + fmtDate(today) + ' · 입사일 기준 (입사 ' + join.getFullYear() + '. ' + (join.getMonth() + 1) + '. ' + join.getDate() + ', 근속 ' + tenure + ')</p>' +
+      '<p>이번 연차는 <strong>' + fmtDate(lastUse) + '</strong>까지 사용</p>' +
+      '<p>소멸일 <span class="big">' + fmtDate(expiry2) + '</span></p>' +
+      '<p>' + (left2 === 0 ? '<span class="n">오늘이 소멸일</span>' : '소멸까지 <span class="n">D-' + left2 + '</span> (' + left2 + '일 남음)') + '</p>';
+  }
+  ddMode.addEventListener("change", renderDD);
+  ddJoin.addEventListener("change", renderDD);
+  ddJoin.addEventListener("input", renderDD);
+
+  /* ---------- ③ 연차수당 계산 ---------- */
+  var payMonthly = document.getElementById("pay-monthly");
+  var payUnused = document.getElementById("pay-unused");
+  var payOut = document.getElementById("pay-out");
+
+  function renderPay(){
+    var raw = digits(payMonthly.value).slice(0, 12);
+    if (raw !== digits(payMonthly.value)) payMonthly.value = raw ? nf.format(Number(raw)) : "";
+    var monthly = Number(raw || 0);
+    var unused = Math.max(0, num(payUnused.value));
+    var hourly = monthly / 209;
+    var daily = hourly * 8;
+    var total = daily * unused;
+    payOut.innerHTML =
+      '<p>1일 통상임금 (월 통상임금 ÷ 209 × 8시간) <span class="n">' + won(daily) + '</span></p>' +
+      '<p>미사용 ' + (Math.round(unused * 100) / 100) + '일 × 1일 통상임금 → 연차수당(세전) <span class="n">' + won(total) + '</span></p>' +
+      '<p style="font-weight:500">월 통상임금 ' + won(monthly) + ' · 통상시급 ' + won(hourly) + '. 회사가 적법한 사용촉진(제61조)을 했다면 수당 지급 의무가 없습니다.</p>';
+  }
+  payMonthly.addEventListener("input", renderPay);
+  payUnused.addEventListener("input", renderPay);
+  document.querySelectorAll("[data-pay-month]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      payMonthly.value = nf.format(Number(btn.getAttribute("data-pay-month")));
+      renderPay();
+    });
+  });
+
+  /* ---------- ⑤ 체크리스트 (이 브라우저에만 저장) ---------- */
+  var KEY = "jy-guide-annual-leave-checklist";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".clist input[type=checkbox]"));
+  var countEl = document.getElementById("cl-count");
+  var fillEl = document.getElementById("cl-fill");
+  var noteEl = document.getElementById("cl-note");
+
+  function load(){
+    try {
+      var saved = JSON.parse(localStorage.getItem(KEY) || "[]");
+      if (Array.isArray(saved)){
+        boxes.forEach(function(b){
+          if (saved.indexOf(b.getAttribute("data-cl")) !== -1) b.checked = true;
+        });
+      }
+    } catch(e){ noteEl.textContent = "이 브라우저에서는 저장이 되지 않아 새로고침하면 초기화됩니다."; }
+  }
+  function save(){
+    try {
+      var ids = boxes.filter(function(b){ return b.checked; })
+                     .map(function(b){ return b.getAttribute("data-cl"); });
+      localStorage.setItem(KEY, JSON.stringify(ids));
+    } catch(e){ noteEl.textContent = "이 브라우저에서는 저장이 되지 않습니다."; }
+  }
+  function update(){
+    var done = 0;
+    boxes.forEach(function(b){
+      if (b.checked) done++;
+      var wrap = b.closest ? b.closest(".check") : b.parentNode;
+      if (wrap && wrap.classList) wrap.classList.toggle("done", b.checked);
+    });
+    countEl.textContent = done + " / " + boxes.length + " 완료";
+    fillEl.style.width = (boxes.length ? (done / boxes.length * 100) : 0) + "%";
+  }
+  boxes.forEach(function(b){
+    b.addEventListener("change", function(){ update(); save(); });
+  });
+  document.getElementById("cl-reset").addEventListener("click", function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    update(); save();
+  });
+
+  load(); update();
+  renderDD(); renderPay();
+})();
+</script>
+
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7432d4168b6b4215b73224b7d3a100c7"}'></script>
+</body>
+</html>
