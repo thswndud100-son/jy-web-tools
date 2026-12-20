@@ -45,6 +45,7 @@
 ├─ en/shorts-safe-zone.html # TikTok·Shorts·Reels 세이프존 체커 + 1080×1920 오버레이 PNG
 ├─ en/passport-photo-4x6.html # 4×6 여권·비자 사진 인화 시트 (300 DPI)
 ├─ en/safe-zone-dimensions.html # 영문 가이드: 세이프존 치수 2026 · 배율 계산기 · 12단계 체크리스트
+├─ en/cvs-walgreens-passport-photo-print.html # 영문 가이드: CVS·Walgreens 4×6 여권사진 인화 (2026 가격·절감 계산기·12단계 체크리스트)
 ├─ robots.txt
 └─ sitemap.xml
 ```
@@ -105,6 +106,7 @@ GitHub Pages 프로젝트 사이트는 `/jy-web-tools/` 하위 경로에서 열�
 | E2 | en/shorts-safe-zone.html | TikTok·Shorts·Reels 세이프존 체커 + 투명 1080×1920 오버레이 PNG | TikTok·Google Ads Help·Meta Ads Guide, 2026-12 확인 |
 | E3 | en/passport-photo-4x6.html | US 2×2 in·35×45 mm·캐나다 50×70 mm 4×6 인화 시트 (300 DPI) | 각국 공식 여권 사진 규격 |
 | E4 | en/safe-zone-dimensions.html | 영문 가이드: 세이프존 치수 2026 · 배율 계산기 · 12단계 체크리스트 | TikTok·Google Ads Help·Meta Ads Guide, 2026-12 읽음 |
+| E5 | en/cvs-walgreens-passport-photo-print.html | 영문 가이드: CVS·Walgreens·Walmart 4×6 여권사진 인화 가이드 (가격 비교·키오스크 설정·측정·절감 계산기·12단계 체크리스트) | 각 체인 공식 포토 페이지·미 국무부·USCIS, 2026-12 확인 |
 
 ## 참고: 1호 툴의 법령 상태
 
