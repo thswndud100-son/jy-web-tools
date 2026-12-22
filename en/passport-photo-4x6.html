@@ -204,8 +204,8 @@
     </div>
 
     <div class="box warn">
-      <strong>Do not buy the "$16.99 passport photo" service</strong>
-      <p>The same kiosk sells a passport photo package for roughly $15–17 and a standard 4 × 6 print for under a dollar. The package adds a clerk with scissors and a template — the paper and the print are the same. Order the plain 4 × 6, print this sheet at 100%, and cut it yourself. This tool is not affiliated with CVS, Walgreens or Walmart. Prices vary by store and by city, so check the total before you pay.</p>
+      <strong>Do not buy the in-store passport photo service</strong>
+      <p>The same kiosk sells a passport photo service for $17.99 at CVS, $16.99 at Walgreens and $7.64 at Walmart for two prints (December 2026), while a standard 4 × 6 print costs $0.18–$0.42. The service adds a clerk with a camera, a template and scissors — the paper and the print are the same. Order the plain 4 × 6, print this sheet at 100%, and cut it yourself. This tool is not affiliated with CVS, Walgreens or Walmart. Prices vary by store and by city, so check the total before you pay.</p>
     </div>
 
     <div class="box soft">
@@ -241,6 +241,11 @@
 
     <h3>Why the file needs a 300 DPI tag</h3>
     <p>A JPEG has no size in inches, only pixels. It carries a density value in its JFIF header (an APP0 segment) that tells the printer how many pixels belong to an inch; without it, the printer assumes 72 or 96 and prints your 1800-pixel sheet at 25 inches wide. Canvas output from a browser usually leaves that value unset, so this tool writes <strong>300 × 300 dpi, unit = inch</strong> into the JPEG itself, and a 11811 pixels-per-metre <code>pHYs</code> chunk into the PNG. That is why the download opens at 4 × 6 inches in a kiosk or a print dialog instead of half a page.</p>
+
+    <div class="box soft">
+      <strong>Passport photo size by country (2027)</strong>
+      <p>A quick checker with the official size, head height, background and glasses rules for the US, Canada, UK, EU/Schengen, Australia, Japan, Korea, India and China — <a href="./passport-photo-size-by-country.html">open the country size guide</a>.</p>
+    </div>
   </section>
 
   <section id="caveats">
@@ -271,7 +276,7 @@
 
       <details>
         <summary>Why should I not buy the store's passport photo service?</summary>
-        <div class="a"><p>Because it is the same 4 × 6 print. The stores charge roughly $15–17 for a passport photo package and under a dollar for a standard 4 × 6 print from the same kiosk. The package includes a clerk, a template and scissors. If your photo is already correct, the plain print plus a pair of scissors gives you the same six photos for a fraction of the cost — and you keep the extra copies.</p></div>
+        <div class="a"><p>Because it is the same 4 × 6 print. The counter service costs $17.99 at CVS, $16.99 at Walgreens and $7.64 at Walmart for two prints (December 2026), while a standard 4 × 6 print from the same kiosk costs $0.18–$0.42. The service includes a clerk, a template and scissors. If your photo is already correct, the plain print plus a pair of scissors gives you the same six photos for a fraction of the cost — and you keep the extra copies.</p></div>
       </details>
 
       <details>
@@ -310,6 +315,12 @@
   <section id="related">
     <h2>Related</h2>
     <div class="grid">
+      <a class="card" href="./passport-photo-size-by-country.html">
+        <span class="tag">Guide</span>
+        <h3>Passport Photo Size by Country (2027)</h3>
+        <p>US 2 × 2 in, Canada 50 × 70 mm, UK/EU 35 × 45 mm and more — a quick checker with head height, background and glasses rules for nine countries, with official sources.</p>
+        <div class="status live">Open guide</div>
+      </a>
       <a class="card" href="./cvs-walgreens-passport-photo-print.html">
         <span class="tag">Guide</span>
         <h3>CVS &amp; Walgreens 4×6 Passport Photo Print Guide</h3>
@@ -392,7 +403,7 @@
   "mainEntity": [
     { "@type": "Question", "name": "Is the JPEG really 300 DPI, or just 1800 pixels wide?", "acceptedAnswer": { "@type": "Answer", "text": "Both. The pixels are 1800 × 1200, and the file's JFIF header says 300 dots per inch with the unit set to inches. Some online generators only resize the canvas and leave the header alone, so the file says 72 dpi and prints four times too large." } },
     { "@type": "Question", "name": "Can I use my phone photo?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, if it is sharp and large enough. A modern phone photo is far more than 600 × 600 px. What usually fails is the lighting: a phone flash leaves a hard shadow behind the head, and portrait-mode background blur can leave the edges of the face soft." } },
-    { "@type": "Question", "name": "Why should I not buy the store's passport photo service?", "acceptedAnswer": { "@type": "Answer", "text": "Because it is the same 4 × 6 print. The stores charge roughly $15–17 for a passport photo package and under a dollar for a standard 4 × 6 print from the same kiosk. If your photo is already correct, the plain print plus scissors gives you the same six photos for a fraction of the cost." } },
+    { "@type": "Question", "name": "Why should I not buy the store's passport photo service?", "acceptedAnswer": { "@type": "Answer", "text": "Because it is the same 4 × 6 print. The counter service costs $17.99 at CVS, $16.99 at Walgreens and $7.64 at Walmart for two prints (December 2026), while a standard 4 × 6 print from the same kiosk costs $0.18–$0.42. If your photo is already correct, the plain print plus scissors gives you the same six photos for a fraction of the cost." } },
     { "@type": "Question", "name": "Which layout should I choose?", "acceptedAnswer": { "@type": "Answer", "text": "Six-up for 2 × 2 photos when you can cut accurately. Four-up when the kiosk might crop, because it leaves 300 px (1 inch) of white on each side. Two-up when you want the safest print or only need a couple of photos." } },
     { "@type": "Question", "name": "What are the dashed lines and the corner marks?", "acceptedAnswer": { "@type": "Answer", "text": "The dashed lines are cut guides between photos. The corner marks show where a cut should start and stop when there is a white margin. Cut along the lines with scissors or a paper trimmer." } },
     { "@type": "Question", "name": "What is the scale check for?", "acceptedAnswer": { "@type": "Answer", "text": "Printers and kiosks sometimes scale an image by a few percent. The badge in the corner contains a bar that is exactly one inch (25.4 mm) and another that is exactly 10 mm at 300 DPI. Print one sheet, measure them with a ruler, and only print more if they match." } },
