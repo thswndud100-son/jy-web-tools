@@ -130,10 +130,11 @@
           <div class="field" style="margin-top:16px">
             <label for="preset">Photo size</label>
             <select id="preset">
-              <option value="us2x2">US / India passport — 2 × 2 in (51 × 51 mm)</option>
+              <option value="us2x2">US passport — 2 × 2 in (51 × 51 mm)</option>
               <option value="mm3545">Schengen / UK / Korea / Japan — 35 × 45 mm</option>
               <option value="ca5070">Canada passport / PR — 50 × 70 mm</option>
             </select>
+            <p class="hint" id="presetNote"><strong>India:</strong> its embassy specification also uses 2 × 2 in (51 × 51 mm), but the 25–35 mm head guide is the U.S. rule and does <strong>not</strong> match India's. The embassy spec says the face is 70–80% of the photo (about 36–41 mm), and the Passport Seva online upload guideline is 630 × 810 px with the face at 80–85% and glasses taken off. Use this preset for India's 51 × 51 mm print size only — see the <a href="./passport-photo-size-by-country.html#sizes">country size guide</a>.</p>
           </div>
 
           <div class="field">
@@ -165,8 +166,8 @@
   <section id="how">
     <h2>How to use it</h2>
     <div class="steps">
-      <div class="step"><b>Step 1</b><h3>Choose the size</h3><p>2 × 2 in for the US and India, 35 × 45 mm for the Schengen area, the UK, Korea and Japan, 50 × 70 mm for Canada.</p></div>
-      <div class="step"><b>Step 2</b><h3>Fit the head</h3><p>Drag and zoom so the crown and chin sit between the dashed lines. The guide follows your country's head-height range, for example 25–35 mm on a US 2 × 2.</p></div>
+      <div class="step"><b>Step 1</b><h3>Choose the size</h3><p>2 × 2 in for the US (India's embassy specification uses the same size but a different head rule), 35 × 45 mm for the Schengen area, the UK, Korea and Japan, 50 × 70 mm for Canada.</p></div>
+      <div class="step"><b>Step 2</b><h3>Fit the head</h3><p>Drag and zoom so the crown and chin sit between the dashed lines. The guide follows the selected size's head-height range, for example 25–35 mm on a US 2 × 2. Do not use that guide for India: the embassy specification measures the face as 70–80% of the photo (about 36–41 mm), and the online upload guideline is 630 × 810 px with the face at 80–85%.</p></div>
       <div class="step"><b>Step 3</b><h3>Pick a layout</h3><p>Six, four or two copies per sheet. The 2-up layout leaves a wide white margin, which survives a kiosk's automatic cropping.</p></div>
       <div class="step"><b>Step 4</b><h3>Download and print</h3><p>Download the 300 DPI JPEG, then order a standard 4 × 6 print. Do not buy the store's "passport photo" service — it is the same print at many times the price.</p></div>
     </div>
@@ -228,7 +229,8 @@
           <tr><th>Where</th><th>Photo size</th><th>Pixels at 300 DPI</th><th>Head, chin to crown</th><th>Sheet layout</th></tr>
         </thead>
         <tbody>
-          <tr><td>US, India</td><td class="num">2 × 2 in<br>51 × 51 mm</td><td class="num">600 × 600</td><td class="num">1 – 1 3⁄8 in<br>25 – 35 mm</td><td>6-up (3 × 2), 4-up, 2-up</td></tr>
+          <tr><td>US</td><td class="num">2 × 2 in<br>51 × 51 mm</td><td class="num">600 × 600</td><td class="num">1 – 1 3⁄8 in<br>25 – 35 mm</td><td>6-up (3 × 2), 4-up, 2-up</td></tr>
+          <tr><td>India (embassy specification)</td><td class="num">2 × 2 in<br>51 × 51 mm</td><td class="num">600 × 600</td><td class="num">Face 70 – 80% of photo<br>≈ 36 – 41 mm</td><td>Print size only — the 25–35 mm head guide is U.S. and does not apply</td></tr>
           <tr><td>Schengen area, EU</td><td class="num">35 × 45 mm<br>1.38 × 1.77 in</td><td class="num">413 × 531</td><td class="num">32 – 36 mm<br>70 – 80% of height</td><td>8-up (4 × 2)</td></tr>
           <tr><td>United Kingdom</td><td class="num">35 × 45 mm</td><td class="num">413 × 531</td><td class="num">29 – 34 mm</td><td>8-up (4 × 2)</td></tr>
           <tr><td>Korea, Japan</td><td class="num">35 × 45 mm</td><td class="num">413 × 531</td><td class="num">32 – 36 mm (Korea)<br>about 34 mm (Japan)</td><td>8-up (4 × 2)</td></tr>
@@ -238,6 +240,7 @@
     </div>
     <p class="scroll-hint">On a narrow screen, swipe the table sideways.</p>
     <p>Pixels are millimetres ÷ 25.4 × 300, rounded to the nearest pixel: 35 mm is 413.4 px, so 413 px. A 4 × 6 inch sheet at 300 DPI is 1800 × 1200 px in landscape, or 1200 × 1800 px in portrait — the same piece of paper.</p>
+    <p class="fact"><strong>India has a second rule for online upload:</strong> Passport Seva's ICAO-compliant photograph guidelines ask for a 630 × 810 px digital photo with a white background, the face at 80–85% of the photograph and glasses taken off. That is a digital upload, not a 4 × 6 print sheet. See the <a href="./passport-photo-size-by-country.html#sizes">country size guide</a> for both Indian specifications.</p>
 
     <h3>Why the file needs a 300 DPI tag</h3>
     <p>A JPEG has no size in inches, only pixels. It carries a density value in its JFIF header (an APP0 segment) that tells the printer how many pixels belong to an inch; without it, the printer assumes 72 or 96 and prints your 1800-pixel sheet at 25 inches wide. Canvas output from a browser usually leaves that value unset, so this tool writes <strong>300 × 300 dpi, unit = inch</strong> into the JPEG itself, and a 11811 pixels-per-metre <code>pHYs</code> chunk into the PNG. That is why the download opens at 4 × 6 inches in a kiosk or a print dialog instead of half a page.</p>
@@ -301,7 +304,7 @@
 
       <details>
         <summary>Do these sizes match the official requirements?</summary>
-        <div class="a"><p>The dimensions are the published ones: 2 × 2 in for the US and India, 35 × 45 mm with a 32–36 mm head for the Schengen area and Korea, 29–34 mm for the UK, and 50 × 70 mm with a 31–36 mm head for Canada. Requirements change, and some countries add rules about background colour, glasses or the age of the photo, so check the form you are filling in. If a figure here conflicts with the official page, trust the official page and tell me through the contact link so it can be corrected.</p></div>
+        <div class="a"><p>The dimensions are the published ones: 2 × 2 in for the US (India's embassy specification uses 2 × 2 in too, but with the face at 70–80% of the photo, not the U.S. 25–35 mm — its online upload guideline is 630 × 810 px with the face at 80–85%), 35 × 45 mm with a 32–36 mm head for the Schengen area and Korea, 29–34 mm for the UK, and 50 × 70 mm with a 31–36 mm head for Canada. Requirements change, and some countries add rules about background colour, glasses or the age of the photo, so check the form you are filling in. If a figure here conflicts with the official page, trust the official page and tell me through the contact link so it can be corrected.</p></div>
       </details>
 
       <details>
@@ -393,7 +396,7 @@
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "description": "Lay out 2 × 2 inch, 35 × 45 mm or 50 × 70 mm passport and visa photos on one 4 × 6 inch print at a true 300 DPI, with crop marks and a print scale check. The photo is processed in the browser and never uploaded.",
-  "featureList": "US/India 2×2, Schengen/UK/Korea/Japan 35×45 mm and Canada 50×70 mm presets, 6-up/4-up/2-up layouts, head-height guide, cut marks, 300 DPI JPEG and PNG export"
+  "featureList": "US 2×2, Schengen/UK/Korea/Japan 35×45 mm and Canada 50×70 mm presets (India uses the same 51×51 mm size but has its own face-height rule), 6-up/4-up/2-up layouts, head-height guide, cut marks, 300 DPI JPEG and PNG export"
 }
 </script>
 <script type="application/ld+json">
@@ -408,7 +411,7 @@
     { "@type": "Question", "name": "What are the dashed lines and the corner marks?", "acceptedAnswer": { "@type": "Answer", "text": "The dashed lines are cut guides between photos. The corner marks show where a cut should start and stop when there is a white margin. Cut along the lines with scissors or a paper trimmer." } },
     { "@type": "Question", "name": "What is the scale check for?", "acceptedAnswer": { "@type": "Answer", "text": "Printers and kiosks sometimes scale an image by a few percent. The badge in the corner contains a bar that is exactly one inch (25.4 mm) and another that is exactly 10 mm at 300 DPI. Print one sheet, measure them with a ruler, and only print more if they match." } },
     { "@type": "Question", "name": "Is my photo uploaded anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. The image is read by your browser, drawn on a canvas and encoded locally. There is no upload step, no account and no server that stores it. After the page has loaded it works offline." } },
-    { "@type": "Question", "name": "Do these sizes match the official requirements?", "acceptedAnswer": { "@type": "Answer", "text": "The dimensions are the published ones: 2 × 2 in for the US and India, 35 × 45 mm with a 32–36 mm head for the Schengen area and Korea, 29–34 mm for the UK, and 50 × 70 mm with a 31–36 mm head for Canada. Requirements change, so check the form you are filling in." } },
+    { "@type": "Question", "name": "Do these sizes match the official requirements?", "acceptedAnswer": { "@type": "Answer", "text": "The dimensions are the published ones: 2 × 2 in for the US (India's embassy specification uses 2 × 2 in too, but with the face at 70–80% of the photo, not the U.S. 25–35 mm — its online upload guideline is 630 × 810 px with the face at 80–85%), 35 × 45 mm with a 32–36 mm head for the Schengen area and Korea, 29–34 mm for the UK, and 50 × 70 mm with a 31–36 mm head for Canada. Requirements change, so check the form you are filling in." } },
     { "@type": "Question", "name": "Can I print two different photos on one sheet?", "acceptedAnswer": { "@type": "Answer", "text": "No. Every copy on the sheet is the same crop, which is what an application expects: the photos you submit must be identical. Make one sheet per person or per photo." } }
   ]
 }
@@ -424,8 +427,9 @@
 
   var PRESETS = {
     us2x2: {
-      label:"US / India 2 × 2 in", wmm:50.8, hmm:50.8,
-      headMM:"25–35 mm", headFrac:[0.49, 0.69],
+      label:"US 2 × 2 in", wmm:50.8, hmm:50.8,
+      headMM:"25–35 mm (U.S. rule)", headFrac:[0.49, 0.69],
+      headNote:"Not valid for India: the embassy specification measures the face as 70–80% of the photo (about 36–41 mm), and the Passport Seva online upload guideline is 630 × 810 px with the face at 80–85%.",
       layouts:[
         { id:"6up", name:"6-up (3 × 2) — full bleed", cols:3, rows:2, sheet:"landscape" },
         { id:"4up", name:"4-up (2 × 2) — 1 in margins", cols:2, rows:2, sheet:"landscape" },
@@ -722,7 +726,7 @@
 
   function updateFacts(){
     var p = preset(), L = layout(), c = cellSize(), S = sheetSize(), G = grid();
-    $("editFact").innerHTML = "Head guide: crown to chin " + p.headMM + " — the dashed lines show the middle of that range.";
+    $("editFact").innerHTML = "Head guide: crown to chin " + p.headMM + " — the dashed lines show the middle of that range." + (p.headNote ? " <span class=\"warnline\">" + p.headNote + "</span>" : "");
     if (!G){
       $("sheetFact").innerHTML = "<strong>This layout does not fit the sheet.</strong>";
       return;
