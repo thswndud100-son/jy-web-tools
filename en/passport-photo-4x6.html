@@ -259,7 +259,7 @@
     </div>
     <div class="box">
       <strong>The kiosk may still crop</strong>
-      <p>Automatic cropping trims one to three millimetres from each edge to compensate for print drift. That is harmless on the 8-up and 2-up layouts, which have white margins, but a 6-up 2 × 2 sheet fills the paper edge to edge. If your store's kiosk crops, print the 4-up or 2-up layout instead, and leave the cut marks visible until you cut.</p>
+      <p>Automatic cropping trims one to three millimetres from each edge to compensate for print drift. That is harmless on the 8-up and 2-up layouts, which have white margins all around, but a 6-up 2 × 2 sheet fills the paper edge to edge, and the 4-up 2 × 2 layout has 1 inch of white on the left and right only — none at the top and bottom — so a kiosk crop can still cut into the photos. If your store's kiosk crops, print the 2-up layout instead, and leave the cut marks visible until you cut.</p>
     </div>
   </section>
 
@@ -284,7 +284,7 @@
 
       <details>
         <summary>Which layout should I choose?</summary>
-        <div class="a"><p>Six-up for 2 × 2 photos when you want the most copies per print and can cut accurately. Four-up when the kiosk might crop — it leaves 300 px (1 inch) of white on each side. Two-up when you want the safest print of all, or when you only need a couple of photos. For 35 × 45 mm the 8-up gives eight photos with about 6 mm of margin; for 50 × 70 mm the 4-up portrait sheet is the tight one, and the 2-up landscape layout is the comfortable one.</p></div>
+        <div class="a"><p>Six-up for 2 × 2 photos when you want the most copies per print and can cut accurately. Four-up leaves 1 inch of white on the left and right but none at the top and bottom, so a kiosk crop can still cut into the photos. Two-up when you want the safest print of all, or when you only need a couple of photos. For 35 × 45 mm the 8-up gives eight photos with about 6 mm of margin; for 50 × 70 mm the 4-up portrait sheet is the tight one, and the 2-up landscape layout is the comfortable one.</p></div>
       </details>
 
       <details>
@@ -407,7 +407,7 @@
     { "@type": "Question", "name": "Is the JPEG really 300 DPI, or just 1800 pixels wide?", "acceptedAnswer": { "@type": "Answer", "text": "Both. The pixels are 1800 × 1200, and the file's JFIF header says 300 dots per inch with the unit set to inches. Some online generators only resize the canvas and leave the header alone, so the file says 72 dpi and prints four times too large." } },
     { "@type": "Question", "name": "Can I use my phone photo?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, if it is sharp and large enough. A modern phone photo is far more than 600 × 600 px. What usually fails is the lighting: a phone flash leaves a hard shadow behind the head, and portrait-mode background blur can leave the edges of the face soft." } },
     { "@type": "Question", "name": "Why should I not buy the store's passport photo service?", "acceptedAnswer": { "@type": "Answer", "text": "Because it is the same 4 × 6 print. The counter service costs $17.99 at CVS, $16.99 at Walgreens and $7.64 at Walmart for two prints (December 2026), while a standard 4 × 6 print from the same kiosk costs $0.18–$0.42. If your photo is already correct, the plain print plus scissors gives you the same six photos for a fraction of the cost." } },
-    { "@type": "Question", "name": "Which layout should I choose?", "acceptedAnswer": { "@type": "Answer", "text": "Six-up for 2 × 2 photos when you can cut accurately. Four-up when the kiosk might crop, because it leaves 300 px (1 inch) of white on each side. Two-up when you want the safest print or only need a couple of photos." } },
+    { "@type": "Question", "name": "Which layout should I choose?", "acceptedAnswer": { "@type": "Answer", "text": "Six-up for 2 × 2 photos when you can cut accurately. Four-up leaves 1 inch of white on the left and right but none at the top and bottom, so a kiosk crop can still cut into the photos. Two-up when you want the safest print or only need a couple of photos." } },
     { "@type": "Question", "name": "What are the dashed lines and the corner marks?", "acceptedAnswer": { "@type": "Answer", "text": "The dashed lines are cut guides between photos. The corner marks show where a cut should start and stop when there is a white margin. Cut along the lines with scissors or a paper trimmer." } },
     { "@type": "Question", "name": "What is the scale check for?", "acceptedAnswer": { "@type": "Answer", "text": "Printers and kiosks sometimes scale an image by a few percent. The badge in the corner contains a bar that is exactly one inch (25.4 mm) and another that is exactly 10 mm at 300 DPI. Print one sheet, measure them with a ruler, and only print more if they match." } },
     { "@type": "Question", "name": "Is my photo uploaded anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. The image is read by your browser, drawn on a canvas and encoded locally. There is no upload step, no account and no server that stores it. After the page has loaded it works offline." } },
@@ -432,7 +432,7 @@
       headNote:"Not valid for India: the embassy specification measures the face as 70–80% of the photo (about 36–41 mm), and the Passport Seva online upload guideline is 630 × 810 px with the face at 80–85%.",
       layouts:[
         { id:"6up", name:"6-up (3 × 2) — full bleed", cols:3, rows:2, sheet:"landscape" },
-        { id:"4up", name:"4-up (2 × 2) — 1 in margins", cols:2, rows:2, sheet:"landscape" },
+        { id:"4up", name:"4-up (2 × 2) — 1 in side margins only", cols:2, rows:2, sheet:"landscape" },
         { id:"2up", name:"2-up (2 × 1) — kiosk safe", cols:2, rows:1, sheet:"landscape" }
       ]
     },
