@@ -117,7 +117,7 @@
               <option value="us2x2">미국 비자 2×2in (600×600px)</option>
               <option value="custom">직접 입력 (cm·mm·dpi)</option>
             </select>
-            <p class="hint" id="presetHint">주민등록증·운전면허증·이력서는 보통 3×4cm입니다. 여권 온라인 신청은 413×531px·500KB 이하를 권장합니다.</p>
+            <p class="hint" id="presetHint">이력서는 보통 3×4cm, 주민등록증·운전면허증은 3.5×4.5cm입니다. 여권 온라인 신청은 413×531px·500KB 이하를 권장합니다.</p>
           </div>
 
           <div id="f-custom" hidden>
@@ -197,11 +197,11 @@
           <tr><th>용도</th><th>인화 크기</th><th>300dpi 픽셀</th><th>비고</th></tr>
         </thead>
         <tbody>
-          <tr><td>증명사진 · 반명함</td><td class="num">3 × 4cm</td><td class="num">354 × 472px</td><td>주민등록증·운전면허·이력서</td></tr>
-          <tr><td>여권 · 일반 비자</td><td class="num">3.5 × 4.5cm</td><td class="num">413 × 531px</td><td>머리 길이 3.2~3.6cm</td></tr>
+          <tr><td>증명사진 · 반명함</td><td class="num">3 × 4cm</td><td class="num">354 × 472px</td><td>이력서</td></tr>
+          <tr><td>여권 · 일반 비자 · 주민등록증 · 운전면허증</td><td class="num">3.5 × 4.5cm</td><td class="num">413 × 531px</td><td>머리 길이 3.2~3.6cm</td></tr>
           <tr><td>미국 비자</td><td class="num">2 × 2in (5.1cm)</td><td class="num">600 × 600px</td><td>정사각, 흰 배경</td></tr>
           <tr><td>여권 온라인 업로드 허용 범위</td><td class="num">3.5 × 4.5cm</td><td class="num">395~431 × 507~550px</td><td>권장 413×531px</td></tr>
-          <tr><td>4×6 인화지</td><td class="num">10.2 × 15.2cm</td><td class="num">1200 × 1800px</td><td>3×4cm 사진 6장 들어감</td></tr>
+          <tr><td>4×6 인화지</td><td class="num">10.2 × 15.2cm</td><td class="num">1200 × 1800px</td><td>3×4cm 사진 9장 들어감</td></tr>
         </tbody>
       </table>
     </div>
@@ -231,7 +231,7 @@
     <h3>① 휴대폰 사진(4000×3000px) → 여권 413×531px</h3>
     <p>가로가 넉넉하므로 여권 비율(413:531)로 잘라도 원본 픽셀이 충분합니다. 원본에서 잘라낸 영역이 531px보다 크면 300dpi 이상이 유지되어 인화해도 선명합니다. 용량은 화질 0.9에서 대략 120~180KB로 500KB 제한을 여유 있게 통과합니다.</p>
 
-    <h3>② 3×4cm 증명사진 6장을 4×6 인화지에</h3>
+    <h3>② 3×4cm 증명사진 9장을 4×6 인화지에</h3>
     <p>4×6인치(1200×1800px)에 여백 30px, 간격 12px을 두면 354×472px 사진이 <strong>3열 × 3행 = 9장</strong>까지 들어갑니다. 인화소에서 4×6으로 출력하면 3×4cm 크기로 잘라 쓰면 됩니다. 자르는 선을 따라 가위로 자르세요.</p>
 
     <h3>③ 100KB 제한 채용 사이트</h3>
@@ -284,6 +284,8 @@
       <li>외교부 「여권사진 규격 안내」(2022. 10. 개정) — 가로 3.5cm×세로 4.5cm, 머리 길이 3.2~3.6cm, 흰 배경, 배경 제거·합성 사진 불가, 일반 종이 인쇄 불가. https://passport.go.kr</li>
       <li>외교부 「온라인 여권 사진 검증」 — 413×531px 권장, 500KB 이하, JPG/JPEG·PNG, AI 편집·가공물 불가. https://passport.go.kr/home/kor/onlinePhotoVerify/index.do?menuPos=33</li>
       <li>미국 국무부 비자 사진 규격 — 2×2인치(51×51mm), 600×600~1200×1200px, 흰 배경.</li>
+      <li>행정안전부 「주민등록증」 — 발급·재발급 사진 1장(3.5×4.5cm). <a href="https://mois.go.kr/frt/sub/a06/b06/IDCard_3/screen.do">https://mois.go.kr/frt/sub/a06/b06/IDCard_3/screen.do</a></li>
+      <li>대한민국 정책브리핑 「운전면허증 갱신… 챙길 것」(2025. 12. 23.) — 한국도로교통공단 안내 기준 운전면허증 사진 3.5cm×4.5cm, 흰 배경, 6개월 이내 촬영, 얼굴 길이 3.2~3.6cm. <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148956849">https://www.korea.kr/news/policyNewsView.do?newsId=148956849</a></li>
       <li>픽셀 환산 — cm ÷ 2.54 × dpi (300dpi 기준 3×4cm = 354×472px, 3.5×4.5cm = 413×531px).</li>
     </ul>
     <p class="small">기준 확인일: 2026년 12월 17일. 각 기관의 규정은 바뀔 수 있으므로 제출 전 해당 기관 안내를 다시 확인하세요.</p>
@@ -684,7 +686,7 @@
         ? "미국 비자 사진은 2×2인치 정사각, 흰 배경, 600×600px 이상이 필요합니다."
         : (this.value === "custom"
           ? "사진관 규격이나 외국 비자 규격은 mm와 dpi로 직접 넣으세요."
-          : "주민등록증·운전면허증·이력서는 보통 3×4cm입니다."));
+          : "이력서는 보통 3×4cm, 주민등록증·운전면허증은 3.5×4.5cm입니다."));
     resetView();
     render();
   });
