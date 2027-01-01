@@ -80,9 +80,7 @@
               <option value="5">5시간</option>
               <option value="6">6시간</option>
               <option value="7">7시간</option>
-              <option value="8" selected>8시간 (전일제)</option>
-              <option value="9">9시간</option>
-              <option value="10">10시간</option>
+              <option value="8" selected>8시간 이상 (전일제)</option>
             </select>
             <p class="hint">하한액은 <strong>최저임금 × 이직 전 1일 소정근로시간 × 80%</strong>로 정해집니다. 8시간이면 2027년 68,480원, 4시간이면 34,240원입니다(2026년은 66,048원, 33,024원). 최종 이직한 사업장 기준으로 봅니다.</p>
           </div>
@@ -509,7 +507,7 @@
       notes += "<p class=\"delta zero\">가입기간이 1년 미만이라 나이와 관계없이 120일이 적용됩니다.</p>";
     }
     if (year === 2027){
-      notes += "<p class=\"delta zero\">2027년 이직자는 상한액 약 70,568원이 적용됩니다(시행령 제68조, 2027. 1. 1. 시행).</p>";
+      notes += "<p class=\"delta zero\">2027년 이직자의 1일 상한액은 약 70,568원입니다(시행령 제68조, 2027. 1. 1. 시행).</p>";
     }
     if (year < 2026){
       notes += "<p class=\"delta zero\">2025년까지 이직자는 기초일액 상한 110,000원·상한액 66,000원이 적용됩니다." +
