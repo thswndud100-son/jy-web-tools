@@ -325,34 +325,6 @@
   "description": "브라우저 Canvas로 사진을 다시 인코딩해 용량을 줄이고 JPG·PNG·WebP로 변환하며, 목표 KB에 맞춰 화질을 자동 조정합니다. 재인코딩으로 EXIF(GPS·촬영정보)가 제거되고 파일은 서버로 전송되지 않습니다."
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "이미지 압축할 때 사진이 서버로 전송되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "전송되지 않습니다. 파일은 브라우저 메모리로 읽혀 canvas와 Blob으로만 처리되며, 네트워크 요청을 보내지 않습니다. 페이지를 연 뒤 인터넷을 끊어도 동작합니다." }
-    },
-    {
-      "@type": "Question",
-      "name": "사진의 GPS 위치 정보도 지워지나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "네. canvas에 다시 그려 인코딩하면 EXIF가 복사되지 않으므로 GPS 위·경도, 촬영 일시, 카메라 기종이 제거됩니다. 화질 100%로 저장해도 메타데이터는 사라집니다." }
-    },
-    {
-      "@type": "Question",
-      "name": "사진 용량을 줄이는 가장 효과적인 방법은?",
-      "acceptedAnswer": { "@type": "Answer", "text": "해상도를 줄이는 것이 가장 효과적입니다. 3,000×4,000 사진을 긴 변 1,920px로 줄이면 픽셀 수가 약 4분의 1이 됩니다. 그다음 품질을 70~80%로 맞추면 원본 4~5MB가 수백 KB로 줄어듭니다." }
-    },
-    {
-      "@type": "Question",
-      "name": "WebP로 변환하면 어떤 단점이 있나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "같은 화질에서 JPG보다 25~34% 작지만, 오래된 이미지 뷰어나 일부 게시판은 WebP 업로드·표시를 지원하지 않습니다. 그런 곳에는 JPG를 쓰세요." }
-    }
-  ]
-}
-</script>
 
 <script>
 (function(){
